@@ -120,17 +120,24 @@ class OpcionesAnalisis:
 
     __slots__ = ("tablas_en_linea", "anunciar_imagenes_sin_texto", "estructura_pdf",
                  "geometria_pdf", "marcar_llamadas_de_nota", "solo_articulo",
-                 "progreso")
+                 "estilo_llamadas", "plantilla_llamadas", "progreso")
 
     def __init__(self, tablas_en_linea: bool = True, anunciar_imagenes_sin_texto: bool = True,
                  estructura_pdf: bool = True, geometria_pdf: bool = True,
                  marcar_llamadas_de_nota: bool = False, solo_articulo: bool = True,
-                 progreso: "Progreso | None" = None) -> None:
+                 progreso: "Progreso | None" = None, estilo_llamadas: str = "",
+                 plantilla_llamadas: str = "") -> None:
         self.tablas_en_linea = tablas_en_linea
         self.anunciar_imagenes_sin_texto = anunciar_imagenes_sin_texto
         self.estructura_pdf = estructura_pdf
         self.geometria_pdf = geometria_pdf
         self.marcar_llamadas_de_nota = marcar_llamadas_de_nota
+        # Cómo se escriben las llamadas de nota (ver :mod:`nucleo.llamadas_nota`).
+        # El sí o no de antes equivale a «[nota 12]», y se respeta si no se
+        # dice otra cosa.
+        self.estilo_llamadas = estilo_llamadas or ("nota" if marcar_llamadas_de_nota
+                                                   else "original")
+        self.plantilla_llamadas = plantilla_llamadas
         self.solo_articulo = solo_articulo
         self.progreso = progreso or Progreso()
 
@@ -149,8 +156,9 @@ class OpcionesAnalisis:
             firma += "-sinestructura"
         if not self.geometria_pdf:
             firma += "-singeometria"
-        if self.marcar_llamadas_de_nota:
-            firma += "-connotas"
+        from nucleo import llamadas_nota
+
+        firma += llamadas_nota.firma(self.estilo_llamadas, self.plantilla_llamadas)
         if not self.solo_articulo:
             firma += "-paginaentera"
         return firma
@@ -235,8 +243,13 @@ def filtro_dialogo() -> str:
     for extension, analizador in _REGISTRO.items():
         vistos.setdefault(analizador.descripcion, analizador)
     partes = []
-    todas = ";".join("*" + extension for extension in extensiones_admitidas())
+    # Los paquetes .vupaq no son un formato de documento —no hay analizador
+    # que los lea—, pero se abren desde el mismo sitio: llevan dentro un
+    # documento, y abrirlos es importarlo con todos sus datos.
+    todas = ";".join(["*" + extension for extension in extensiones_admitidas()]
+                     + ["*.vupaq"])
     partes.append(_("Todos los documentos admitidos (%s)|%s") % (todas, todas))
+    partes.append(_("Paquetes del Visor Universal (*.vupaq)|*.vupaq"))
     for descripcion, analizador in vistos.items():
         patrones = ";".join("*" + extension for extension in analizador.extensiones)
         partes.append("%s (%s)|%s" % (descripcion, patrones, patrones))

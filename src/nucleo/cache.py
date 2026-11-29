@@ -44,8 +44,10 @@ log = obtener_registro(__name__)
 #: de nota al pie, que antes eran enlaces indistinguibles de los demás.  La 8,
 #: con la estructura de los PDF etiquetados: un PDF accesible guardado por la
 #: versión anterior está en la caché como un churro de líneas sin encabezados,
-#: sin tablas y con el encabezado de página repetido en cada una.
-VERSION_CACHE = 8
+#: sin tablas y con el encabezado de página repetido en cada una.  La 9, con
+#: el formato original de cada párrafo (fuente, tamaño, sangría): sin volver
+#: a analizar, los libros ya abiertos no lo tendrían.
+VERSION_CACHE = 9
 
 #: Tamaño máximo que puede ocupar la carpeta de caché, en bytes.
 LIMITE_BYTES = 400 * 1024 * 1024

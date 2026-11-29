@@ -46,7 +46,7 @@ from interfaz.dialogos.biblioteca_gestor import (DialogoFuentes, Tarea, abrir_ca
                                                  anadir_carpeta, crear_barra,
                                                  mostrar_resumen, trabajo_importar)
 from interfaz.listas import ListaAccesible, ListaCasillas, ListaVirtual, rellenar_columnas
-from nucleo import biblioteca
+from nucleo import biblioteca, llamadas_nota
 from nucleo import biblioteca_ficha as fichas
 from nucleo import biblioteca_datos as datos
 from nucleo.idioma import _, _n
@@ -1009,6 +1009,8 @@ class DialogoBiblioteca(wx.Dialog):
             marcar_llamadas_de_nota=bool(
                 self.configuracion.obtener("marcar_llamadas_de_nota", False)),
             solo_articulo=bool(self.configuracion.obtener("solo_articulo", True)),
+            estilo_llamadas=llamadas_nota.estilo_de(self.configuracion),
+            plantilla_llamadas=llamadas_nota.plantilla_de(self.configuracion),
         )
 
     def _al_buscar(self, todos: bool) -> None:

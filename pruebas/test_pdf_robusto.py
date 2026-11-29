@@ -969,7 +969,9 @@ def test_un_parrafo_con_un_nombre_de_funcion_dentro_sigue_siendo_un_parrafo():
         estilos=estilos, tablas=[], enlaces=())
 
     html = pdf_geometria._bloque_a_html([_LineaFalsa(palabras)], pagina, CONTEXTO_CODIGO)
-    assert html.startswith("<p>") and "<pre>" not in html
+    # El párrafo lleva ahora su formato original («style»): lo que importa es
+    # que sea un párrafo y no un bloque de código.
+    assert html.startswith("<p") and "<pre>" not in html
 
 
 def test_el_fondo_de_un_bloque_de_codigo_no_es_una_figura():

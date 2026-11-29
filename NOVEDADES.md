@@ -13,6 +13,69 @@ va debajo hasta el siguiente `## ` es lo que se publica.
 
 ---
 
+## 1.4.0
+
+**Un libro con todo lo que has hecho en él, en un solo archivo.** Nuevo
+paquete `.vupaq`: junta el documento con por dónde vas, el historial, los
+marcadores, las notas, los pasajes resaltados con sus etiquetas, las
+descripciones de las imágenes hechas con inteligencia artificial, la
+pronunciación de los nombres y las correcciones de un PDF. Se exporta con
+Control+Mayús+E (o Archivo, Exportar, Paquete con todo) eligiendo qué va, y se
+importa con Control+Mayús+I, con Control+O o con doble clic en el explorador.
+Al importar no se borra nada: lo tuyo se queda, lo del paquete se suma y nada
+se duplica. Cada nota viaja con su trozo de texto y unas palabras de alrededor,
+así que cae en su sitio aunque otro programa convierta el libro de otra manera:
+el formato está pensado para que lo abra también Lector Universal para Android.
+
+**La IA ya no se interrumpe cuando la red corta conexiones.** Hay filtros de red
+—AdGuard con «Filtrar localhost», que se enciende solo con AdGuard VPN; la
+protección web de algunos antivirus; algunas VPN— que cortan de vez en cuando
+las conexiones, también las de dentro del propio equipo con las que el programa
+habla con su IA local. Al describir todas las imágenes de un libro, tres cortes
+seguidos bastaban para que el trabajo se abandonara en la séptima imagen de
+doscientas. Ahora, sin tocar nada:
+
+- La IA local del programa escucha por la dirección local de IPv6, que esos
+  filtros no tocan. En las pruebas, de una conexión de cada cuatro cortada se
+  ha pasado a ninguna.
+- Cada petición cortada se repite sola, con esperas crecientes, y si el
+  servidor local se ha caído se vuelve a arrancar. Vale para todos los
+  proveedores de IA, para la descarga de modelos y para las actualizaciones.
+- Las imágenes que aun así fallen se vuelven a intentar al final, en una
+  segunda vuelta, y el motivo de cada fallo queda en el registro.
+- La ventana dice «la conexión se ha cortado, reintentando» cuando pasa.
+- Importar un modelo ya no se pierde si la conexión se corta al crearlo.
+
+**Cómo se escriben las llamadas de nota, a elegir.** En Opciones, Lectura: como
+vienen en el libro («[12]»), entre paréntesis («(12)», como en Balabolka, que
+casi ningún lector de pantalla pronuncia), solo el número, con la palabra nota
+(«[nota 12]» o «(nota 12)») o con una forma propia escribiendo {n} donde va el
+número.
+
+**El formato original del párrafo.** Control+Mayús+F dice con qué fuente,
+tamaño, sangría, alineación e interlineado está escrito el párrafo en el
+documento original, aunque en pantalla lo veas con tu letra: lo que hace falta
+para revisar un trabajo con normas de presentación. Pulsado dos veces, lo
+enseña en una ventana. Sale de los estilos de Word, de las hojas de estilo de
+un EPUB o una página web y de la medida de las letras de un PDF.
+
+**Los auriculares Bluetooth ya no se comen el principio de las frases.** Muchos
+se duermen en las pausas de la voz. En Control+Alt+V, Al leer, «Mantener
+despierto el auricular o altavoz Bluetooth» —puesto de fábrica mientras se
+lee— les manda silencio durante la lectura y unos segundos después, como hace
+NVDA. Para los que se apagan igual con el silencio, se puede cambiar por un
+ruido que no se oye.
+
+**Cerrar es inmediato.** La ventana desaparece en cuanto se pide cerrar; lo que
+queda por hacer —guardar, sincronizar, parar la IA local— se hace sin tenerla
+delante.
+
+**Arreglos.**
+
+- Las descripciones hechas con la IA local del programa se guardaban como «sin
+  proveedor»; ahora llevan el modelo con que se hicieron.
+- Las peticiones al propio equipo ya no pasan por el proxy del sistema.
+
 ## 1.3.9
 
 Esta versión va de que el programa **pese menos**: que arranque, abra sus

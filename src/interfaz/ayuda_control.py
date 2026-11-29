@@ -254,6 +254,25 @@ def _tabla() -> dict[str, tuple[str, str]]:
             "Con la vista, el ojo se salta ese número sin darse cuenta. De oído suena en "
             "medio de la frase. El documento no cambia: se ve entero, se busca entero y se "
             "exporta entero.")),
+        "DialogoVoz.despierto": (_("Mantener despierto el auricular Bluetooth"), _(
+            "Muchos auriculares y altavoces Bluetooth se duermen en cuanto dejan de recibir "
+            "sonido un momento, y al despertar se comen el principio de lo que viene: en la "
+            "lectura en voz alta, la primera palabra de la frase que sigue a una pausa.\n\n"
+            "Con «Mientras se lee», el programa les manda silencio durante la lectura y unos "
+            "segundos después de pararla, y no se duermen. «Siempre» lo hace todo el rato que "
+            "el programa está abierto, que sirve también para los avisos del lector de "
+            "pantalla. «No» lo deja como estaba.\n\n"
+            "El silencio no se oye ni se mezcla con nada, pero mientras suena Windows no deja "
+            "que el equipo se suspenda solo.")),
+        "DialogoVoz.despierto_segundos": (_("Cuánto sigue despierto al parar"), _(
+            "Segundos que se sigue mandando silencio después de parar o pausar la lectura. "
+            "Así una pausa corta para pensar no cuesta la primera frase al reanudar.\n\n"
+            "Con cero se deja de mandar en el momento de parar. NVDA usa treinta segundos.")),
+        "DialogoVoz.despierto_ruido": (_("Ruido inaudible en vez de silencio"), _(
+            "Hay aparatos que se apagan igual aunque reciban sonido si ese sonido es silencio "
+            "perfecto. Con esto se manda un ruido unas diez mil veces más débil que la voz: "
+            "no se oye, pero para el aparato es sonido.\n\n"
+            "Déjalo apagado salvo que, con el silencio, el auricular se siga durmiendo.")),
         "DialogoVoz.saltar_cabeceras": (_("No decir la cabecera que se repite"), _(
             "La línea que aparece igual en la parte de arriba de casi todas las páginas "
             "—el título del libro, el del capítulo— se salta al leer de corrido.\n\n"
@@ -354,6 +373,23 @@ def _tabla() -> dict[str, tuple[str, str]]:
             "esto, la nota aparece en medio de la frase o no aparece.\n\n"
             "Recomendado: activado si estudias; apagado para escuchar una novela de un "
             "tirón.")),
+        "estilo_llamadas": (_("Cómo se escriben las llamadas de nota"), _(
+            "Elige la forma en que aparece en el texto el numerito que remite a una nota: "
+            "como viene en el libro («[12]»), entre paréntesis («(12)»), solo el número, con "
+            "la palabra nota delante («[nota 12]» o «(nota 12)») o con una forma propia que "
+            "escribes en la casilla de al lado.\n\n"
+            "Importa porque es lo que oyes en la lectura continua del lector de pantalla. Con "
+            "NVDA en el nivel de puntuación «algunos», los corchetes se pronuncian y los "
+            "paréntesis no: «(12)» suena «doce» y «[12]», «corchete doce corchete». En un "
+            "libro con cientos de notas, la diferencia se nota.\n\n"
+            "Al cambiarlo hay que volver a abrir el libro; los marcadores, las notas y por "
+            "dónde ibas no se pierden.")),
+        "plantilla_llamadas": (_("Forma propia de las llamadas de nota"), _(
+            "Solo se usa si en la lista de al lado eliges «Con una forma propia». Escribe cómo "
+            "quieres que salga la llamada y pon {n} donde va el número: «({n})», «nota {n}», "
+            "«^{n}»...\n\n"
+            "Si te olvidas del {n}, el número se pone al final. Si la llamada no es un número "
+            "sino un asterisco o una cruz, se pone el signo en su lugar.")),
         "avisar_elementos": (_("Cómo se avisa de los elementos"), _(
             "Qué pasa al pasar el cursor por un título, una tabla, una imagen o una cita: "
             "un sonido corto, decirlo con palabras, las dos cosas o nada.\n\n"
@@ -1949,6 +1985,54 @@ def _tabla() -> dict[str, tuple[str, str]]:
             "carpeta vacía o propia del libro: si eliges un archivo por capítulo pueden "
             "salir decenas de archivos.\n\n"
             "Al terminar se te ofrece abrirla, para copiarlos al móvil sin buscarlos.")),
+
+        # ---- Paquetes .vupaq --------------------------------------------------
+        "parte_documento": (_("El documento original"), _(
+            "El archivo del libro tal cual, byte a byte. Es lo que hace que el paquete se "
+            "abra solo en otro equipo o en el teléfono, sin tener que buscar el libro.\n\n"
+            "Desmárcalo para mandar solo tus datos a quien ya tiene el libro: el paquete "
+            "pesa entonces unos pocos kilobytes, y al importarlo se aplican al documento que "
+            "esté abierto.")),
+        "parte_lectura": (_("Por dónde vas"), _(
+            "La posición de lectura, el historial de saltos (Alt+Izquierda) y el tiempo que "
+            "llevas leído, que es de donde sale el «cuánto queda».\n\n"
+            "Al importar, desmárcalo si en este equipo vas por otro sitio y no quieres "
+            "perderlo.")),
+        "parte_anotaciones": (_("Marcadores, notas y resaltados"), _(
+            "Todo lo que has señalado en el libro, con sus notas escritas y sus etiquetas.\n\n"
+            "Cada anotación viaja con el trozo de texto exacto y unas palabras de antes y de "
+            "después. Así se encuentra en el sitio justo aunque el otro programa convierta "
+            "el libro de otra manera. Al importar no se borra nada: se suman a las que ya "
+            "tuvieras y las repetidas se quitan.")),
+        "parte_descripciones": (_("Descripciones de las imágenes"), _(
+            "Las descripciones hechas con inteligencia artificial, con el prompt y el modelo "
+            "con que se hicieron y, si los hay, los datos de los gráficos.\n\n"
+            "Es lo que más cuesta rehacer: un libro con doscientas imágenes son horas de "
+            "trabajo o cuota de pago. Cada una va con la ruta de la imagen dentro del libro "
+            "y su huella, para reconocerla en cualquier programa. Al importar solo se "
+            "sustituye una descripción tuya si la del paquete es más reciente.")),
+        "parte_pronunciacion": (_("Reglas de pronunciación"), _(
+            "Las reglas propias de este libro: cómo se dicen los nombres de la saga o las "
+            "siglas del manual. Al importar se juntan con las que tengas.")),
+        "parte_correcciones": (_("Correcciones de estructura"), _(
+            "Lo que has corregido de un PDF sin etiquetar: títulos que no lo eran, "
+            "renglones que sobraban, descripciones escritas a mano. Solo se traen si este "
+            "equipo no tenía ya correcciones de ese mismo documento.")),
+        "DialogoImportarPaquete.resumen": (_("Qué trae el paquete"), _(
+            "El título y el autor del documento, el programa y la fecha con que se hizo el "
+            "paquete y las partes que trae, una por renglón. Recórrelo con las flechas.")),
+        "DialogoImportarPaquete.carpeta": (_("Dónde se guarda el documento"), _(
+            "La carpeta donde se deja el archivo del libro que viene en el paquete. Por "
+            "omisión, «Visor Universal» dentro de Documentos.\n\n"
+            "Si ya hay un archivo igual, no se duplica: se usa ese. Si hay otro distinto con "
+            "el mismo nombre, el nuevo se guarda con un número detrás en vez de pisarlo.")),
+        "DialogoImportarPaquete.boton_carpeta": (_("Elegir la carpeta"), _(
+            "Abre la ventana de carpetas de Windows para elegir dónde guardar el documento "
+            "que trae el paquete.")),
+        "ir_a_posicion": (_("Llevar el cursor a donde iba el paquete"), _(
+            "Al abrir el libro, el cursor se pone donde iba quien hizo el paquete. "
+            "Desmárcalo para quedarte donde ibas tú en este equipo; el resto de los datos se "
+            "trae igual.")),
 
         # ---- Temporizador -----------------------------------------------------
         "tiempo": (_("Detener la lectura dentro de"), _(

@@ -27,6 +27,7 @@ import re
 import zipfile
 from pathlib import Path
 
+from nucleo import formato_original
 from nucleo.documento import Metadatos
 from nucleo.idioma import _
 from nucleo.registro import obtener_registro
@@ -101,6 +102,7 @@ class AnalizadorDOCX(Analizador):
                 metadatos = self._metadatos(archivo)
                 relaciones = self._relaciones(archivo)
                 numeraciones = self._numeraciones(archivo)
+                self._formato = self._estilos_word(archivo)
         except KeyError:
             raise ErrorFormato(_("El archivo no contiene ningún documento de Word."))
         except (OSError, zipfile.BadZipFile) as error:
@@ -181,9 +183,40 @@ class AnalizadorDOCX(Analizador):
         if not contenido.strip():
             return ""
         nivel = self._nivel_de_titulo(parrafo)
+        estilo = self._atributo_de_formato(parrafo)
         if nivel:
-            return "<h%d>%s</h%d>" % (nivel, contenido, nivel)
-        return "<p>%s</p>" % contenido
+            return "<h%d%s>%s</h%d>" % (nivel, estilo, contenido, nivel)
+        return "<p%s>%s</p>" % (estilo, contenido)
+
+    def _atributo_de_formato(self, parrafo) -> str:
+        """El formato original del párrafo como atributo ``style``.
+
+        Viaja en el XHTML intermedio para que el conversor lo recoja igual que
+        el de un EPUB (ver :mod:`nucleo.formato_original`).
+        """
+        resolutor = getattr(self, "_formato", None)
+        if resolutor is None:
+            return ""
+        try:
+            propiedades = resolutor.de_parrafo(parrafo)
+        except Exception:
+            return ""
+        texto = formato_original.a_estilo_html(propiedades)
+        return ' style="%s"' % escapar(texto) if texto else ""
+
+    @staticmethod
+    def _estilos_word(archivo: zipfile.ZipFile):
+        """Prepara la lectura de los estilos del documento, si los tiene."""
+        def leer(nombre):
+            try:
+                return archivo.read(nombre)
+            except KeyError:
+                return None
+        try:
+            return formato_original.EstilosWord(leer("word/styles.xml"),
+                                                leer("word/theme/theme1.xml"))
+        except Exception:
+            return None
 
     def _en_linea(self, elemento, relaciones: dict) -> str:
         """Convierte el contenido de un párrafo: texto, enlaces e imágenes.

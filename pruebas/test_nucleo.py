@@ -1090,3 +1090,60 @@ class PruebaTraducciones:
         for termino, valores in revisor.GLOSARIO.items():
             assert len(valores) == len(revisor.IDIOMAS), termino
             assert all(valor.strip() for valor in valores), termino
+
+
+# --- forma de las llamadas de nota ------------------------------------------
+
+def _convertir_con_estilo(cuerpo: str, estilo: str, plantilla: str = ""):
+    from formatos.conversor import ConversorXHTML
+
+    conversor = ConversorXHTML(estilo_llamadas=estilo, plantilla_llamadas=plantilla)
+    datos = ('<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml">'
+             "<body>%s</body></html>" % cuerpo).encode("utf-8")
+    return conversor.convertir(datos).texto
+
+
+import pytest as _pytest
+
+
+@_pytest.mark.parametrize("estilo, plantilla, esperado", [
+    ("original", "", "[12]"),
+    ("parentesis", "", "(12)"),
+    ("numero", "", "Texto12."),
+    ("nota", "", "[nota 12]"),
+    ("nota_parentesis", "", "(nota 12)"),
+    ("plantilla", "^{n}", "^12"),
+    ("plantilla", "nota ", "nota 12"),
+])
+def test_las_llamadas_se_escriben_como_se_elige(estilo, plantilla, esperado):
+    """Como en Balabolka: los paréntesis no los pronuncia casi ningún lector."""
+    texto = _convertir_con_estilo('<p>Texto<a href="n.xhtml#n12">[12]</a>.</p>',
+                                  estilo, plantilla)
+    assert esperado in texto
+
+
+def test_cada_forma_tiene_su_firma_y_la_de_siempre_no_cambia():
+    """Cambiar la forma obliga a reanalizar; la de antes conserva su caché."""
+    from formatos.base import OpcionesAnalisis
+
+    firmas = {OpcionesAnalisis(estilo_llamadas=estilo).firma()
+              for estilo in ("original", "parentesis", "numero", "nota", "nota_parentesis")}
+    assert len(firmas) == 5
+    assert OpcionesAnalisis().firma() == OpcionesAnalisis(estilo_llamadas="original").firma()
+    assert (OpcionesAnalisis(marcar_llamadas_de_nota=True).firma()
+            == OpcionesAnalisis(estilo_llamadas="nota").firma())
+    assert (OpcionesAnalisis(estilo_llamadas="plantilla", plantilla_llamadas="({n})").firma()
+            != OpcionesAnalisis(estilo_llamadas="plantilla", plantilla_llamadas="^{n}").firma())
+
+
+def test_el_ajuste_antiguo_se_entiende_como_nota():
+    from nucleo import llamadas_nota
+
+    class _Config(dict):
+        def obtener(self, clave, omision=None):
+            return self.get(clave, omision)
+
+    assert llamadas_nota.estilo_de(_Config(marcar_llamadas_de_nota=True)) == "nota"
+    assert llamadas_nota.estilo_de(_Config()) == "original"
+    assert llamadas_nota.estilo_de(_Config(llamadas_de_nota_estilo="parentesis",
+                                           marcar_llamadas_de_nota=True)) == "parentesis"

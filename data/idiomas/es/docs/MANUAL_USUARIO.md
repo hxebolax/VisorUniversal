@@ -331,8 +331,12 @@ guardar, abrir en el navegador y copiar.
 —un número entre corchetes o volado que lleva a otro punto del libro— aunque el
 libro no las declare, así que `O` las recorre todas y `K` se queda con los enlaces
 que no son notas. En la lectura continua del lector de pantalla los sonidos no
-pueden sonar; para eso está **«Decir "nota" en las llamadas»** en
-`Opciones → Lectura`.
+pueden sonar; para eso se elige **cómo se escriben las llamadas** en
+`Opciones → Lectura`: como vienen («[12]»), **entre paréntesis** («(12)»), solo
+el número, con la palabra nota («[nota 12]» o «(nota 12)») o con **una forma
+propia**, escribiendo `{n}` donde va el número —`nota {n}`, `^{n}`—. Los
+paréntesis son lo que hace Balabolka: con NVDA en el nivel de puntuación
+«algunos», «[12]» suena «corchete doce corchete» y «(12)» suena «doce».
 
 **Todas las notas juntas.** `Control+Mayús+N` abre el **visor de notas**: la
 lista entera del libro, cada una con su texto completo debajo, que va cambiando
@@ -360,6 +364,21 @@ copiar solo el código.
 frase —«x al cuadrado más 3 x menos 5 igual a 0»— y con `Control+H` se abre la
 fórmula original, que llega intacta al lector para que la recorra por partes. `E`
 salta de fórmula en fórmula.
+
+### El formato original: `Control+Mayús+F`
+
+El programa enseña el texto con **tu** letra y tus colores. Pero al revisar un
+trabajo con normas de presentación lo que importa es la letra **del documento**:
+«Times New Roman, 12 puntos, sangría de primera línea de 1,25 cm, justificado,
+interlineado 1,5». `Control+Mayús+F` dice eso del párrafo donde está el cursor;
+**pulsado dos veces seguidas**, lo enseña en una ventana para leerlo con calma o
+en la línea braille.
+
+Sale de lo que declara el documento: en **Word**, de su estilo y de la cadena de
+estilos en que se basa; en un **EPUB** o una página web, de sus hojas de estilo;
+en un **PDF**, de lo que se puede medir —la fuente y el cuerpo de las letras y la
+sangría del primer renglón—. Lo que el documento no dice no se inventa: un texto
+sin formato, como un TXT, no tiene nada que contar.
 
 ### Los datos de un gráfico, y la estructura de un diagrama
 
@@ -556,6 +575,14 @@ Windows ni la usen NVDA o JAWS, y que Windows la conceda de verdad.
 **La bandeja**: al minimizar, el programa queda como un icono junto al reloj y la
 lectura sigue sonando.
 
+**Auriculares Bluetooth que se duermen.** Muchos se apagan en cuanto dejan de
+recibir sonido un momento, y al despertar se comen el principio de la frase que
+sigue a una pausa. En `Control+Alt+V → Al leer`, **«Mantener despierto el
+auricular o altavoz Bluetooth»** —puesto de fábrica en «Mientras se lee»— les
+manda silencio durante la lectura y unos segundos después de parar, como hace
+NVDA. Para los aparatos que se apagan igual con el silencio hay una casilla que
+cambia el silencio por un ruido que no se oye.
+
 ---
 
 ## 10. Inteligencia artificial
@@ -590,6 +617,16 @@ palabra en esa frase.
 
 **Lo que llevas gastado**: cuántas peticiones y lo que han costado, para que la
 factura no sea una sorpresa. Con una IA local siempre es cero.
+
+**Si la conexión se corta.** Hay filtros de red que cortan de vez en cuando las
+conexiones, también las que el programa hace **dentro de tu propio equipo** para
+hablar con la IA local: AdGuard con «Filtrar localhost» (que se enciende solo si
+tienes AdGuard VPN), la protección web de algunos antivirus, algunas VPN. No hace
+falta tocar nada: el programa **reintenta solo** cada petición cortada, la IA
+local del programa usa la dirección local de IPv6, que esos filtros no tocan, y al
+describir todas las imágenes, las que aun así fallen **se vuelven a intentar al
+final** en una segunda vuelta. En la ventana se ve «la conexión se ha cortado,
+reintentando» cuando pasa.
 
 > La IA se equivoca con seguridad y sin avisar. Para entender algo va muy bien;
 > para citar un dato, hay que ir al libro.
@@ -676,6 +713,31 @@ que el reproductor del móvil o del coche deje saltar de uno a otro.
 
 **Comprobar el libro exportado**: el EPUB que sale pasa por las mismas
 comprobaciones de accesibilidad que cualquier otro libro.
+
+### Llevarse un libro con todo: el paquete `.vupaq`
+
+Copiar el EPUB a otro equipo no se lleva nada de lo que has hecho en él. Un
+**paquete** junta en un solo archivo el documento **y todo lo tuyo**: por dónde
+vas, el historial, los marcadores, las notas, los pasajes resaltados con sus
+etiquetas, **las descripciones de las imágenes** —las doscientas que costó media
+tarde hacer con IA—, la pronunciación de los nombres y las correcciones de un PDF.
+
+- **Exportar**: `Control+Mayús+E` (o `Archivo → Exportar → Paquete con todo`).
+  Se elige qué va, con el recuento de cada cosa, y todo viene marcado. Sin el
+  documento, el paquete lleva solo tus datos: sirve para dárselos a quien ya tiene
+  el libro.
+- **Importar**: `Control+Mayús+I`, o abrir el `.vupaq` con `Control+O` o con
+  doble clic. Enseña qué trae, deja elegir qué se trae y dónde se guarda el
+  documento —de fábrica, «Visor Universal» en Documentos— y lo abre por donde
+  iba. **No borra nada**: lo tuyo se queda y lo del paquete se suma; importarlo
+  dos veces no duplica nada, y una descripción tuya solo se sustituye si la del
+  paquete es más reciente.
+
+Cada nota viaja con **el trozo de texto exacto y unas palabras de antes y de
+después**, así que se coloca en su sitio aunque el otro programa convierta el libro
+de otra manera. Es lo que permitirá abrir el mismo paquete en el teléfono con
+**Lector Universal para Android** y seguir con las mismas descripciones de
+imágenes.
 
 ---
 
@@ -771,6 +833,7 @@ Saltan al siguiente elemento de ese tipo; con `Mayús`, al anterior.
 | `Control+Mayús+O` | Abrir la carpeta de un libro DAISY |
 | `Control+Mayús+B` | Biblioteca |
 | `Control+E` | Exportar a texto |
+| `Control+Mayús+E` / `Control+Mayús+I` | Exportar / importar un paquete con todo (.vupaq) |
 | `Control+W` | Cerrar |
 | `Alt+F4` | Salir |
 
@@ -813,6 +876,7 @@ Saltan al siguiente elemento de ese tipo; con `Mayús`, al anterior.
 | `Control+Alt+C` | Corregir este elemento |
 | `F5` | Volver a analizar el documento |
 | `Control+D` / `Control+Mayús+Q` | Datos del documento / cuánto queda |
+| `Control+Mayús+F` | Formato original del párrafo (dos veces: en una ventana) |
 | `Control+Alt+W` | Ajuste de línea |
 | `Control+Alt+S` / `Control+Alt+M` | Sonidos / modo lectura |
 | `Control+Alt+T` | Temporizador de apagado |

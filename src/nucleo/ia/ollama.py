@@ -51,14 +51,30 @@ from typing import NamedTuple
 
 from ..idioma import _
 from ..registro import obtener_registro
-from .. import rutas
+from .. import red, rutas
 
 log = obtener_registro(__name__)
 
 #: Dónde escucha nuestro servidor.  El 11434 es el de Ollama de toda la vida y
 #: **no se toca**: quien lo tenga instalado sigue con el suyo intacto.
+#:
+#: La dirección ya no es fija: se usa la local de IPv6 (``::1``) cuando el
+#: equipo la tiene, porque hay filtros de red —AdGuard con «Filtrar
+#: localhost»— que cortan al azar las conexiones por ``127.0.0.1`` y dejan en
+#: paz las de ``::1``.  Ver :func:`host` y :mod:`nucleo.red`.  ``HOST`` queda
+#: como la dirección de reserva, la de siempre.
 HOST = "127.0.0.1"
 PUERTO = 11436
+
+#: La dirección con la que se ha visto escuchar al servidor por última vez.
+#: Un servidor arrancado por una versión anterior escucha por IPv4; si sigue
+#: vivo, se le habla por donde escucha en vez de arrancar otro al lado.
+_host_visto: str | None = None
+
+
+def host() -> str:
+    """Dirección en la que escucha (o escuchará) nuestro servidor."""
+    return _host_visto or red.host_local()
 PUERTO_ESTANDAR = 11434
 
 #: De dónde se saca la última versión publicada de Ollama.
@@ -91,6 +107,10 @@ class ErrorOllama(Exception):
 
 class Cancelado(Exception):
     """El usuario ha cancelado la descarga.  No es un error."""
+
+
+class _CortePasajero(Exception):
+    """La conexión local se ha cortado a mitad; se puede repetir."""
 
 
 class EstadoServidor:
@@ -136,7 +156,7 @@ def ejecutable() -> Path:
 
 def url_servidor() -> str:
     """Dirección de nuestro servidor."""
-    return "http://%s:%d" % (HOST, PUERTO)
+    return "http://%s:%d" % (red.para_url(host()), PUERTO)
 
 
 def url_openai() -> str:
@@ -283,8 +303,7 @@ def _tamano(bytes_: float) -> str:
 def _pedir_json(direccion: str, espera: float = 30.0) -> dict:
     """Pide un JSON por internet con nuestro nombre puesto."""
     peticion = urllib.request.Request(direccion, headers={"User-Agent": AGENTE})
-    with urllib.request.urlopen(peticion, timeout=espera) as respuesta:
-        return json.loads(respuesta.read().decode("utf-8", "replace"))
+    return red.pedir_json(peticion, espera, intentos=4)
 
 
 def _descargar(direccion: str, destino: Path, progreso=None, cancelar=None,
@@ -550,8 +569,9 @@ class Ollama:
         try:
             peticion = urllib.request.Request(url_servidor() + ruta,
                                               headers={"User-Agent": AGENTE})
-            with urllib.request.urlopen(peticion, timeout=espera) as respuesta:
-                datos = json.loads(respuesta.read().decode("utf-8", "replace"))
+            # Dos intentos: un corte pasajero de la conexión local no debe
+            # hacer creer que el servidor está parado y arrancar otro.
+            datos = red.pedir_json(peticion, espera, intentos=2)
             return datos if isinstance(datos, dict) else {}
         except Exception:
             return {}
@@ -569,9 +589,19 @@ class Ollama:
         # segundos de reintentos.  Eso es lo que costaba, con la IA local
         # instalada y parada, cerrar el programa y montar las pestañas de IA
         # en Opciones.
+        global _host_visto
         pid = self._pid_escuchando(PUERTO)
         if pid == 0:
             return EstadoServidor()
+        # Por qué dirección escucha.  Lo normal es que sea la preferida; si no,
+        # es un servidor de una versión anterior (IPv4) y se le habla por ahí.
+        familia = self._familia_escuchando(PUERTO)
+        if familia == 6:
+            _host_visto = "::1"
+        elif familia == 4:
+            _host_visto = HOST
+        else:
+            _host_visto = None
         datos = self._consultar("/api/version", espera=2.0)
         if not datos:
             return EstadoServidor()
@@ -593,7 +623,16 @@ class Ollama:
                 os.path.normcase(os.path.abspath(otra))
 
     @staticmethod
-    def _pid_escuchando(puerto: int) -> int | None:
+    def _familia_escuchando(puerto: int) -> int:
+        """Si el puerto escucha por IPv6 (6), por IPv4 (4) o no se sabe (0)."""
+        if Ollama._pid_escuchando(puerto, 6):
+            return 6
+        if Ollama._pid_escuchando(puerto, 4):
+            return 4
+        return 0
+
+    @staticmethod
+    def _pid_escuchando(puerto: int, familia: int = 0) -> int | None:
         """Qué proceso escucha en un puerto de este equipo, mirando la tabla de Windows.
 
         Devuelve el identificador del proceso, ``0`` si no escucha nadie y
@@ -602,12 +641,26 @@ class Ollama:
         """
         if os.name != "nt":
             return None
+        if familia == 0:
+            # Las dos tablas: la de IPv6, que es donde escucha ahora nuestro
+            # servidor, y la de IPv4, donde escuchaban los de antes.
+            pid6 = Ollama._pid_escuchando(puerto, 6)
+            if pid6:
+                return pid6
+            pid4 = Ollama._pid_escuchando(puerto, 4)
+            if pid4 is None and pid6 is None:
+                return None
+            return pid4 or 0
         try:
             import ctypes
             import socket
             from ctypes import wintypes
 
-            AF_INET = 2
+            AF_INET = 23 if familia == 6 else 2
+            # Cada fila son seis enteros en IPv4 y catorce en IPv6, que lleva
+            # las direcciones de dieciséis bytes y su ámbito; el puerto local
+            # y el proceso caen en sitios distintos.
+            ancho, sitio_puerto, sitio_pid = ((14, 5, 13) if familia == 6 else (6, 2, 5))
             TCP_TABLE_OWNER_PID_LISTENER = 3
             ERROR_INSUFFICIENT_BUFFER = 122
             obtener = ctypes.windll.iphlpapi.GetExtendedTcpTable
@@ -630,10 +683,10 @@ class Ollama:
             # con seis enteros —estado, dirección y puerto locales, dirección y
             # puerto remotos y proceso—; el puerto va en orden de red.
             cantidad = ctypes.c_uint32.from_buffer(bufer, 0).value
-            filas = (ctypes.c_uint32 * (6 * cantidad)).from_buffer(bufer, 4)
+            filas = (ctypes.c_uint32 * (ancho * cantidad)).from_buffer(bufer, 4)
             for fila in range(cantidad):
-                if socket.ntohs(filas[fila * 6 + 2] & 0xFFFF) == puerto:
-                    return int(filas[fila * 6 + 5])
+                if socket.ntohs(filas[fila * ancho + sitio_puerto] & 0xFFFF) == puerto:
+                    return int(filas[fila * ancho + sitio_pid])
             return 0
         except Exception:
             log.debug("No se ha podido leer la tabla de conexiones", exc_info=True)
@@ -730,7 +783,14 @@ class Ollama:
         cargado y cuánta memoria de contexto le da.
         """
         entorno = os.environ.copy()
-        entorno["OLLAMA_HOST"] = "%s:%d" % (HOST, PUERTO)
+        global _host_visto
+        _host_visto = None          # se arranca uno nuevo: por la preferida
+        entorno["OLLAMA_HOST"] = "%s:%d" % (red.para_url(red.host_local()), PUERTO)
+        # Que Ollama no pase por ningún proxy para hablar con su propio motor
+        # ni con nosotros.  Si en el sistema hay uno puesto, sin esto las
+        # conexiones locales también irían por él.
+        entorno["NO_PROXY"] = ",".join(filter(None, (
+            entorno.get("NO_PROXY", ""), "localhost,127.0.0.1,::1")))
         entorno["OLLAMA_MODELS"] = str(carpeta_modelos())
         obtener = (self.configuracion.obtener if self.configuracion is not None
                    else lambda clave, omision=None: omision)
@@ -1013,7 +1073,7 @@ class Ollama:
             url_servidor() + "/api/blobs/" + firma, method="HEAD",
             headers={"User-Agent": AGENTE})
         try:
-            with urllib.request.urlopen(peticion, timeout=30):
+            with red.abrir(peticion, 30):
                 return True
         except urllib.error.HTTPError:
             return False
@@ -1027,6 +1087,24 @@ class Ollama:
         mano: un GGUF son varios gigas y leerlo entero para enviarlo dejaría al
         programa sin memoria en el peor momento.
         """
+        for intento in range(1, red.INTENTOS + 1):
+            try:
+                return self._subir_blob_una_vez(ruta, firma, progreso, cancelar)
+            except _CortePasajero as corte:
+                # Si el almacén ya lo tiene entero —el corte llegó con la
+                # respuesta, no con los datos—, no hace falta volver a mandarlo.
+                if self._blob_esta(firma):
+                    return None
+                if intento >= red.INTENTOS:
+                    raise ErrorOllama(_("No se ha podido copiar %(que)s: %(fallo)s")
+                                      % {"que": ruta.name, "fallo": corte.args[0]})
+                log.info("Corte al copiar %s (intento %d): %s", ruta.name, intento,
+                         corte.args[0])
+                red._esperar(red.ESPERAS[min(intento - 1, len(red.ESPERAS) - 1)], cancelar)
+                self.asegurar_en_marcha()
+
+    def _subir_blob_una_vez(self, ruta, firma: str, progreso=None, cancelar=None) -> None:
+        """Un intento de :meth:`_subir_blob`."""
         total = ruta.stat().st_size
 
         class _PorBloques:
@@ -1057,7 +1135,7 @@ class Ollama:
                 headers={"User-Agent": AGENTE, "Content-Length": str(total)},
                 method="POST")
             try:
-                with urllib.request.urlopen(peticion, timeout=3600):
+                with red.abrir(peticion, 3600):
                     pass
             except Cancelado:
                 raise
@@ -1065,18 +1143,40 @@ class Ollama:
                 raise ErrorOllama(_("Ollama no ha aceptado el archivo %(que)s: %(fallo)s")
                                   % {"que": ruta.name, "fallo": _detalle_http(fallo)})
             except Exception as fallo:
+                if red.es_pasajero(fallo):
+                    raise _CortePasajero(str(fallo))
                 raise ErrorOllama(_("No se ha podido copiar %(que)s: %(fallo)s")
                                   % {"que": ruta.name, "fallo": _explicar(str(fallo))})
 
     def _crear_modelo(self, nombre: str, piezas: dict, cancelar=None) -> None:
-        """Le dice a Ollama que arme el modelo con los archivos ya copiados."""
+        """Le dice a Ollama que arme el modelo con los archivos ya copiados.
+
+        Crear un modelo con archivos que ya están en el almacén es repetible
+        sin daño, así que un corte de la conexión a mitad —el ``WinError
+        10054`` que dejan algunos filtros de red— se resuelve volviendo a
+        pedirlo, en vez de tirar una importación de varios gigas que ya estaba
+        hecha.
+        """
+        for intento in range(1, red.INTENTOS + 1):
+            try:
+                return self._crear_modelo_una_vez(nombre, piezas, cancelar)
+            except _CortePasajero as corte:
+                if intento >= red.INTENTOS:
+                    raise ErrorOllama(_("Ollama no ha podido crear el modelo: %s")
+                                      % corte.args[0])
+                log.info("Corte al crear el modelo (intento %d): %s", intento, corte.args[0])
+                red._esperar(red.ESPERAS[min(intento - 1, len(red.ESPERAS) - 1)], cancelar)
+                self.asegurar_en_marcha()
+
+    def _crear_modelo_una_vez(self, nombre: str, piezas: dict, cancelar=None) -> None:
+        """Un intento de :meth:`_crear_modelo`."""
         cuerpo = json.dumps({"model": nombre, "files": piezas,
                              "stream": True}).encode("utf-8")
         peticion = urllib.request.Request(
             url_servidor() + "/api/create", data=cuerpo,
             headers={"Content-Type": "application/json", "User-Agent": AGENTE})
         try:
-            with urllib.request.urlopen(peticion, timeout=1800) as respuesta:
+            with red.abrir(peticion, 1800) as respuesta:
                 for linea in respuesta:
                     if cancelar is not None and cancelar():
                         raise Cancelado()
@@ -1093,6 +1193,8 @@ class Ollama:
         except (Cancelado, ErrorOllama):
             raise
         except Exception as fallo:
+            if red.es_pasajero(fallo):
+                raise _CortePasajero(str(fallo))
             raise ErrorOllama(_("Ollama no ha podido crear el modelo: %s") % fallo)
 
     def descargar_modelo(self, etiqueta: str, progreso=None, cancelar=None) -> None:
@@ -1125,7 +1227,7 @@ class Ollama:
         avance = 0.0
         anterior = -1
         try:
-            with urllib.request.urlopen(peticion, timeout=3600) as respuesta:
+            with red.abrir(peticion, 3600) as respuesta:
                 for linea in respuesta:
                     if cancelar is not None and cancelar():
                         raise Cancelado()
@@ -1222,7 +1324,7 @@ class Ollama:
             url_servidor() + "/api/delete", data=cuerpo, method="DELETE",
             headers={"Content-Type": "application/json", "User-Agent": AGENTE})
         try:
-            with urllib.request.urlopen(peticion, timeout=60):
+            with red.abrir(peticion, 60):
                 pass
         except Exception as error:
             raise ErrorOllama(_("No se ha podido borrar el modelo: %s") % error)

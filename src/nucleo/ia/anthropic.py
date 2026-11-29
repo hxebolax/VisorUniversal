@@ -29,6 +29,7 @@ import urllib.parse
 import urllib.request
 
 from ..idioma import _
+from nucleo import red
 from nucleo.registro import obtener_registro
 
 log = obtener_registro(__name__)
@@ -71,8 +72,8 @@ def _peticion(camino: str, clave: str, cuerpo: dict | None, tiempo: float) -> di
             "Accept": "application/json",
         },
         method="POST" if datos is not None else "GET")
-    with urllib.request.urlopen(peticion, timeout=tiempo) as respuesta:
-        return json.loads(respuesta.read().decode("utf-8", errors="replace"))
+    # Con reintentos para los cortes pasajeros (ver :mod:`nucleo.red`).
+    return red.pedir_json(peticion, tiempo, intentos=4)
 
 
 def _es_de_cuota(error: Exception) -> bool:

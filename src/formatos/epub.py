@@ -641,6 +641,27 @@ class AnalizadorEPUB(Analizador):
 
     # -- conversión del lomo -------------------------------------------------
 
+    @staticmethod
+    def _hojas_de_estilo(archivo: zipfile.ZipFile, paquete: _Paquete):
+        """Junta todas las hojas de estilo del libro para el formato original.
+
+        Se juntan todas y no las de cada capítulo: casi todos los libros
+        llevan una o dos para todo el libro, y leerlas una vez es mucho más
+        barato que seguir los ``<link>`` de cada capítulo.  Una hoja ilegible
+        no estropea nada: el formato original es un dato de más, no el texto.
+        """
+        from nucleo.formato_original import HojaEstilos
+
+        hoja = HojaEstilos()
+        for entrada in paquete.manifiesto.values():
+            if entrada.tipo_medio != "text/css" and not entrada.ruta.lower().endswith(".css"):
+                continue
+            try:
+                hoja.agregar(_leer_entrada(archivo, entrada.ruta).decode("utf-8", "replace"))
+            except Exception:
+                log.debug("Hoja de estilo ilegible: %s", entrada.ruta, exc_info=True)
+        return hoja
+
     def _convertir_lomo(self, archivo: zipfile.ZipFile, paquete: _Paquete,
                         opciones: OpcionesAnalisis):
         """Convierte todos los capítulos y los une en un único texto.
@@ -654,7 +675,10 @@ class AnalizadorEPUB(Analizador):
             tablas_en_linea=opciones.tablas_en_linea,
             anunciar_imagenes_sin_texto=opciones.anunciar_imagenes_sin_texto,
             marcar_llamadas_de_nota=getattr(opciones, "marcar_llamadas_de_nota", False),
+            estilo_llamadas=getattr(opciones, "estilo_llamadas", ""),
+            plantilla_llamadas=getattr(opciones, "plantilla_llamadas", ""),
         )
+        conversor.hoja_estilos = self._hojas_de_estilo(archivo, paquete)
         partes: list[str] = []
         marcas: list[Marca] = []
         posiciones_id: dict[str, int] = {}

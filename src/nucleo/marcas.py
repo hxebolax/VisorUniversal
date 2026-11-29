@@ -56,6 +56,10 @@ class TipoMarca(IntEnum):
     NOTA_PIE = 20
     IDIOMA = 21
     CODIGO = 22
+    #: El formato original de un párrafo (fuente, tamaño, sangría...), con
+    #: las propiedades en la referencia.  No se navega por él: se consulta.
+    #: Ver :mod:`nucleo.formato_original`.
+    ESTILO = 23
 
 
 #: Marcas de encabezado, ordenadas del nivel 1 al 6.
@@ -108,6 +112,7 @@ NOMBRES = {
     TipoMarca.NOTA_PIE: _("llamada de nota"),
     TipoMarca.IDIOMA: _("idioma"),
     TipoMarca.CODIGO: _("bloque de código"),
+    TipoMarca.ESTILO: _("formato original"),
 }
 
 

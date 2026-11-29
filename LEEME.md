@@ -1424,6 +1424,90 @@ Las descripciones se guardan **por libro** en `data/descripciones`, y no dentro
 de `documentos.json`: son largas y no conviene releerlas todas al arrancar, y
 así se pueden borrar las de un libro sin tocar sus marcadores.
 
+### Cortes de red: medirlos antes de culpar a nadie
+
+La descripción por lotes con la IA local se rendía en la séptima imagen de
+doscientas. El registro de Ollama decía «wsarecv: Se ha forzado la interrupción
+de una conexión existente» **entre `ollama.exe` y su propio `llama-server`**, los
+dos en `127.0.0.1`, y el motor seguía vivo con el mismo puerto: no era un fallo
+del modelo. Se midió en el equipo afectado, con AdGuard para Windows instalado:
+
+| Prueba | Fallos |
+|---|---|
+| Dos procesos Python, HTTP por `127.0.0.1` | 16 de 60 |
+| Dos procesos Python, bytes sin HTTP por `127.0.0.1` | 19 de 80 |
+| Lo mismo por `::1` (IPv6 local) | **0 de 200** |
+| 25 imágenes con Ollama, como estaba | 9 fallidas |
+| 30 imágenes con lo nuevo | **0 fallidas** (2 cortes recuperados) |
+
+Es la opción «Filtrar localhost» de AdGuard (que se enciende sola con AdGuard
+VPN), que corta conexiones locales al azar. Pedirle al usuario que la apague no es
+una solución, y el siguiente que tenga el problema puede tenerlo con un antivirus.
+Lo que se hizo, en `nucleo/red.py`:
+
+* **Reintentar solo lo pasajero.** Cortes de conexión, esperas agotadas, 502,
+  503, 504 y los 500 cuyo mensaje delata un corte interno («llama-server»,
+  «wsarecv», «health resp»). Una clave mala o un modelo que no existe no se
+  repiten. El cuerpo del error se lee una vez y se guarda (`ErrorHTTP`), porque
+  el `HTTPError` de Python solo deja leerlo una vez y el proveedor lo necesita
+  después para el mensaje.
+* **IPv6 local cuando existe.** El Ollama del programa escucha en `[::1]:11436`
+  (`ollama.host()`); si el equipo no tiene IPv6, en `127.0.0.1`. La tabla de
+  puertos de Windows se mira en las dos familias para seguir reconociendo un
+  servidor arrancado por una versión anterior. La conexión interna de Ollama con
+  su motor sigue siendo IPv4 —Ollama no deja cambiarla—, y para esa queda el
+  reintento.
+* **Sin proxy para el propio equipo.** Python usa el proxy del sistema también
+  para `localhost` si las excepciones no dicen `<local>`.
+* **Segunda vuelta** en el lote de imágenes, y el motivo de cada fallo en el
+  registro (antes no quedaba ninguno).
+
+Se probó también lanzar `llama-server` directamente por `::1`, sin Ollama: cero
+cortes, pero sin la tarjeta gráfica (Ollama prepara las bibliotecas de CUDA a su
+manera) y unas siete veces más lento. Se descartó.
+
+## Paquetes `.vupaq`: un libro con todo lo que se ha hecho en él
+
+`nucleo/paquete.py`. Es un ZIP con `mimetype` primero y sin comprimir, como un
+EPUB, un manifiesto `paquete.json`, el documento tal cual en `documento/` y cada
+clase de dato en su JSON de `datos/`. La especificación completa —pensada para
+la versión de Android— está en `adjuntos/FORMATO_PAQUETE_VUPAQ.md`, que no se
+publica en el repositorio con el resto de `adjuntos`, así que lo esencial va aquí.
+
+Lo difícil es **dónde** va cada nota. Cada programa convierte el libro a texto a
+su manera, así que una posición numérica no viaja. Cada ancla lleva varias formas
+de encontrarse, de la más exacta a la más aproximada, como los selectores del
+modelo de anotaciones web del W3C: la posición en el texto de este programa (que
+vale si `huella_texto` coincide), el archivo del capítulo, **el trozo exacto con
+48 letras de contexto a cada lado** y el porcentaje. Al importar
+(`reanclar`) se busca primero dentro del capítulo, primero literal y después con
+espacios flexibles, y entre varias apariciones gana la de contexto más parecido.
+
+Las reglas de mezcla son las de la sincronización: nada se pierde, los
+marcadores se suman y los repetidos se quitan, una descripción solo se sustituye
+si la del paquete es más reciente.
+
+## El formato original de cada párrafo
+
+`nucleo/formato_original.py` y la marca `TipoMarca.ESTILO`. El conversor guarda,
+por bloque, las propiedades CSS que interesan para revisar un trabajo: fuente,
+tamaño, negrita y cursiva del párrafo, sangría, margen, alineación e
+interlineado. Salen de tres sitios:
+
+* **Word**: `EstilosWord` sigue la cadena `basedOn` de `styles.xml` hasta
+  `docDefaults`, resuelve las fuentes del tema (`theme1.xml`) y aplica encima el
+  formato directo del párrafo y de su primera corrida. Va como `style=""` en el
+  XHTML intermedio.
+* **EPUB y HTML**: `HojaEstilos` entiende los selectores que dan formato a un
+  párrafo (`p`, `.clase`, `p.clase`) y deja los demás; con herencia de lo
+  heredable desde `<body>`. Solo se mira si el libro trae hojas o `style=`.
+* **PDF sin etiquetar**: la fuente y el cuerpo que trae cada letra, la sangría
+  del primer renglón frente a la mediana de los demás y el justificado cuando
+  todos los renglones menos el último acaban en el mismo sitio.
+
+Subió `VERSION_CACHE` a 9: sin volver a analizar, los libros ya abiertos no lo
+tendrían.
+
 ## La lectura en voz alta y las dos voces
 
 El lector TTS usa las voces SAPI 5 del sistema a través de `win32com`, y lee

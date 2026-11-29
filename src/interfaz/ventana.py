@@ -63,7 +63,7 @@ from interfaz.bandeja import IconoBandeja
 from nucleo import actualizaciones, audio, cache, daisy as lector_daisy
 from nucleo import descripciones, diccionario, estadisticas, html_elementos
 from nucleo import sincronizacion
-from nucleo import instancia, marcado, notas
+from nucleo import despertar_audio, instancia, llamadas_nota, marcado, notas
 from nucleo.audio_libro import nombre_seguro
 from nucleo import navegacion, rutas
 from nucleo.busqueda import Buscador, OpcionesBusqueda
@@ -688,6 +688,7 @@ class VentanaPrincipal(wx.Frame):
         self._anadir(archivo, "abrir", self.al_abrir)
         self._anadir(archivo, "abrir_carpeta", self.al_abrir_carpeta)
         self._anadir(archivo, "abrir_direccion", self.al_abrir_direccion)
+        self._anadir(archivo, "importar_paquete", self.al_importar_paquete)
         self.menu_recientes = wx.Menu()
         archivo.AppendSubMenu(self.menu_recientes, _("&Recientes"))
         archivo.AppendSeparator()
@@ -714,6 +715,8 @@ class VentanaPrincipal(wx.Frame):
                      lambda evento: self.al_exportar("pef"))
         self._anadir(self.menu_exportar, "exportar_daisy", self.al_exportar_daisy)
         self._anadir(self.menu_exportar, "exportar_audio", self.al_exportar_audio)
+        self.menu_exportar.AppendSeparator()
+        self._anadir(self.menu_exportar, "exportar_paquete", self.al_exportar_paquete)
         archivo.AppendSubMenu(self.menu_exportar, _("&Exportar"))
         archivo.AppendSeparator()
         self._anadir(archivo, "salir", lambda evento: self.Close())
@@ -817,6 +820,7 @@ class VentanaPrincipal(wx.Frame):
         self._anadir(consultar, "diccionario", self.al_diccionario)
         consultar.AppendSeparator()
         self._anadir(consultar, "cuanto_queda", self.al_cuanto_queda)
+        self._anadir(consultar, "formato_original", self.al_formato_original)
         self._anadir(consultar, "informacion", self.al_informacion)
         herramientas.AppendSubMenu(consultar, _("Cons&ultar"))
 
@@ -1037,10 +1041,11 @@ class VentanaPrincipal(wx.Frame):
                               "leer_voz", "detener_voz", "frase_anterior", "frase_siguiente",
                               "leer_seleccion", "exportar_md", "exportar_html",
                               "exportar_epub", "exportar_braille", "exportar_pef",
-                              "exportar_daisy",
+                              "exportar_daisy", "exportar_paquete",
                               "exportar_audio", "temporizador",
                               "resumir", "preguntar", "leer_nota", "ver_capitulo",
-                              "citar", "cuanto_queda", "revisar_estructura",
+                              "citar", "cuanto_queda", "formato_original",
+                              "revisar_estructura",
                               "volver_a_analizar"):
             numero = self._identificadores.get(identificador)
             if numero is not None:
@@ -1262,6 +1267,11 @@ class VentanaPrincipal(wx.Frame):
         if self._cargando:
             self.anunciar(_("Espera: todavía se está abriendo otro documento."))
             return
+        # Un paquete no se lee: se importa, y lo que se abre es el documento
+        # que trae dentro.
+        if str(ruta).lower().endswith(".vupaq"):
+            self.al_importar_paquete(None, ruta=str(ruta))
+            return
         # Si ya está abierto se va a su pestaña en vez de abrir otra: dos
         # pestañas del mismo libro son dos sitios donde marcar y guardar la
         # posición, y al cerrar una pisa a la otra.
@@ -1305,17 +1315,7 @@ class VentanaPrincipal(wx.Frame):
         canal.conectar(self._progreso.avanzar)
         self._progreso.mostrar_tras()
 
-        opciones = formatos.OpcionesAnalisis(
-            tablas_en_linea=bool(self.configuracion.obtener("tablas_en_linea")),
-            anunciar_imagenes_sin_texto=bool(
-                self.configuracion.obtener("anunciar_imagenes_sin_texto")),
-            estructura_pdf=bool(self.configuracion.obtener("pdf_estructura", True)),
-            geometria_pdf=bool(self.configuracion.obtener("pdf_geometria", True)),
-            marcar_llamadas_de_nota=bool(
-                self.configuracion.obtener("marcar_llamadas_de_nota", False)),
-            solo_articulo=bool(self.configuracion.obtener("solo_articulo", True)),
-            progreso=canal,
-        )
+        opciones = self._opciones_de_analisis(canal)
         usar_cache = bool(self.configuracion.obtener("usar_cache")) and not releer
 
         def trabajo():
@@ -1354,6 +1354,196 @@ class VentanaPrincipal(wx.Frame):
                 )
 
         threading.Thread(target=trabajo, name="analisis", daemon=True).start()
+
+    def _opciones_de_analisis(self, canal=None):
+        """Los ajustes con los que se convierte un documento, según las opciones."""
+        return formatos.OpcionesAnalisis(
+            tablas_en_linea=bool(self.configuracion.obtener("tablas_en_linea")),
+            anunciar_imagenes_sin_texto=bool(
+                self.configuracion.obtener("anunciar_imagenes_sin_texto")),
+            estructura_pdf=bool(self.configuracion.obtener("pdf_estructura", True)),
+            geometria_pdf=bool(self.configuracion.obtener("pdf_geometria", True)),
+            marcar_llamadas_de_nota=bool(
+                self.configuracion.obtener("marcar_llamadas_de_nota", False)),
+            solo_articulo=bool(self.configuracion.obtener("solo_articulo", True)),
+            progreso=canal,
+            estilo_llamadas=llamadas_nota.estilo_de(self.configuracion),
+            plantilla_llamadas=llamadas_nota.plantilla_de(self.configuracion),
+        )
+
+    # -- paquetes .vupaq ------------------------------------------------------
+
+    def al_exportar_paquete(self, evento) -> None:
+        """Guarda el documento abierto con todos sus datos en un paquete.
+
+        Ver :mod:`nucleo.paquete`.  Antes se guarda la sesión, para que el
+        paquete lleve el marcador que se acaba de poner y la posición de ahora
+        mismo, no la de la última vez que se guardó.
+        """
+        del evento
+        if self.documento is None or not self.ruta_actual:
+            self.anunciar(_("Abre primero el documento que quieres exportar."), inmediato=True)
+            return
+        from interfaz.dialogos.paquete import DialogoExportarPaquete, carpeta_de_importados
+        from nucleo import paquete
+
+        self.guardar_sesion()
+        ruta = str(self.sesion.ruta)
+        datos = self.configuracion.datos_de(ruta)
+        marcadores = sum(1 for m in datos.marcadores if not m.es_nota and not m.es_resaltado)
+        notas = sum(1 for m in datos.marcadores if m.es_nota and not m.es_resaltado)
+        resaltados = sum(1 for m in datos.marcadores if m.es_resaltado)
+        cuantos = {
+            "anotaciones": _("%(m)d marcadores, %(n)d notas, %(r)d resaltados") % {
+                "m": marcadores, "n": notas, "r": resaltados},
+            "descripciones": _("%d descritas") % len(self.descripciones),
+            "pronunciacion": _("%d reglas") % len(datos.pronunciacion or []),
+            "lectura": _("vas por el %d por ciento") % self.documento.porcentaje_en(
+                self.lector.posicion()),
+        }
+        titulo = self.documento.metadatos.titulo or Path(ruta).stem
+        with DialogoExportarPaquete(self, titulo, cuantos) as dialogo:
+            if dialogo.ShowModal() != wx.ID_OK:
+                return
+            partes = dialogo.partes()
+        carpeta = str(self.configuracion.obtener("paquete_carpeta_exportar", "") or "") \
+            or carpeta_de_importados(self.configuracion)
+        nombre = re.sub(r'[<>:"/\\|?*]', "_", Path(ruta).stem) + paquete.EXTENSION
+        with wx.FileDialog(self, _("Guardar el paquete"), defaultDir=carpeta,
+                           defaultFile=nombre,
+                           wildcard=_("Paquetes del Visor Universal (*.vupaq)|*.vupaq"),
+                           style=wx.FD_SAVE | wx.FD_OVERWRITE_PROMPT) as dialogo:
+            if dialogo.ShowModal() != wx.ID_OK:
+                return
+            destino = dialogo.GetPath()
+        if not destino.lower().endswith(paquete.EXTENSION):
+            destino += paquete.EXTENSION
+        self.configuracion.establecer("paquete_carpeta_exportar", str(Path(destino).parent))
+        documento = self.documento
+        self.anunciar(_("Creando el paquete..."))
+
+        def trabajo():
+            try:
+                resumen = paquete.exportar(destino, ruta, documento, self.configuracion,
+                                           partes, self.version)
+                wx.CallAfter(self._paquete_exportado, destino, resumen)
+            except Exception as error:
+                registrar_excepcion(log, "No se ha podido exportar el paquete", error)
+                wx.CallAfter(wx.MessageBox, str(error), _("Exportar un paquete"),
+                             wx.OK | wx.ICON_ERROR, self)
+
+        threading.Thread(target=trabajo, name="paquete", daemon=True).start()
+
+    def _paquete_exportado(self, destino: str, resumen) -> None:
+        """Cuenta qué se ha guardado."""
+        tamano = Path(destino).stat().st_size if Path(destino).is_file() else 0
+        wx.MessageBox(
+            _("Paquete guardado en:\n%(ruta)s\n\nOcupa %(mb).1f MB y lleva %(que)s.") % {
+                "ruta": destino, "mb": tamano / 1048576.0, "que": resumen.frase()},
+            _("Exportar un paquete"), wx.OK | wx.ICON_INFORMATION, self)
+
+    def al_importar_paquete(self, evento, ruta: str = "") -> None:
+        """Importa un paquete: guarda su documento, le pone sus datos y lo abre."""
+        del evento
+        from interfaz.dialogos.paquete import DialogoImportarPaquete
+        from nucleo import paquete
+
+        if not ruta:
+            with wx.FileDialog(self, _("Importar un paquete"),
+                               wildcard=_("Paquetes del Visor Universal (*.vupaq)|*.vupaq"),
+                               style=wx.FD_OPEN | wx.FD_FILE_MUST_EXIST) as dialogo:
+                carpeta = self.configuracion.obtener("ultima_carpeta", "")
+                if carpeta and os.path.isdir(carpeta):
+                    dialogo.SetDirectory(carpeta)
+                if dialogo.ShowModal() != wx.ID_OK:
+                    return
+                ruta = dialogo.GetPath()
+        try:
+            manifiesto = paquete.leer_manifiesto(ruta)
+        except paquete.ErrorPaquete as error:
+            wx.MessageBox(str(error), _("Importar un paquete"), wx.OK | wx.ICON_ERROR, self)
+            return
+        trae_documento = "documento" in (manifiesto.get("partes") or {})
+        abierto = "" if trae_documento else (self.ruta_actual or "")
+        if not trae_documento and not abierto:
+            wx.MessageBox(_("Este paquete no trae el documento, solo sus datos. Abre primero el "
+                            "documento al que pertenecen y vuelve a importarlo."),
+                          _("Importar un paquete"), wx.OK | wx.ICON_INFORMATION, self)
+            return
+        with DialogoImportarPaquete(self, manifiesto, self.configuracion,
+                                    Path(abierto).name if abierto else "") as dialogo:
+            if dialogo.ShowModal() != wx.ID_OK:
+                return
+            partes = dialogo.partes()
+            carpeta = dialogo.carpeta.GetValue().strip()
+            ir_a_posicion = dialogo.ir_a_posicion.GetValue()
+        if "documento" in partes and carpeta:
+            self.configuracion.establecer("paquete_carpeta_importados", carpeta)
+        actual = str(self.sesion.ruta) if (self.documento is not None and self.sesion.ruta) \
+            else ""
+        if "documento" not in partes and not actual:
+            wx.MessageBox(_("Sin el documento, abre primero el libro al que pertenecen los "
+                            "datos."), _("Importar un paquete"), wx.OK | wx.ICON_INFORMATION,
+                          self)
+            return
+        self._preparar_ocr_pdf()
+        opciones = self._opciones_de_analisis()
+        self.anunciar(_("Importando el paquete..."))
+
+        def trabajo():
+            try:
+                destino = (str(paquete.extraer_documento(ruta, carpeta, manifiesto))
+                           if "documento" in partes else actual)
+                documento = cache.cargar(destino, opciones.firma()) \
+                    if self.configuracion.obtener("usar_cache") else None
+                if documento is None:
+                    documento = formatos.analizar(destino, opciones)
+                    if self.configuracion.obtener("usar_cache"):
+                        cache.guardar(documento, opciones.firma())
+                wx.CallAfter(self._aplicar_paquete, ruta, destino, documento, partes,
+                             ir_a_posicion)
+            except Exception as error:
+                registrar_excepcion(log, "No se ha podido importar el paquete", error)
+                wx.CallAfter(wx.MessageBox, str(error), _("Importar un paquete"),
+                             wx.OK | wx.ICON_ERROR, self)
+
+        threading.Thread(target=trabajo, name="paquete", daemon=True).start()
+
+    def _aplicar_paquete(self, ruta_paquete: str, destino: str, documento, partes,
+                         ir_a_posicion: bool) -> None:
+        """Vuelca los datos en el hilo de la ventana y abre el documento.
+
+        Se hace aquí y no en el hilo de trabajo porque si el documento ya está
+        abierto en una pestaña hay que guardar antes lo de esa pestaña y luego
+        darle lo importado: si no, al cerrarla pisaría los datos recién traídos.
+        """
+        from nucleo import paquete
+
+        abierta = None
+        for sesion in self.pestanas.sesiones:
+            if sesion.ruta and _misma_ruta(sesion.ruta, destino):
+                abierta = sesion
+                self.guardar_sesion(sesion)
+        try:
+            resumen = paquete.aplicar(ruta_paquete, destino, documento, self.configuracion,
+                                      partes, reemplazar_posicion=ir_a_posicion)
+        except Exception as error:
+            registrar_excepcion(log, "No se han podido aplicar los datos del paquete", error)
+            wx.MessageBox(str(error), _("Importar un paquete"), wx.OK | wx.ICON_ERROR, self)
+            return
+        datos = self.configuracion.datos_de(destino)
+        if abierta is not None:
+            abierta.marcadores = list(datos.marcadores)
+            if abierta is self.pestanas.actual:
+                self.descripciones = descripciones.Coleccion(destino)
+                if ir_a_posicion:
+                    self.lector.ir_a(datos.posicion)
+                self.refrescar_arbol_propio()
+        else:
+            self.abrir_libro(destino, posicion_inicial=datos.posicion if ir_a_posicion else -1)
+        mensaje = _("Paquete importado: %s.") % resumen.frase()
+        self.anunciar(mensaje)
+        log.info(mensaje)
 
     def _preparar_ocr_pdf(self) -> None:
         """Deja listos los analizadores que reconocen páginas escaneadas.
@@ -3028,6 +3218,42 @@ class VentanaPrincipal(wx.Frame):
         self.anunciar(estadisticas.cuanto_queda(
             self.cronometro, self.documento, self.lector.posicion()), inmediato=True)
 
+    def al_formato_original(self, evento) -> None:
+        """Dice con qué formato está escrito el párrafo en el documento original.
+
+        Es lo que pide quien revisa un trabajo con normas de presentación: la
+        pantalla enseña el texto con la letra de quien lee, y lo que importa
+        es la del documento (ver :mod:`nucleo.formato_original`).  Pulsado dos
+        veces seguidas, lo enseña en una ventana, que se puede leer con calma
+        o en la línea braille.
+        """
+        del evento
+        if self.documento is None:
+            self.anunciar(_("Abre un documento para saber su formato."), inmediato=True)
+            return
+        from nucleo import formato_original
+        from nucleo.marcas import TipoMarca
+
+        posicion = self.lector.posicion()
+        marcas = self.documento.marcas
+        estilo = marcas.marca_que_cubre(TipoMarca.ESTILO, posicion)
+        negrita = marcas.marca_que_cubre(TipoMarca.NEGRITA, posicion) is not None
+        cursiva = marcas.marca_que_cubre(TipoMarca.CURSIVA, posicion) is not None
+        propiedades = formato_original.deserializar(estilo.referencia) if estilo else {}
+        frase = formato_original.describir(propiedades, negrita, cursiva)
+        if not frase:
+            frase = _("El documento no dice con qué formato está escrito este párrafo. "
+                      "Los textos sin formato, como un TXT o un Markdown, no lo tienen, y "
+                      "muchos EPUB tampoco lo declaran.")
+        ahora = time.monotonic()
+        segunda = ahora - getattr(self, "_ultimo_formato", 0.0) < 1.2
+        self._ultimo_formato = ahora
+        if segunda:
+            wx.MessageBox(frase, _("Formato original del párrafo"),
+                          wx.OK | wx.ICON_INFORMATION, self)
+        else:
+            self.anunciar(frase, inmediato=True)
+
     def al_informacion(self, evento) -> None:
         """Muestra los datos y las estadísticas del libro."""
         if self.documento is None:
@@ -4144,16 +4370,34 @@ class VentanaPrincipal(wx.Frame):
         """
         if not self.configuracion.obtener("ollama_cerrar_al_salir", True):
             return
-        try:
-            from nucleo.ia import ollama
 
-            if ollama.instalado():
-                ollama.gestor.detener(forzar=True)
-        except Exception as error:
-            registrar_excepcion(log, "No se ha podido cerrar la IA local", error)
+        def cerrar():
+            try:
+                from nucleo.ia import ollama
+
+                if ollama.instalado():
+                    ollama.gestor.detener(forzar=True)
+            except Exception as error:
+                registrar_excepcion(log, "No se ha podido cerrar la IA local", error)
+
+        # En un hilo **no** de fondo: Python espera a que acabe antes de salir
+        # —así el servidor no se queda vivo—, pero la ventana ya no está
+        # esperándolo.  Parar Ollama y sus ayudantes puede llevar unos
+        # segundos, y era lo que hacía que cerrar el programa pareciera
+        # colgado.
+        threading.Thread(target=cerrar, name="cerrar-ia-local", daemon=False).start()
 
     def _al_cerrar_ventana(self, evento) -> None:
         """Guarda la sesión y las preferencias antes de cerrar."""
+        # Lo primero, quitarla de la vista: guardar, sincronizar y parar la IA
+        # local llevan su rato, y con la ventana todavía en pantalla parecía
+        # que el programa no quería irse.  El trabajo es el mismo; lo que
+        # cambia es que ya no se espera mirándolo.
+        try:
+            self.Hide()
+        except Exception:
+            pass
+        despertar_audio.despertador.apagar()
         try:
             self.guardar_todas_las_sesiones()
             self.anotar_documentos_abiertos()

@@ -122,6 +122,11 @@ instalar nada. Tus ajustes, marcadores y notas viajan con él.
 ### Estudiar
 
 - **Marcadores, notas y resaltados**, con su cuaderno de estudio por temas.
+- **Paquetes `.vupaq`**: un libro con todo lo que has hecho en él —posición,
+  notas, resaltados, descripciones de imágenes, pronunciación— en un solo archivo,
+  para llevarlo a otro equipo o al teléfono.
+- **El formato original** de cada párrafo (fuente, tamaño, sangría, alineación),
+  para revisar trabajos con normas de presentación.
 - **Copiar con la cita hecha**, **repasar lo marcado** y **practicar** con
   ejercicios sobre el propio documento.
 - **Palabras relacionadas**: búsqueda por significado aprendida de tu propia
@@ -132,6 +137,8 @@ instalar nada. Tus ajustes, marcadores y notas viajan con él.
 - Describir imágenes, resumir capítulos, preguntar sobre el documento y definir
   palabras, con un servicio de tu elección **o con un modelo instalado en tu
   propio equipo**. El programa funciona entero sin ella.
+- **Resistente a los cortes de red**: reintenta solo, sin que tengas que tocar
+  nada, aunque un filtro como AdGuard o un antivirus corte conexiones.
 
 ### Accesibilidad, de verdad
 

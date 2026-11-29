@@ -40,7 +40,7 @@ import wx
 from interfaz.temporizadores import parar_al_destruir
 from interfaz.accesible import etiquetar, fila_etiquetada
 from interfaz.dialogos import ayuda_opcion
-from nucleo import omisiones, pronunciacion, quimica, segmentador
+from nucleo import despertar_audio, omisiones, pronunciacion, quimica, segmentador
 from nucleo.idioma import _
 from nucleo.marcas import TipoMarca
 from nucleo.registro import obtener_registro
@@ -302,9 +302,11 @@ class LectorEnVozAlta:
                 self.empezar(posicion)
                 return
             self.sintetizador.continuar()
+            despertar_audio.al_empezar_a_leer(self._configuracion())
             self.ventana.anunciar(_("Se sigue leyendo."), inmediato=True)
         else:
             self.sintetizador.pausar()
+            despertar_audio.al_dejar_de_leer(self._configuracion())
             self._llevar_cursor(al_parar=True)
             self.ventana.anunciar(_("Lectura en pausa."), inmediato=True)
 
@@ -314,6 +316,7 @@ class LectorEnVozAlta:
             return
         self.aplicar_ajustes()
         self._leyendo = True
+        despertar_audio.al_empezar_a_leer(self._configuracion())
         self.frase = (desde, desde)
         log.info("Lectura en voz alta desde la posición %d", desde)
         if not self._decir_desde(desde):
@@ -369,6 +372,8 @@ class LectorEnVozAlta:
         self._temporizador.Stop()
         self.sintetizador.detener()
         self._leyendo = False
+        if estaba:
+            despertar_audio.al_dejar_de_leer(self._configuracion())
         self.ventana.lector._quitar_resalte()
         if estaba:
             self._llevar_cursor(al_parar=True)

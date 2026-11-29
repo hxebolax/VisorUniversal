@@ -27,6 +27,7 @@ import urllib.error
 import urllib.request
 
 from ..idioma import _
+from nucleo import red
 from nucleo.registro import obtener_registro
 
 log = obtener_registro(__name__)
@@ -142,9 +143,11 @@ class OpenAI:
                          "Content-Type": "application/json",
                          "Accept": "application/json"})
             try:
-                with urllib.request.urlopen(
-                        peticion, timeout=tiempo or self.tiempo_espera) as r:
-                    respuesta = json.loads(r.read().decode("utf-8", errors="replace"))
+                # Los cortes pasajeros —un antivirus o un filtro de anuncios
+                # que corta la conexión, un 502 del servicio— se reintentan
+                # solos; la cuota se resuelve aquí abajo cambiando de clave.
+                respuesta = red.pedir_json(peticion, tiempo or self.tiempo_espera,
+                                           intentos=4)
             except Exception as error:
                 ultimo = error
                 if _es_de_cuota(error) and numero < len(self.claves):
@@ -218,8 +221,7 @@ class OpenAI:
             direccion, headers={"Authorization": "Bearer %s" % self.claves[0],
                                 "Accept": "application/json"})
         try:
-            with urllib.request.urlopen(peticion, timeout=min(self.tiempo_espera, 30.0)) as r:
-                respuesta = json.loads(r.read().decode("utf-8", errors="replace"))
+            respuesta = red.pedir_json(peticion, min(self.tiempo_espera, 30.0), intentos=3)
         except Exception as error:
             raise ConnectionError(_mensaje_de_error(error)) from error
         nombres = [str(ficha.get("id", "")) for ficha in respuesta.get("data") or []]

@@ -349,6 +349,9 @@ msgstr "%(horas)s and %(minutos)s"
 msgid "%(lista)s y %(ultimo)s"
 msgstr "%(lista)s and %(ultimo)s"
 
+msgid "%(m)d marcadores, %(n)d notas, %(r)d resaltados"
+msgstr "%(m)d bookmarks, %(n)d notes, %(r)d highlights"
+
 msgid "%(nombre)s: %(fila)d de %(total)d."
 msgstr "%(nombre)s: %(fila)d of %(total)d."
 
@@ -363,6 +366,9 @@ msgstr "%(numero)d. %(titulo)s"
 
 msgid "%(palabra)s — %(fuente)s"
 msgstr "%(palabra)s — %(fuente)s"
+
+msgid "%(pt)s puntos (%(px)s píxeles)"
+msgstr "%(pt)s points (%(px)s pixels)"
 
 msgid "%(que)s Lleva %(cuanto)d segundos sin avanzar; puede ser la conexión."
 msgstr "%(que)s It takes %(cuanto)d seconds without advancing; It could be the connection."
@@ -397,6 +403,9 @@ msgstr "%d MB"
 msgid "%d a medias"
 msgstr "%d part-read"
 
+msgid "%d anotaciones no estaban en el mismo sitio exacto y se han colocado por su texto o por el porcentaje"
+msgstr "%d annotations were not in the exact same place and have been placed by their text or by percentage"
+
 msgid "%d archivo adjunto"
 msgstr "%d attached file"
 
@@ -415,11 +424,20 @@ msgstr "%d form field"
 msgid "%d campos de formulario"
 msgstr "%d form fields"
 
+msgid "%d correcciones de estructura"
+msgstr "%d structure fixes"
+
 msgid "%d de las %d imágenes del documento no traen descripción."
 msgstr "%d of the %d images in the document have no description."
 
 msgid "%d de sus %d imágenes no llevan descripción"
 msgstr "%d of its %d images carry no description"
+
+msgid "%d descripciones de imágenes"
+msgstr "%d image descriptions"
+
+msgid "%d descritas"
+msgstr "%d described"
 
 msgid "%d elementos corregidos"
 msgstr "%d corrected elements"
@@ -520,6 +538,9 @@ msgstr "%d footnotes"
 msgid "%d palabras, %d líneas, %d bloques, %d tablas"
 msgstr "%d words, %d lines, %d blocks, %d tables"
 
+msgid "%d pasajes resaltados"
+msgstr "%d highlighted passages"
+
 msgid "%d por ciento"
 msgstr "%d per cent"
 
@@ -534,6 +555,12 @@ msgstr "%d pages"
 
 msgid "%d que ya no están en su sitio"
 msgstr "%d no longer where they were"
+
+msgid "%d reglas"
+msgstr "%d rules"
+
+msgid "%d reglas de pronunciación"
+msgstr "%d pronunciation rules"
 
 msgid "%d resaltados"
 msgstr "%d highlights"
@@ -558,6 +585,9 @@ msgstr "%d are no longer on the disk."
 
 msgid "%d. %s: NO se ha podido describir (%s)\n"
 msgstr "%d. %s: could NOT be described (%s)\n"
+
+msgid "%d. %s: ha fallado; se volverá a intentar al final (%s)\n"
+msgstr "%d. %s: failed; will be tried again at the end (%s)\n"
 
 msgid "%s\n\n%s\n\n%s\n\nPulsa Siguiente para descargar el motor."
 msgstr "%s\n\n%s\n\n%s\n\nClick Next to download the engine."
@@ -589,6 +619,9 @@ msgstr "%s Recording length: %s. Control+Space to listen to it, Control+Alt+R fo
 msgid "%s GB"
 msgstr "%s GB"
 
+msgid "%s centímetros"
+msgstr "%s centimeters"
+
 msgid "%s de %s"
 msgstr "%s of %s"
 
@@ -601,6 +634,9 @@ msgstr "%s is free. Press Assign."
 msgid "%s et al."
 msgstr "%s et al."
 
+msgid "%s milímetros"
+msgstr "%s millimeters"
+
 msgid "%s no ha podido arrancar.\n\n%s: %s\n\nEncontrarás los detalles en el registro:\n%s"
 msgstr "%s could not start.\n\n%s: %s\n\nYou will find the details in the log:\n%s"
 
@@ -609,6 +645,18 @@ msgstr "%s will not work. %s"
 
 msgid "%s palabras"
 msgstr "%s words"
+
+msgid "%s por ciento"
+msgstr "%s percent"
+
+msgid "%s pulgadas"
+msgstr "%s inches"
+
+msgid "%s puntos"
+msgstr "%s points"
+
+msgid "%s veces la letra"
+msgstr "%s times the letter"
 
 msgid "%s y %s"
 msgstr "%s and %s"
@@ -925,11 +973,17 @@ msgstr "&Tags, separated by commas:"
 msgid "&Exportar"
 msgstr "&Export"
 
+msgid "&Exportar..."
+msgstr "&Export..."
+
 msgid "&Expresión regular"
 msgstr "&Regular expression"
 
 msgid "&Filtrar por título, autor, serie, etiqueta o colección:"
 msgstr "&Filter by title, author, series, tag or collection:"
+
+msgid "&Formato original del párrafo"
+msgstr "&Original paragraph format"
 
 msgid "&Formato:"
 msgstr "&Format:"
@@ -1056,6 +1110,9 @@ msgstr "&Books:"
 
 msgid "&Lista de pestañas..."
 msgstr "&List of tabs..."
+
+msgid "&Llevar el cursor a donde iba el paquete"
+msgstr "&Move the cursor to where the package was going"
 
 msgid "&Lo que se propone corregir:"
 msgstr "&What it proposes to correct:"
@@ -1254,6 +1311,9 @@ msgstr "&What to remove from the chosen documents:"
 
 msgid "&Qué se escribe:"
 msgstr "&What gets written:"
+
+msgid "&Qué trae el paquete:"
+msgstr "&What's in the package:"
 
 msgid "&Recargar"
 msgstr "&Reload"
@@ -1546,6 +1606,12 @@ msgstr "(no voice installed)"
 msgid "(no se dice)"
 msgstr "(not said)"
 
+msgid "(nota %s)"
+msgstr "(note %s)"
+
+msgid "(nota)"
+msgstr "(note)"
+
 msgid "(p. %s)"
 msgstr "(p. %s)"
 
@@ -1729,6 +1795,9 @@ msgstr "Opens the list of all the folders and calibre libraries your books come 
 msgid "Abre la misma tabla en el visor HTML, donde tu lector de pantalla usa **sus propias órdenes de tabla**: ir a la celda de al lado, leer el encabezado de esta columna, saltar a la primera fila.\n\nMerece la pena en las tablas grandes; en una de tres filas, la rejilla de aquí basta."
 msgstr "Open the same table in the HTML viewer, where your screen reader uses **its own table commands**: go to the next cell, read the header of this column, jump to the first row.\n\nIt's worth it on big boards; In one with three rows, the grid here is enough."
 
+msgid "Abre la ventana de carpetas de Windows para elegir dónde guardar el documento que trae el paquete."
+msgstr "Open the Windows folders window to choose where to save the document included in the package."
+
 msgid "Abre las preferencias de la aplicación."
 msgstr "Opens the application preferences."
 
@@ -1740,6 +1809,9 @@ msgstr "Open whatever has been taken out of the image in the viewer, where the s
 
 msgid "Abre los mandos del reproductor y la lista de capítulos y páginas."
 msgstr "Opens the player controls and the list of chapters and pages."
+
+msgid "Abre primero el documento que quieres exportar."
+msgstr "First open the document you want to export."
 
 msgid "Abre todas las notas al pie del libro, con su texto entero, para leerlas de seguido, buscar en ellas, ir a donde se citan o saltar a la nota."
 msgstr "Open all the footnotes of the book, with their entire text, to read them continuously, search them, go to where they are cited or jump to the note."
@@ -1759,6 +1831,9 @@ msgstr "Open a document so it can be read aloud."
 msgid "Abre un documento para saber cuánto queda."
 msgstr "Open a document to find out how much is left."
 
+msgid "Abre un documento para saber su formato."
+msgstr "Open a document to find out its format."
+
 msgid "Abre un documento y vuelve a intentarlo: se practica sobre el que estés leyendo."
 msgstr "Open a document and try again: practice on the one you are reading."
 
@@ -1767,6 +1842,9 @@ msgstr "Open a menu with two orders:\n\nADD VOICE ENGINE asks for a package file
 
 msgid "Abre un menú con las maneras de buscar libros parecidos al que tiene el foco: de la misma serie, del mismo autor (uno por cada autor que tenga), de la misma colección, con la misma etiqueta o de la misma editorial.\n\nAl elegir una, la lista se queda con esos libros y el foco sigue en el libro del que partías. Por ejemplo, desde un libro de Harry Potter, «De la misma serie» trae todos los de la saga, ordenados por su número.\n\nPor dentro es lo mismo que elegir «Agrupar por» y el grupo a mano, solo que de una vez: lo que queda se puede ordenar, filtrar, exportar o buscar dentro igual que cualquier grupo. Para volver a verlo todo, elige «Todos» en la lista de grupos.\n\nEl mismo menú sale con la tecla de aplicaciones o Mayús+F10 en la lista de libros."
 msgstr "Opens a menu with the ways to find books similar to the focused one: from the same series, by the same author (one entry per author), from the same collection, with the same tag or from the same publisher.\n\nWhen you choose one, the list keeps only those books and the focus stays on the book you started from. For example, from a Harry Potter book, «From the same series» brings all the books in the saga, sorted by their number.\n\nInternally it is the same as choosing «Group by» and the group by hand, only in one step: what remains can be sorted, filtered, exported or searched like any other group. To see everything again, choose «All» in the group list.\n\nThe same menu appears with the Applications key or Shift+F10 in the book list."
+
+msgid "Abre un paquete hecho aquí o en otro programa: guarda el documento, le pone todos sus datos sin borrar los que ya tuvieras y lo abre. También se puede abrir con Control+O o con doble clic en el explorador."
+msgstr "Open a package made here or in another program: save the document, put all your data in it without deleting what you already have and open it. It can also be opened with Control+O or by double-clicking in the explorer."
 
 msgid "Abre una ventana donde se pulsa la combinación que se quiera. Se recoge tal cual se pulse, así que no hay que escribirla."
 msgstr "Opens a window where you click the combination you want. It is picked up as it is pressed, so you don't have to write it down."
@@ -1993,6 +2071,9 @@ msgstr "When &minimising, leave the program only in the system tray"
 msgid "Al &pausar o detener, dejar el cursor:"
 msgstr "When &pausing or stopping, leave the cursor:"
 
+msgid "Al abrir el libro, el cursor se pone donde iba quien hizo el paquete. Desmárcalo para quedarte donde ibas tú en este equipo; el resto de los datos se trae igual."
+msgstr "When you open the book, the cursor is placed where the person who made the package went. Uncheck it to stay where you were on this team; the rest of the data is brought in the same."
+
 msgid "Al abrir el programa se pregunta al servidor si hay una versión más moderna que la instalada.\n\nEs una consulta diminuta —unos cientos de bytes— que se hace en segundo plano y no retrasa la apertura del documento. Si no hay versión nueva, o si no hay conexión, no dice nada: solo habla cuando hay algo que decir.\n\nSi aparece una versión nueva se te ofrece instalarla, con un botón para dejarlo para otro rato. La instalación no toca tus ajustes, tus marcadores ni tus documentos.\n\nRecomendado: activado. Enterarse de que hay una corrección esperando es la diferencia entre tenerla y no tenerla."
 msgstr "When the program opens, the server is asked whether there is a version newer than the installed one.\n\nIt is a tiny request —a few hundred bytes— made in the background that does not delay opening the document. If there is no new version, or no connection, it says nothing: it only speaks when there is something to say.\n\nIf a new version turns up you are offered to install it, with a button to leave it for another time. Installing does not touch your settings, your bookmarks or your documents.\n\nRecommended: on. Finding out that a fix is waiting is the difference between having it and not."
 
@@ -2160,6 +2241,9 @@ msgstr "Model file (.&gguf):"
 
 msgid "Archivo del &proyector de visión (.gguf), opcional:"
 msgstr "Vision projector &file (.gguf), optional:"
+
+msgid "Archivo: %s"
+msgstr "File: %s"
 
 msgid "Archivo: %s  |  %d por %d píxeles"
 msgstr "File: %s  |  %d by %d pixels"
@@ -2767,6 +2851,9 @@ msgstr "Folder to put the audio in"
 msgid "Carpeta donde dejar el libro DAISY"
 msgstr "Folder in which to leave the DAISY book"
 
+msgid "Carpeta donde se guarda el docum&ento:"
+msgstr "Folder where the document is sav&ed:"
+
 msgid "Carpeta que sincronizas por tu cuenta"
 msgstr "Folder you sync yourself"
 
@@ -2896,6 +2983,9 @@ msgstr "Comment"
 msgid "Comentario de %s"
 msgstr "Comment by %s"
 
+msgid "Como vienen en el libro: [12]"
+msgstr "As they come in the book: [12]"
+
 msgid "Completando los libros sueltos: %(hecho)d de %(total)d"
 msgstr "Completing the standalone books: %(hecho)d of %(total)d"
 
@@ -2989,6 +3079,12 @@ msgstr "With the memory you have free right now, you can fit %d of the %d models
 msgid "Con la misma etiqueta"
 msgstr "With the same tag"
 
+msgid "Con la palabra nota, entre paréntesis: (nota 12)"
+msgstr "With the word note, in parentheses: (note 12)"
+
+msgid "Con la palabra nota: [nota 12]"
+msgstr "With the word note: [note 12]"
+
 msgid "Con la tecla H se salta de encabezado en encabezado; con Mayús+H, hacia atrás."
 msgstr "Using the H key you jump from heading to heading; with Mayús+H, backwards."
 
@@ -3018,6 +3114,9 @@ msgstr "With a sound"
 
 msgid "Con un sonido y diciéndolos"
 msgstr "With a sound and by speaking them"
+
+msgid "Con una forma propia"
+msgstr "With its own shape"
 
 msgid "Con&fianza mínima para quedarse con una palabra, de 0 a 90:"
 msgstr "Minimum con&fidence to keep a word, from 0 to 90:"
@@ -3226,6 +3325,9 @@ msgstr "Copied: %d lines."
 msgid "Copiando %(que)s al almacén: %(cuanto)d por ciento."
 msgstr "Copying %(que)s to warehouse: %(cuanto)d percent."
 
+msgid "Copiando el documento..."
+msgstr "Copying the document..."
+
 msgid "Copiar con la &cita..."
 msgstr "Copy with the &citation..."
 
@@ -3283,6 +3385,12 @@ msgstr "Copy reference only"
 msgid "Corre&gir el documento"
 msgstr "&Correct the document"
 
+msgid "Correcciones de estructura"
+msgstr "Structure fixes"
+
+msgid "Correcciones de estructura (títulos, descripciones)"
+msgstr "Structure fixes (titles, descriptions)"
+
 msgid "Correcciones guardadas: %s."
 msgstr "Saved corrections: %s."
 
@@ -3321,6 +3429,9 @@ msgstr "Three example profiles created. Pick one and press “Use this profile�
 
 msgid "Creando el modelo en Ollama..."
 msgstr "Creating the model in Ollama..."
+
+msgid "Creando el paquete..."
+msgstr "Creating the package..."
 
 msgid "Crear tres perfiles de &ejemplo"
 msgstr "Create three &example profiles"
@@ -3397,6 +3508,9 @@ msgstr "How long do you wait before giving up on a request?\n\nWith a local mode
 msgid "Cuánto se separa lo oscuro de lo claro antes de reconocer. 10 es no tocar nada.\n\nSube el contraste para que la letra destaque del fondo. Pasarse tampoco es bueno: por encima de 40 la letra fina empieza a romperse.\n\nRecomendado: 30, que es lo que mejor salió en las pruebas. Si el documento ya es blanco y negro limpio, bájalo a 10: no hace falta."
 msgstr "How far apart the dark and the light are pushed before recognising. 10 is leave it alone.\n\nRaise the contrast so the lettering stands out from the background. Overdoing it is no good either: above 40 thin lettering starts to break up.\n\nRecommended: 30, which came out best in the tests. If the document is already clean black and white, lower it to 10: it is not needed."
 
+msgid "Cuánto sigue despierto al parar"
+msgstr "How long are you still awake when you stop?"
+
 msgid "Cuánto texto es capaz de tener en cuenta el modelo de una vez, medido en fichas (más o menos, tres cuartos de palabra cada una).\n\nA 0 se usa el que traiga el propio modelo, que es lo que conviene salvo que sepas lo que haces. Subirlo permite preguntar sobre trozos más largos, pero **gasta mucha más memoria** y puede hacer que el modelo no quepa.\n\nRecomendado: 0.\n\nCambiar esto pide reiniciar el servidor."
 msgstr "How much text the model is able to take into account at once, measured in tokens (more or less, three-quarters of a word each).\n\nAt 0, the one that comes with the model itself is used, which is what is convenient unless you know what you are doing. Uploading it allows you to ask about longer chunks, but **uses a lot more memory** and can make the model not fit.\n\nRecommended: 0.\n\nChanging this requires restarting the server."
 
@@ -3438,6 +3552,12 @@ msgstr "How chemical formulas are said"
 
 msgid "Cómo se escribe la referencia: APA, MLA, Chicago o ISO 690.\n\nRecomendado: el que te pidan en la asignatura o en la revista. Si no te piden ninguno, APA es el más extendido."
 msgstr "How to write the reference: APA, MLA, Chicago or ISO 690.\n\nRecommended: the one they ask you for in the subject or in the magazine. If they don't ask you for one, APA is the most widespread."
+
+msgid "Cómo se escriben las &llamadas de nota (requiere volver a abrir el libro):"
+msgstr "How to write note ca&lls (requires reopening the book):"
+
+msgid "Cómo se escriben las llamadas de nota"
+msgstr "How to write note calls"
 
 msgid "Cómo se llama esta carpeta o biblioteca dentro del programa. Es lo que sale al agrupar por «Biblioteca o carpeta» y en la ficha de cada libro. No cambia nada en el disco."
 msgstr "What this folder or library is called inside the program. It is what appears when grouping by “Library or folder” and in each book's details. It changes nothing on disk."
@@ -3609,9 +3729,6 @@ msgstr "Say how far the reading has got"
 
 msgid "Decir por dónde voy."
 msgstr "Say where I am."
-
-msgid "Decir «&nota» en las llamadas de nota (requiere volver a abrir el libro)"
-msgstr "Say “&note” at footnote references (requires reopening the book)"
 
 msgid "Deducir la estructura de los PDF que no la traen"
 msgstr "Deduce the structure of PDFs that do not have it"
@@ -3790,6 +3907,9 @@ msgstr "Describe all the images"
 msgid "Descripciones"
 msgstr "Descriptions"
 
+msgid "Descripciones de las imágenes"
+msgstr "Image Descriptions"
+
 msgid "Descripción"
 msgstr "Description"
 
@@ -3937,6 +4057,9 @@ msgstr "Pronunciation &dictionary..."
 msgid "Diccionario de pronunciación"
 msgstr "Pronunciation dictionary"
 
+msgid "Dice con qué fuente, tamaño, sangría, alineación e interlineado está escrito el párrafo en el documento original, aunque en pantalla lo veas con tu letra. Sirve para revisar trabajos con normas de presentación. Pulsado dos veces seguidas, lo enseña en una ventana para leerlo con calma o en braille."
+msgstr "It says with what font, size, indentation, alignment and line spacing the paragraph is written in the original document, even if you see it on the screen in your handwriting. It is used to review works with presentation standards. Pressed twice in a row, it shows it in a window to read it calmly or in braille."
+
 msgid "Dice cuántas veces sale en el documento entero, sin moverte de donde estás.\n\nCon la vista, la barra de desplazamiento ya da esa idea. De oído no hay manera de saber si una palabra sale dos veces o doscientas, y eso cambia lo que uno hace después."
 msgstr "It says how many times it appears in the entire document, without moving from where you are.\n\nWith the view, the scroll bar already gives that idea. By ear there is no way to know if a word comes out twice or two hundred, and that changes what you do next."
 
@@ -4024,6 +4147,9 @@ msgstr "Document to open on startup (optional)."
 msgid "Documento sin estructura: solo texto corrido."
 msgstr "Document with no structure: running text only."
 
+msgid "Documento: %s"
+msgstr "Document: %s"
+
 msgid "Documentos PDF"
 msgstr "PDF documents"
 
@@ -4072,8 +4198,14 @@ msgstr "Where updates are looked for"
 msgid "Dónde se dejan los archivos de audio.\n\nSe propone la carpeta del documento, o la última que usaste. Conviene una carpeta vacía o propia del libro: si eliges un archivo por capítulo pueden salir decenas de archivos.\n\nAl terminar se te ofrece abrirla, para copiarlos al móvil sin buscarlos."
 msgstr "Where the audio files are left.\n\nThe document's folder is proposed, or the last one you used. An empty folder, or one belonging to the book, is best: if you choose one file per chapter there can be dozens of files.\n\nWhen it finishes you are offered to open it, so you can copy them to your phone without hunting for them."
 
+msgid "Dónde se guarda el documento"
+msgstr "Where is the document saved?"
+
 msgid "E&liminar"
 msgstr "De&lete"
+
+msgid "E&xaminar..."
+msgstr "E&xamine..."
 
 msgid "E&xportar fichas..."
 msgstr "E&xport details..."
@@ -4201,6 +4333,9 @@ msgstr "The help file uses an unknown compression."
 msgid "El archivo de navegación del libro DAISY no se puede leer."
 msgstr "The DAISY book's navigation file cannot be read."
 
+msgid "El archivo del libro tal cual, byte a byte. Es lo que hace que el paquete se abra solo en otro equipo o en el teléfono, sin tener que buscar el libro.\n\nDesmárcalo para mandar solo tus datos a quien ya tiene el libro: el paquete pesa entonces unos pocos kilobytes, y al importarlo se aplican al documento que esté abierto."
+msgstr "The book file as is, byte by byte. This is what makes the package open on its own on another computer or on your phone, without having to search for the book.\n\nUncheck it to only send your data to whoever already has the book: the package then weighs a few kilobytes, and when imported it is applied to the document that is open."
+
 msgid "El archivo estaba dañado y se ha leído desde una copia reparada. Esa copia ya no conserva la firma digital del original."
 msgstr "The file was damaged and has been read from a repaired copy. That copy no longer keeps the digital signature of the original."
 
@@ -4260,6 +4395,12 @@ msgstr "The file is not an RTF document."
 
 msgid "El archivo no es un libro KFX."
 msgstr "The file is not a KFX book."
+
+msgid "El archivo no es un paquete del Visor Universal."
+msgstr "The file is not a Universal Viewer package."
+
+msgid "El archivo no es un paquete del Visor Universal: le falta «paquete.json»."
+msgstr "The file is not a Universal Viewer package: it is missing \"paquete.json\"."
 
 msgid "El archivo no es una hoja de cálculo válida."
 msgstr "The file is not a valid spreadsheet."
@@ -4387,6 +4528,9 @@ msgstr "The navigation document contains no table of contents."
 msgid "El documento de navegación «%s» no está dentro del EPUB."
 msgstr "The navigation document «%s» is not inside the EPUB."
 
+msgid "El documento del paquete está dañado: no coincide con su huella."
+msgstr "The package document is damaged: it does not match its fingerprint."
+
 msgid "El documento entero"
 msgstr "The whole document"
 
@@ -4420,6 +4564,9 @@ msgstr "The document does not declare a title of its own in its metadata."
 msgid "El documento no dice %s. Complétalo aquí antes de copiar si lo necesitas."
 msgstr "The document does not give %s. Fill it in here before copying if you need it."
 
+msgid "El documento no dice con qué formato está escrito este párrafo. Los textos sin formato, como un TXT o un Markdown, no lo tienen, y muchos EPUB tampoco lo declaran."
+msgstr "The document does not say in what format this paragraph is written. Plain texts, such as a TXT or Markdown, do not have it, and many EPUBs do not declare it either."
+
 msgid "El documento no indica qué archivo contiene esta imagen."
 msgstr "The document does not say which file holds this image."
 
@@ -4434,6 +4581,9 @@ msgstr "The document has no headings, but it does have its own table of contents
 
 msgid "El documento no tiene ningún encabezado ni índice: no se puede recorrer, solo leer de principio a fin."
 msgstr "The document has no headings and no table of contents: it cannot be browsed, only read from beginning to end."
+
+msgid "El documento original"
+msgstr "The original document"
 
 msgid "El documento saldrá como un libro DAISY 3 de %d capítulos, con su índice y sus páginas."
 msgstr "The document will come out as a DAISY 3 book of %d chapters, with its table of contents and its pages."
@@ -4600,6 +4750,12 @@ msgstr "The downloaded package does not look like this program, so it will not b
 msgid "El paquete descargado no trae el programa de Ollama."
 msgstr "The downloaded package does not include the Ollama program."
 
+msgid "El paquete es de una versión más nueva del formato (%s). Actualiza el programa para poder abrirlo."
+msgstr "The package is from a newer version of the format (%s). Update the program to be able to open it."
+
+msgid "El paquete está dañado o no se puede leer: %s"
+msgstr "The package is damaged or cannot be read: %s"
+
 msgid "El paquete está dañado: no se puede leer «%s»."
 msgstr "The package is damaged: “%s” cannot be read."
 
@@ -4717,6 +4873,9 @@ msgstr "The text of the note"
 msgid "El trozo de texto tal y como se va a copiar. Se puede recortar aquí mismo antes de copiarlo: lo que quede es lo que se pega."
 msgstr "The piece of text as it is to be copied. You can cut it right here before copying it: whatever is left is what is pasted."
 
+msgid "El título y el autor del documento, el programa y la fecha con que se hizo el paquete y las partes que trae, una por renglón. Recórrelo con las flechas."
+msgstr "The title and author of the document, the program and the date with which the package was made and the parts it contains, one per line. Go through it with the arrows."
+
 msgid "El volumen con el que suena la grabación, sin tocar el del resto del sistema."
 msgstr "The volume at which the recording plays, without touching the rest of the system."
 
@@ -4756,6 +4915,9 @@ msgstr "C&hoose folder..."
 msgid "Elegir el modelo"
 msgstr "Choose the model"
 
+msgid "Elegir la carpeta"
+msgstr "Choose the folder"
+
 msgid "Elegir la copia de seguridad"
 msgstr "Choose the backup"
 
@@ -4789,6 +4951,9 @@ msgstr "Choose how the books are split up in the list of groups next to it: by c
 msgid "Elige de qué son los elementos de la lista.\n\nLos tres primeros son TUYOS: los marcadores, las notas y los resaltados que hayas puesto en este documento, con el porcentaje delante para situarlos. Van primero porque al volver a un libro ya trabajado es lo primero que se busca.\n\nDespués va lo que trae el documento: encabezados, imágenes, tablas, enlaces, notas al pie, citas, listas o fórmulas.\n\nEntre paréntesis va cuántos hay de cada clase, así que este desplegable ya es por sí solo el resumen de lo que hay y de lo que has dejado puesto."
 msgstr "Choose what the list items are made of.\n\nThe first three are YOURS: the bookmarks, notes and highlights that you have put in this document, with the percentage in front to place them. They come first because when returning to a book already worked on it is the first thing you look for.\n\nNext comes what the document contains: headers, images, tables, links, footnotes, quotes, lists or formulas.\n\nIn parentheses is how many there are of each type, so this drop-down list in itself is the summary of what there is and what you have left on."
 
+msgid "Elige dónde guardar el documento"
+msgstr "Choose where to save the document"
+
 msgid "Elige el archivo del modelo"
 msgstr "Choose the model file"
 
@@ -4803,6 +4968,9 @@ msgstr "Choose the vision projector"
 
 msgid "Elige la carpeta del libro DAISY"
 msgstr "Choose the DAISY book's folder"
+
+msgid "Elige la forma en que aparece en el texto el numerito que remite a una nota: como viene en el libro («[12]»), entre paréntesis («(12)»), solo el número, con la palabra nota delante («[nota 12]» o «(nota 12)») o con una forma propia que escribes en la casilla de al lado.\n\nImporta porque es lo que oyes en la lectura continua del lector de pantalla. Con NVDA en el nivel de puntuación «algunos», los corchetes se pronuncian y los paréntesis no: «(12)» suena «doce» y «[12]», «corchete doce corchete». En un libro con cientos de notas, la diferencia se nota.\n\nAl cambiarlo hay que volver a abrir el libro; los marcadores, las notas y por dónde ibas no se pierden."
+msgstr "Choose the way in which the number that refers to a note appears in the text: as it appears in the book (\"[12]\"), in parentheses (\"(12)\"), just the number, with the word note in front (\"[note 12]\" or \"(note 12)\") or with your own form that you write in the box next to it.\n\nIt matters because it's what you hear in the continuous reading of the screen reader. With NVDA at the \"some\" punctuation level, brackets are pronounced and parentheses are not: \"(12)\" sounds \"twelve\" and \"[12]\" sounds \"bracket twelve bracket.\" In a book with hundreds of notes, the difference is noticeable.\n\nWhen changing it you have to open the book again; Bookmarks, notes and where you were going are not lost."
 
 msgid "Elige la voz del sistema, su velocidad y su volumen. La velocidad de las grabaciones DAISY se ajusta aparte, en Opciones."
 msgstr "Choose the system voice, its speed and its volume. The speed of DAISY recordings is set separately, in Options."
@@ -4918,8 +5086,8 @@ msgstr "In your books, these words appear in the same passages as «%s».\nTick 
 msgid "En un PDF sin etiquetar —la inmensa mayoría— el programa **mide** cada página y deduce lo que el archivo no dice: los títulos por su tamaño de letra y su numeración, las listas por sus viñetas, las tablas por cómo se alinean sus columnas, las notas al pie por estar abajo y en letra menor.\n\nEs la diferencia entre un churro de texto sin apartados y un documento que se recorre con H, T y L.\n\nRecomendado: activado. Se apaga si en un archivo concreto la deducción hace más daño que bien; y un título suelto mal deducido se arregla mejor con Control+Mayús+E encima de él."
 msgstr "In an unlabeled PDF - the vast majority - the program **measures** each page and deduces what the file does not say: the titles by their font size and numbering, the lists by their bullets, the tables by how their columns are aligned, the footnotes by being at the bottom and in smaller font.\n\nIt's the difference between a bunch of text without sections and a document that runs through H, T and L.\n\nRecommended: activated. It is turned off if in a specific file the deduction does more harm than good; and a poorly deduced loose title is best fixed with Control+Mayús+E above it."
 
-msgid "En un libro anotado, la llamada de una nota es un número suelto —«[12]»— y leído\nen voz alta suena igual que cualquier otro número del texto, que en una edición\nclásica es justo el de la cita. Con la casilla de arriba se dice «nota 12».\n\nEs lo único que se oye en la lectura continua del lector de pantalla: los sonidos\ndel programa acompañan al cursor, y en la lectura continua el cursor no se mueve.\nA cambio alarga el texto, así que viene apagado."
-msgstr "In an annotated book, a footnote reference is a bare number —“[12]”— and read\naloud it sounds like any other number in the text, which in a classical edition\nis precisely the citation number. With the box above it says “note 12”.\n\nIt is the only thing heard during the screen reader's continuous reading: the\nprogram's sounds go with the cursor, and in continuous reading the cursor does\nnot move. In exchange it makes the text longer, so it comes turned off."
+msgid "En un libro anotado, la llamada de una nota es un número suelto —«[12]»— y leído\nen voz alta suena igual que cualquier otro número del texto, que en una edición\nclásica es justo el de la cita. Aquí se elige cómo se escribe: entre paréntesis,\nque casi ningún lector de pantalla pronuncia; con la palabra «nota» delante, para\ndistinguirla de oído; o con una forma propia, como «nota {n}» o «^{n}».\n\nEs lo único que se oye en la lectura continua del lector de pantalla: los sonidos\ndel programa acompañan al cursor, y en la lectura continua el cursor no se mueve.\nSolo cambia las llamadas que el programa reconoce como tales; los marcadores y\nlas notas no se pierden."
+msgstr "In an annotated book, the call of a note is a single number—\"[12]\"—and read\nout loud it sounds the same as any other number in the text, which in an edition\nclassic is just the one in the quote. Here you choose how to write: in parentheses,\nthat almost no screen reader pronounces; with the word \"note\" in front, to\ndistinguish it by ear; or with a form of your own, such as “note {n}” or “^{n}”.\n\nIt is the only thing you hear when reading the screen reader continuously: the sounds\nof the program accompany the cursor, and in continuous reading the cursor does not move.\nIt only changes calls that the program recognizes as such; markers and\nThe notes are not lost."
 
 msgid "En una novela con mucho diálogo, oírlo todo con la misma voz obliga a\nreconstruir sobre la marcha quién dice cada cosa: quien lee con los ojos ve\nlas rayas en el margen, y de oído no están. Con esto, lo que dice un\npersonaje suena un poco más agudo que la narración."
 msgstr "In a novel with a lot of dialogue, hearing everything in the same voice forces us to\nreconstruct as you go who says what: whoever reads with his eyes sees\nthe lines in the margin, and by ear they are not there. With this, what a\ncharacter sounds a little sharper than the narration."
@@ -5019,6 +5187,9 @@ msgstr "Log entries"
 
 msgid "Entradas del índice: %d"
 msgstr "Table of contents entries: %d"
+
+msgid "Entre paréntesis: (12)"
+msgstr "In parentheses: (12)"
 
 msgid "Enumera las ideas principales del texto, una por línea, empezando cada una por su número y un punto. Sé conciso."
 msgstr "List the main ideas of the text, one per line, each starting with its number and a full stop. Be concise."
@@ -5431,6 +5602,12 @@ msgstr "This package is made for another version of the program (order %(pide)d 
 msgid "Este paquete está hecho para otra versión del programa."
 msgstr "This package is made for another version of the program."
 
+msgid "Este paquete no trae el documento, solo sus datos. Abre primero el documento al que pertenecen y vuelve a importarlo."
+msgstr "This package does not include the document, only its data. First open the document they belong to and import it again."
+
+msgid "Este paquete no trae el documento, solo sus datos. Abre primero el documento y vuelve a importar el paquete."
+msgstr "This package does not include the document, only its data. Open the document first and import the package again."
+
 msgid "Este prompt viene con el programa y no se puede editar. Duplícalo para cambiarlo."
 msgstr "This prompt comes with the program and cannot be edited. Duplicate it to change it."
 
@@ -5569,6 +5746,15 @@ msgstr "Export details"
 msgid "Exportar los resaltados"
 msgstr "Export the highlights"
 
+msgid "Exportar un pa&quete con todo (.vupaq)..."
+msgstr "Export a &package with everything (.vupaq)..."
+
+msgid "Exportar un paquete"
+msgstr "Export a package"
+
+msgid "Exportar un paquete con todo"
+msgstr "Export a package with everything"
+
 msgid "Expresión regular"
 msgstr "regular expression"
 
@@ -5668,6 +5854,12 @@ msgstr "Up and Down arrows"
 msgid "Flechas izquierda y derecha"
 msgstr "Left and Right arrows"
 
+msgid "Forma &propia, con {n} donde va el número:"
+msgstr "Own &form, with {n} where the number goes:"
+
+msgid "Forma propia de las llamadas de nota"
+msgstr "Own form of note calls"
+
 msgid "Formato"
 msgstr "Format"
 
@@ -5682,6 +5874,9 @@ msgstr "Audio format"
 
 msgid "Formato del cuaderno"
 msgstr "Notebook format"
+
+msgid "Formato original del párrafo"
+msgstr "Original paragraph format"
 
 msgid "Formatos"
 msgstr "Formats"
@@ -5830,6 +6025,9 @@ msgstr "Saves the whole library to a ZIP file (the sources and all the books wit
 msgid "Guarda en un archivo las fichas de los libros marcados o, si no hay varios marcados, las de todos los que se ven en la lista.\n\nPrimero eliges qué datos llevan y en qué orden —esta elección es aparte de la de la ficha que se ve, para poder tener una ficha corta para consultar y una exportación completa para un trabajo— y después dónde guardarlas.\n\nEn texto, una ficha detrás de otra, como se ven. En CSV, una fila por libro y una columna por dato, para abrirla con Excel o LibreOffice; va separada por punto y coma, que es lo que espera Excel en español.\n\nSe hace en segundo plano y se puede detener."
 msgstr "Saves to a file the details of the selected books or, if several are not selected, of all the books shown in the list.\n\nFirst you choose which data they include and in what order —this choice is separate from the one for the details window, so you can have short details for browsing and a complete export for a project— and then where to save them.\n\nAs text, one entry after another, as they are shown. As CSV, one row per book and one column per item, to open it with Excel or LibreOffice; it is separated by semicolons, which is what Excel expects in many languages.\n\nIt runs in the background and can be stopped."
 
+msgid "Guarda en un solo archivo el documento con todo lo que has hecho en él: por dónde vas, los marcadores, las notas, los resaltados, las descripciones de las imágenes y la pronunciación. Se abre en otro equipo con el Visor Universal o en el teléfono con Lector Universal."
+msgstr "Save the document with everything you've done in it in a single file: where you're going, bookmarks, notes, highlights, image descriptions, and pronunciation. It opens on another computer with Universal Viewer or on the phone with Universal Reader."
+
 msgid "Guarda junto al documento lo que la IA describa, de modo que se pida una vez y vuelva siempre.\n\nRecomendado: activado. Sin esto, cada vez que abras el libro habría que describir —y pagar— otra vez las mismas imágenes."
 msgstr "Save what the AI ​​describes next to the document, so that it is requested once and always returns.\n\nRecommended: activated. Without this, every time you open the book you would have to describe—and pay for—the same images again."
 
@@ -5868,6 +6066,9 @@ msgstr "Save the notebook"
 
 msgid "Guardar el cuaderno en un archivo"
 msgstr "Save the notebook to a file"
+
+msgid "Guardar el paquete"
+msgstr "Save the package"
 
 msgid "Guardar en un &archivo..."
 msgstr "Save to a &file..."
@@ -5956,6 +6157,9 @@ msgstr "You have reached the end of the document."
 msgid "Has llegado al final del documento. Posición en el documento: 100 por ciento."
 msgstr "You have reached the end of the document. Position in the document: 100 percent."
 
+msgid "Hay aparatos que se apagan igual aunque reciban sonido si ese sonido es silencio perfecto. Con esto se manda un ruido unas diez mil veces más débil que la voz: no se oye, pero para el aparato es sonido.\n\nDéjalo apagado salvo que, con el silencio, el auricular se siga durmiendo."
+msgstr "There are devices that turn off even if they receive sound if that sound is perfect silence. This sends a noise about ten thousand times weaker than the voice: it is not heard, but for the device it is sound.\n\nLeave it off unless the headset continues to sleep due to silence."
+
 msgid "Hay celdas de tabla que no están dentro de ninguna fila."
 msgstr "There are table cells that are not inside any row."
 
@@ -5988,6 +6192,9 @@ msgstr "There is a new version of Ollama.\n\nYou have %s and the last one is %s.
 
 msgid "Hay una versión nueva del programa.\n\nVersión nueva: %(nueva)s\nVersión instalada: %(actual)s"
 msgstr "There is a new version of the program.\n\nNew version: %(nueva)s\nInstalled version: %(actual)s"
+
+msgid "Hecho con: %(app)s %(version)s, el %(fecha)s"
+msgstr "Made with: %(app)s %(version)s, the %(fecha)s"
 
 msgid "Hecho."
 msgstr "Made."
@@ -6037,6 +6244,9 @@ msgstr "Local AI"
 msgid "IA local del programa"
 msgstr "Local program AI"
 
+msgid "IA local del programa (%s)"
+msgstr "Local program AI (%s)"
+
 msgid "IA local del programa (Ollama incluido)"
 msgstr "Local program AI (Ollama included)"
 
@@ -6082,6 +6292,9 @@ msgstr "Image"
 msgid "Imagen %(cual)d de %(cuantas)d de esta línea. Con G vas a la siguiente."
 msgstr "Image %(cual)d of %(cuantas)d from this line. With G you go to the next one."
 
+msgid "Imagen %(n)d de %(t)d (%(que)s): la conexión se ha cortado, reintentando (%(i)d de %(de)d)..."
+msgstr "Image %(n)d of %(t)d (%(que)s): connection has been dropped, retrying (%(i)d of %(de)d)..."
+
 msgid "Imagen del documento"
 msgstr "Document image"
 
@@ -6093,6 +6306,9 @@ msgstr "Image with no description."
 
 msgid "Importando %s"
 msgstr "Importing %s"
+
+msgid "Importando el paquete..."
+msgstr "Importing the package..."
 
 msgid "Importando en segundo plano. Puedes seguir usando la biblioteca mientras tanto."
 msgstr "Importing in the background. You can keep using the library in the meantime."
@@ -6120,6 +6336,12 @@ msgstr "Import a model"
 
 msgid "Importar un modelo del disco"
 msgstr "Import a model from disk"
+
+msgid "Importar un pa&quete (.vupaq)..."
+msgstr "Import a &package (.vupaq)..."
+
+msgid "Importar un paquete"
+msgstr "Import a package"
 
 msgid "Importar uno del &disco..."
 msgstr "Import one from &disk..."
@@ -6253,6 +6475,9 @@ msgstr "Go past the end of the current list or table"
 msgid "Junta las notas y los resaltados de **todos los libros que estés viendo**, los agrupa por tema y los saca a un archivo.\n\nQuien prepara una asignatura no estudia un libro: estudia un tema repartido por seis. Como la lista ya se puede agrupar por colección, sacar «todo lo etiquetado como examen en los seis libros de Contabilidad» son dos pasos.\n\nNo hace falta abrir ningún libro: cada marcador guarda consigo su trozo de texto."
 msgstr "Gathers the notes and highlights from **all the books you are viewing**, groups them by topic and outputs them to a file.\n\nSomeone preparing a subject does not study one book: they study a topic spread across six. Since the list can already be grouped by collection, getting “everything tagged as exam in the six Accounting books” takes two steps.\n\nThere is no need to open any book: each bookmark keeps its own piece of text."
 
+msgid "Juntando las descripciones de las imágenes..."
+msgstr "Putting together the descriptions of the images..."
+
 msgid "Justo detrás de esa frase, por donde sigue el texto"
 msgstr "Just after that sentence, where the text carries on"
 
@@ -6303,6 +6528,9 @@ msgstr "The analysis cache (it rebuilds itself when you reopen the document)"
 
 msgid "La caché ocupa ahora %.1f MB."
 msgstr "The cache now takes up %.1f MB."
+
+msgid "La carpeta donde se deja el archivo del libro que viene en el paquete. Por omisión, «Visor Universal» dentro de Documentos.\n\nSi ya hay un archivo igual, no se duplica: se usa ese. Si hay otro distinto con el mismo nombre, el nuevo se guarda con un número detrás en vez de pisarlo."
+msgstr "The folder where the book file that comes in the package is left. By default, “Universal Viewer” within Documents.\n\nIf there is already an equal file, it is not duplicated: that one is used. If there is a different one with the same name, the new one is saved with a number after it instead of stepping on it."
 
 msgid "La clave de la cuenta de Anthropic. Se guarda solo en este equipo."
 msgstr "The key to the Anthropic account. It is saved only on this computer."
@@ -6439,6 +6667,9 @@ msgstr "The score has no notes."
 msgid "La posición de lectura y el historial de saltos"
 msgstr "The reading position and the jump history"
 
+msgid "La posición de lectura, el historial de saltos (Alt+Izquierda) y el tiempo que llevas leído, que es de donde sale el «cuánto queda».\n\nAl importar, desmárcalo si en este equipo vas por otro sitio y no quieres perderlo."
+msgstr "The reading position, the jump history (Alt+Izquierda) and the time you have been reading, which is where the \"how much is left\" comes from.\n\nWhen importing, uncheck it if you are going somewhere else on this computer and don't want to lose it."
+
 msgid "La presentación no tiene diapositivas."
 msgstr "The presentation has no slides."
 
@@ -6544,6 +6775,9 @@ msgstr "The image descriptions made with AI"
 msgid "Las descripciones guardadas de todos los documentos ocupan %.0f KB."
 msgstr "The saved descriptions of all documents take up %.0f KB."
 
+msgid "Las descripciones hechas con inteligencia artificial, con el prompt y el modelo con que se hicieron y, si los hay, los datos de los gráficos.\n\nEs lo que más cuesta rehacer: un libro con doscientas imágenes son horas de trabajo o cuota de pago. Cada una va con la ruta de la imagen dentro del libro y su huella, para reconocerla en cualquier programa. Al importar solo se sustituye una descripción tuya si la del paquete es más reciente."
+msgstr "The descriptions made with artificial intelligence, with the prompt and the model with which they were made and, if any, the data from the graphics.\n\nIt is what costs the most to remake: a book with two hundred images is hours of work or payment fee. Each one goes with the path of the image within the book and its fingerprint, to recognize it in any program. When importing, a description of yours is only replaced if the package description is newer."
+
 msgid "Las dos formas de arreglar cómo suena algo: las reglas, que cambian un texto por otro en todo el libro, y el diccionario de nombres propios.\n\nEs lo que hace que los nombres de una saga dejen de sonar mal durante ochocientas páginas."
 msgstr "The two ways to fix how something sounds: the rules, which change one text for another throughout the book, and the dictionary of proper names.\n\nIt's what makes the names in a saga stop sounding bad for eight hundred pages."
 
@@ -6585,6 +6819,9 @@ msgstr "Tabs are turned off.\n\nTurn them on in Tools → Options → Personalis
 
 msgid "Las referencias"
 msgstr "The references"
+
+msgid "Las reglas propias de este libro: cómo se dicen los nombres de la saga o las siglas del manual. Al importar se juntan con las que tengas."
+msgstr "The rules of this book: how to say the names of the saga or the acronyms of the manual. When importing they are combined with the ones you have."
 
 msgid "Las secciones de las opciones. Se cambia entre ellas con Control+Tabulador, o con las flechas cuando el foco está en las propias pestañas.\n\nEn cualquier control de cualquier pestaña, Control+F1 explica qué es ese ajuste, qué consigue y qué conviene poner."
 msgstr "The options sections. You switch between them with Control+TAbulator, or with the arrows when the focus is on the tabs themselves.\n\nIn any control on any tab, Control+F1 explains what that setting is, what it achieves, and what should be set."
@@ -6901,6 +7138,9 @@ msgstr "It leads to the passage of the book that calls this note, which is where
 msgid "Lleva al texto de la nota donde está de verdad, al final del libro o del capítulo. Desde allí se sigue leyendo la de al lado, que es lo que se hace cuando las notas se leen de seguido.\n\nCon Alt+Izquierda se vuelve a donde estabas."
 msgstr "It takes you to the text of the note where it really is, at the end of the book or chapter. From there you continue reading the one next to it, which is what is done when the notes are read continuously.\n\nWith Alt+Izquierda you go back to where you were."
 
+msgid "Llevar el cursor a donde iba el paquete"
+msgstr "Move the cursor to where the package was going"
+
 msgid "Lo fuerte que suenan los avisos, sin tocar el volumen del sistema ni el de la voz.\n\nConviene bajarlo bastante: los avisos suenan encima de la voz y solo tienen que notarse, no taparla. El botón de al lado los prueba."
 msgstr "How loud the warnings sound, without touching the system or voice volume.\n\nIt is advisable to lower it quite a bit: the warnings sound above the voice and only have to be noticed, not cover it. The button next to it tests them."
 
@@ -6945,6 +7185,9 @@ msgstr "What the program has been doing"
 
 msgid "Lo que hace falta para dejar la inteligencia artificial funcionando en este equipo, paso a paso, con el estado de cada uno.\n\nEl asistente descarga e instala lo necesario por su cuenta: es el camino para tener IA **sin cuenta, sin tarjeta y sin conexión** una vez instalada."
 msgstr "What is needed to leave artificial intelligence working on this team, step by step, with the status of each one.\n\nThe wizard downloads and installs what is necessary on its own: it is the way to have AI **without account, without card and without connection** once installed."
+
+msgid "Lo que has corregido de un PDF sin etiquetar: títulos que no lo eran, renglones que sobraban, descripciones escritas a mano. Solo se traen si este equipo no tenía ya correcciones de ese mismo documento."
+msgstr "What you have corrected from an unlabeled PDF: titles that were not labels, extra lines, handwritten descriptions. They are only brought if this team did not already have corrections to that same document."
 
 msgid "Lo que hay alrededor del cursor"
 msgstr "What is around the cursor"
@@ -7129,6 +7372,12 @@ msgstr "Send the question with the chosen piece of document. It takes a few seco
 msgid "Manda y trae los cambios por su cuenta, sin tener que acordarse.\n\nRecomendado: activado si usas dos equipos. Acordarse de sincronizar a mano funciona hasta el día que no te acuerdas, que es el día que pierdes por dónde ibas."
 msgstr "Send and bring changes on your own, without having to remember.\n\nRecommended: Enabled if you use two devices. Remembering to synchronize by hand works until the day you don't remember, which is the day you lose where you were going."
 
+msgid "Mantener des&pierto el auricular o altavoz Bluetooth:"
+msgstr "Keep &your Bluetooth headset or speaker awake:"
+
+msgid "Mantener despierto el auricular Bluetooth"
+msgstr "Keep Bluetooth headset awake"
+
 msgid "Manual de %s"
 msgstr "%s manual"
 
@@ -7176,6 +7425,12 @@ msgstr "Bookmarks and notes"
 
 msgid "Marcadores y notas del documento"
 msgstr "Documentmarks and notes in the document"
+
+msgid "Marcadores, notas y pasajes resaltados, con sus etiquetas"
+msgstr "Bookmarks, notes and highlighted passages, with their labels"
+
+msgid "Marcadores, notas y resaltados"
+msgstr "Bookmarks, notes and highlights"
 
 msgid "Marcar &todas"
 msgstr "Check &all"
@@ -7236,6 +7491,9 @@ msgstr "While no document is open, the reading box is not left empty: it shows a
 
 msgid "Mientras se importa, se actualiza o se busca, cada cuántos segundos se dice en voz alta por dónde va. Con 0 no se dice: queda en la barra de avance y en el texto de al lado.\n\nRecomendado: 10."
 msgstr "While importing, updating or searching, how often, in seconds, progress is announced aloud. With 0 it is not announced: it stays in the progress bar and in the text beside it.\n\nRecommended: 10."
+
+msgid "Mientras se lee, y un rato después"
+msgstr "While reading, and a while after"
 
 msgid "Mientras suena la grabación, el cursor del texto se va moviendo a la frase que se está oyendo.\n\nSirve para poder consultar en cualquier momento con tu lector de pantalla lo que acaba de sonar, y para saber por dónde vas. En un libro DAISY de solo audio es además la única forma de situarse.\n\nRecomendado: activado."
 msgstr "While the recording plays, the text cursor moves along to the phrase being heard.\n\nIt lets you check at any moment with your screen reader what has just played, and know how far you have got. In an audio-only DAISY book it is also the only way to place yourself.\n\nRecommended: on."
@@ -7368,6 +7626,12 @@ msgstr "Move the cursor along with the recording"
 
 msgid "Moverse por el texto"
 msgstr "Moving through the text"
+
+msgid "Muchos auriculares Bluetooth se duermen en cuanto dejan de recibir sonido y\ntardan un momento en despertar: se pierde el principio de la frase que sigue a\nuna pausa. Con esto el programa les manda silencio mientras lees, y no se\nduermen. Es lo mismo que hace NVDA con su opción de mantener despierto el audio."
+msgstr "Many Bluetooth headphones go to sleep as soon as they stop receiving sound and\nThey take a moment to wake up: the beginning of the sentence that follows is lost.\na pause. With this, the program sends you silence while you read, and you don't know\nthey sleep It's the same thing NVDA does with its keep audio awake option."
+
+msgid "Muchos auriculares y altavoces Bluetooth se duermen en cuanto dejan de recibir sonido un momento, y al despertar se comen el principio de lo que viene: en la lectura en voz alta, la primera palabra de la frase que sigue a una pausa.\n\nCon «Mientras se lee», el programa les manda silencio durante la lectura y unos segundos después de pararla, y no se duermen. «Siempre» lo hace todo el rato que el programa está abierto, que sirve también para los avisos del lector de pantalla. «No» lo deja como estaba.\n\nEl silencio no se oye ni se mezcla con nada, pero mientras suena Windows no deja que el equipo se suspenda solo."
+msgstr "Many Bluetooth headphones and speakers fall asleep as soon as they stop receiving sound for a moment, and when they wake up they eat the beginning of what is to come: when reading aloud, the first word of the sentence that follows a pause.\n\nWith \"While reading\", the program sends them silence during reading and a few seconds after stopping it, and they do not fall asleep. \"Always\" does this the entire time the program is open, which is also used for screen reader prompts. \"No\" leaves it as it was.\n\nThe silence cannot be heard or mixed with anything, but while it rings, Windows does not let the computer go to sleep on its own."
 
 msgid "Muestra el capítulo entero en el visor web, con sus encabezados, listas y tablas de verdad, para recorrerlo con las órdenes del lector de pantalla."
 msgstr "Shows the whole chapter in the web viewer, with real headings, lists and tables, so you can move through it with your screen reader's commands."
@@ -7609,6 +7873,9 @@ msgstr "There is no place configured to look for updates.\n\nIf you have chosen 
 msgid "No hay notas en este documento."
 msgstr "There are no notes in this document."
 
+msgid "No hay sitio para guardar el documento en %s"
+msgstr "There is no place to save the document in %s"
+
 msgid "No me acordaba"
 msgstr "I didn't remember"
 
@@ -7755,6 +8022,9 @@ msgstr "Failed to copy %(que)s: %(fallo)s"
 
 msgid "No se ha podido copiar."
 msgstr "The text could not be copied."
+
+msgid "No se ha podido crear el paquete: %s"
+msgstr "Could not create package: %s"
 
 msgid "No se ha podido dejar el motor en su sitio: %s"
 msgstr "The motor could not be left in place: %s"
@@ -7926,6 +8196,12 @@ msgstr "Leave them alone: read them as ordinary text"
 
 msgid "No todos los motores saben cambiar de tono. Los que no, leen el diálogo con\nla voz de siempre y no pasa nada más: no se pierde ni una palabra."
 msgstr "Not all engines know how to change pitch. Those who don't, read the dialogue with\nthe same voice as always and nothing else happens: not a single word is lost."
+
+msgid "No trae el documento, solo los datos."
+msgstr "It does not bring the document, only the data."
+
+msgid "No trae el documento: los datos se aplicarán a «%s», que es el que tienes\nabierto."
+msgstr "It does not bring the document: the data will be applied to \"%s\", which is the one you have\nopen."
 
 msgid "No volver a preguntar"
 msgstr "Don't ask again"
@@ -8110,8 +8386,23 @@ msgstr "Previous or next screen"
 msgid "Pantalla anterior o siguiente."
 msgstr "Previous or next screen."
 
+msgid "Paquete del Visor Universal\n===========================\n\nEste archivo junta un documento con todo lo que se ha hecho en él: por dónde\nse iba, los marcadores, las notas, los pasajes resaltados, las descripciones de\nlas imágenes y la pronunciación.\n\nDocumento: %(titulo)s (%(nombre)s)\nCreado: %(fecha)s\n\nPara usarlo, ábrelo con el Visor Universal (Archivo, Importar un paquete) o con\notra aplicación que entienda los paquetes .vupaq. El documento original está\ntal cual en la carpeta «documento»; los datos, en «datos», en JSON.\n"
+msgstr "Universal Viewfinder Package\n===========================\n\nThis file brings together a document with everything that has been done in it: where\nwas leaving, bookmarks, notes, highlighted passages, descriptions of\nimages and pronunciation.\n\nDocument: %(titulo)s (%(nombre)s)\nCreated: %(fecha)s\n\nTo use it, open it with the Universal Viewer (File, Import a package) or with\nanother application that understands .vupaq packages. The original document is\nas is in the \"document\" folder; the data, in \"data\", in JSON.\n"
+
+msgid "Paquete guardado en:\n%(ruta)s\n\nOcupa %(mb).1f MB y lleva %(que)s."
+msgstr "Package saved in:\n%(ruta)s\n\nIt occupies %(mb).1f MB and carries %(que)s."
+
+msgid "Paquete importado: %s."
+msgstr "Imported package: %s."
+
 msgid "Paquetes de motor de voz (*.motorvoz)|*.motorvoz|Todos los archivos|*.*"
 msgstr "Speech engine packages (*.voiceengine)|*.voiceengine|All files|*.*"
+
+msgid "Paquetes del Visor Universal"
+msgstr "Universal Viewer Packages"
+
+msgid "Paquetes del Visor Universal (*.vupaq)|*.vupaq"
+msgstr "Universal Viewer Packages (*.vupaq)|*.vupaq"
 
 msgid "Para"
 msgstr "To"
@@ -8292,6 +8583,12 @@ msgstr "Give the prompt a name so you can recognise it in the list."
 
 msgid "Por dónde se va"
 msgstr "Where is it going"
+
+msgid "Por dónde vas"
+msgstr "where are you going"
+
+msgid "Por dónde vas, el historial y el tiempo de lectura"
+msgstr "Where you are going, history and reading time"
 
 msgid "Portada"
 msgstr "Cover"
@@ -8701,8 +8998,17 @@ msgstr "What happens when the folder you add is a calibre library (it has its me
 msgid "Qué se le pide exactamente a la inteligencia artificial.\n\nNo es lo mismo describir la foto de una novela que un esquema de un manual: la primera pide contar la escena y el segundo, enumerar las piezas. Las instrucciones se editan y se añaden en Opciones, en la pestaña de la IA."
 msgstr "What exactly is asked of artificial intelligence.\n\nDescribing a photo of a novel is not the same as describing a diagram of a manual: the first asks to tell the scene and the second, to list the pieces. Instructions are edited and added in Options, in the AI ​​tab."
 
+msgid "Qué se mete en el paquete:"
+msgstr "What's in the package:"
+
+msgid "Qué se trae:"
+msgstr "What to bring:"
+
 msgid "Qué tiene"
 msgstr "What it has"
+
+msgid "Qué trae el paquete"
+msgstr "What does the package bring?"
 
 msgid "Qué trae la versión nueva"
 msgstr "What does the new version bring?"
@@ -8814,6 +9120,9 @@ msgstr "Rules"
 
 msgid "Reglas de pronunciación"
 msgstr "Pronunciation rules"
+
+msgid "Reglas de pronunciación de este libro"
+msgstr "Pronunciation rules of this book"
 
 msgid "Reglas y diccionario"
 msgstr "Rules and dictionary"
@@ -8949,6 +9258,9 @@ msgstr "Dark red"
 
 msgid "Rosa"
 msgstr "Pink"
+
+msgid "Ruido inaudible en vez de silencio"
+msgstr "Inaudible noise instead of silence"
 
 msgid "Ruta"
 msgstr "Path"
@@ -9172,6 +9484,9 @@ msgstr "Follow the live record"
 msgid "Seguir en &vivo"
 msgstr "Follow &live"
 
+msgid "Segunda vuelta, imagen %d de %d: %s"
+msgstr "Second round, image %d of %d: %s"
+
 msgid "Segundos de espera &entre imágenes:"
 msgstr "Seconds to wait &between images:"
 
@@ -9180,6 +9495,12 @@ msgstr "Seconds waiting for the response"
 
 msgid "Segundos que se esperan entre una imagen y la siguiente.\n\nLos servicios de pago limitan cuántas peticiones se les pueden hacer por minuto, y pasarse significa que la tanda se corta a la mitad. Con una IA local, esto se puede dejar en cero."
 msgstr "Seconds to wait between one image and the next.\n\nPayment services limit how many requests can be made to them per minute, and going over means that the batch is cut in half. With a local AI, this can be left to zero."
+
+msgid "Segundos que se sigue mandando silencio después de parar o pausar la lectura. Así una pausa corta para pensar no cuesta la primera frase al reanudar.\n\nCon cero se deja de mandar en el momento de parar. NVDA usa treinta segundos."
+msgstr "Seconds that silence continues to be sent after stopping or pausing reading. Thus a short pause to think does not cost the first sentence when resuming.\n\nWith zero you stop commanding at the moment of stopping. NVDA uses thirty seconds."
+
+msgid "Segundos que sigue despierto al &parar la lectura:"
+msgstr "Seconds you are still awake &when you stop reading:"
 
 msgid "Selecciona antes el texto que quieras resaltar."
 msgstr "Select the text you want to highlight first."
@@ -9259,6 +9580,9 @@ msgstr "If a calibre book is in several formats, list it &once per format"
 msgid "Si&guiente"
 msgstr "&Next"
 
+msgid "Siempre, mientras el programa esté abierto"
+msgstr "Always, as long as the program is open"
+
 msgid "Sigo leyendo desde aquí."
 msgstr "I continue reading from here."
 
@@ -9273,6 +9597,12 @@ msgstr "Next appearance"
 
 msgid "Sin cambios: %d"
 msgstr "Unchanged: %d"
+
+msgid "Sin el documento, abre primero el libro al que pertenecen los datos."
+msgstr "Without the document, first open the workbook to which the data belongs."
+
+msgid "Sin el documento, el paquete lleva solo tus datos: sirve para pasárselos a\nalguien que ya tiene el libro, o para llevarlos a un equipo donde ya está."
+msgstr "Without the document, the package carries only your data: it is used to pass it on to\nsomeone who already has the book, or to take them to a team where it already is."
 
 msgid "Sin empezar"
 msgstr "Not started"
@@ -9346,6 +9676,9 @@ msgstr "Windows only (offline and without using up quota)"
 msgid "Solo el de redes neuronales (LSTM)"
 msgstr "Neural network only (LSTM)"
 
+msgid "Solo el número: 12"
+msgstr "Just the number: 12"
+
 msgid "Solo el servidor del autor"
 msgstr "Only the author's server"
 
@@ -9384,6 +9717,9 @@ msgstr "Only the elements of a PDF can be corrected: the other formats already s
 
 msgid "Solo se pueden traer direcciones que empiecen por http o https."
 msgstr "Only addresses starting with http or https can be fetched."
+
+msgid "Solo se usa si en la lista de al lado eliges «Con una forma propia». Escribe cómo quieres que salga la llamada y pon {n} donde va el número: «({n})», «nota {n}», «^{n}»...\n\nSi te olvidas del {n}, el número se pone al final. Si la llamada no es un número sino un asterisco o una cruz, se pone el signo en su lugar."
+msgstr "It is only used if you choose \"With your own shape\" in the list next to it. Write how you want the call to go out and put {n} where the number goes: «({n})», «note {n}», «^{n}»…\n\nIf you forget {n}, the number is put at the end. If the call is not a number but an asterisk or a cross, the sign is put in its place."
 
 msgid "Solo se usa si en «Buscar las actualizaciones en» eliges «Una dirección personalizada».\n\nPuede ser una carpeta web donde estén los dos archivos que se publican con cada versión, version.json y el paquete ZIP —por ejemplo «https://mi-servidor/VisorUniversal»—, o la dirección de un repositorio de GitHub que publique esos dos archivos en sus releases.\n\nSirve para tener un espejo, no para instalar paquetes de otra persona: el programa solo instala lo que lleve la firma del autor."
 msgstr "Only used if you choose «A custom address» in «Look for updates in».\n\nIt can be a web folder holding the two files published with each version, version.json and the ZIP package —for example «https://my-server/VisorUniversal»—, or the address of a GitHub repository that publishes those two files in its releases.\n\nIt is meant for a mirror, not for installing someone else's packages: the program only installs what carries the author's signature."
@@ -9447,6 +9783,9 @@ msgstr "Context size &in tokens (0 = that of the model):"
 
 msgid "Tamaño del contexto"
 msgstr "Context size"
+
+msgid "Tamaño: %.1f MB"
+msgstr "Size: %.1f MB"
 
 msgid "También puedes arrastrar un archivo hasta aquí."
 msgstr "You can also drag a file here."
@@ -9661,6 +10000,9 @@ msgstr "The whole tour"
 msgid "Todo lo que has marcado en este documento: los marcadores sueltos, las notas que escribiste y los pasajes resaltados, con el trozo de texto al que está pegado cada uno.\n\nIntro lleva al sitio. El texto que se ve aquí es el que se guarda con el marcador, y es lo que permite que el cuaderno de estudio se monte sin abrir ningún libro."
 msgstr "Everything you've marked in this document: the loose markers, the notes you wrote, and the highlighted passages, with the piece of text each one is attached to.\n\nEnter takes you to the site. The text seen here is what is saved with the marker, and is what allows the study notebook to be assembled without opening any book."
 
+msgid "Todo lo que has señalado en el libro, con sus notas escritas y sus etiquetas.\n\nCada anotación viaja con el trozo de texto exacto y unas palabras de antes y de después. Así se encuentra en el sitio justo aunque el otro programa convierta el libro de otra manera. Al importar no se borra nada: se suman a las que ya tuvieras y las repetidas se quitan."
+msgstr "Everything you have pointed out in the book, with its written notes and labels.\n\nEach annotation travels with the exact piece of text and a few words before and after. This way it is in the right place even if the other program converts the book in another way. When importing, nothing is deleted: they are added to the ones you already have and the repeated ones are removed."
+
 msgid "Todo lo que hay del tipo elegido arriba —los encabezados, las imágenes, las tablas, los enlaces, las notas al pie—, en el orden en que aparecen y con el punto del libro en el que están.\n\nEs la manera de responder «¿cuántas tablas tiene esto y dónde?», que con la vista se contesta pasando páginas y de oído no se puede contestar de otra forma. Intro lleva al elemento."
 msgstr "Everything of the type chosen above—headers, images, tables, links, footnotes—in the order in which they appear and with the point of the book in which they are.\n\nIt is the way of answering \"how many tables does this have and where?\", which is answered by sight by turning pages and by ear cannot be answered in any other way. Enter leads to the element."
 
@@ -9711,6 +10053,9 @@ msgstr "Translations found: %s."
 
 msgid "Trae la versión nueva y la deja instalada. **Tus datos no se tocan**: los marcadores, las notas, las descripciones y las preferencias están en una carpeta aparte y siguen ahí después de actualizar."
 msgstr "Bring the new version and leave it installed. **Your data is left untouched**: Bookmarks, notes, descriptions, and preferences are in a separate folder and are still there after you update."
+
+msgid "Trae: %s"
+msgstr "Bring: %s"
 
 msgid "Traer los perfiles de ejemplo"
 msgstr "Bring example profiles"
@@ -9787,6 +10132,9 @@ msgstr "One book per format"
 msgid "Un momento"
 msgstr "One moment"
 
+msgid "Un paquete junta «%s» con todo lo que has hecho en él, en un solo archivo\nque se abre en otro equipo con el Visor Universal o en el teléfono con Lector\nUniversal, y deja el libro como lo tenías."
+msgstr "A package puts together \"%s\" with everything you've done in it, in a single file\nthat opens on another computer with the Universal Viewer or on the phone with Reader\nUniversal, and leave the book as you had it."
+
 msgid "Un perfil guarda de una vez la voz, la velocidad, los sonidos y cómo se\npresenta el texto. Sirve para leer una novela y un manual técnico sin tener\nque cambiar ocho ajustes a mano cada vez."
 msgstr "A profile saves the voice, the speed, the sounds and how the text is\npresented all at once. It lets you read a novel and a technical manual\nwithout changing eight settings by hand every time."
 
@@ -9855,6 +10203,9 @@ msgstr "Use the graphics card if there is one (recommended)"
 
 msgid "Usar solo el procesador"
 msgstr "Use only the processor"
+
+msgid "Usar un ruido inaudible en vez de silencio (para los aparatos que se apagan con el &silencio)"
+msgstr "Use inaudible noise instead of silence (for devices that turn off with &silence)"
 
 msgid "Usuario"
 msgstr "User"
@@ -10153,8 +10504,20 @@ msgstr "You now have your local artificial intelligence working."
 msgid "Zona siguien&te"
 msgstr "Next &area"
 
+msgid "[nota %s]"
+msgstr "[note %s]"
+
+msgid "[nota]"
+msgstr "[note]"
+
 msgid "a"
 msgstr "ay"
+
+msgid "a la derecha"
+msgstr "to the right"
+
+msgid "a la izquierda"
+msgstr "to the left"
 
 msgid "abierto desde una copia reparada"
 msgstr "opened from a repaired copy"
@@ -10170,6 +10533,15 @@ msgstr "%(notas)s chord, %(figura)s"
 
 msgid "actinio"
 msgstr "actinium"
+
+msgid "algo más grande"
+msgstr "something bigger"
+
+msgid "algo más pequeña"
+msgstr "somewhat smaller"
+
+msgid "alineación %s"
+msgstr "alignment %s"
 
 msgid "aluminio"
 msgstr "aluminium"
@@ -10255,6 +10627,9 @@ msgstr "calcium"
 msgid "californio"
 msgstr "californium"
 
+msgid "caligráfica"
+msgstr "calligraphic"
+
 msgid "capítulo «%s»"
 msgstr "chapter «%s»"
 
@@ -10269,6 +10644,9 @@ msgstr "cation"
 
 msgid "ce"
 msgstr "cee"
+
+msgid "centrada"
+msgstr "centered"
 
 msgid "cerio"
 msgstr "cerium"
@@ -10333,6 +10711,9 @@ msgstr "with little text"
 msgid "con puntillo"
 msgstr "dotted"
 
+msgid "con remates (serif)"
+msgstr "with serifs"
+
 msgid "con texto"
 msgstr "with text"
 
@@ -10369,6 +10750,9 @@ msgstr "breve"
 msgid "curio"
 msgstr "curium"
 
+msgid "cursiva"
+msgstr "italics"
+
 msgid "darmstadtio"
 msgstr "darmstadtium"
 
@@ -10381,8 +10765,14 @@ msgstr "dee"
 msgid "de %s"
 msgstr "by %s"
 
+msgid "de ancho fijo"
+msgstr "fixed width"
+
 msgid "decisión"
 msgstr "decision"
+
+msgid "decorativa"
+msgstr "decorative"
 
 msgid "deja de apagarse"
 msgstr "stop turning off"
@@ -10416,6 +10806,9 @@ msgstr "unticked"
 
 msgid "destellos"
 msgstr "flashing"
+
+msgid "diminuta"
+msgstr "tiny"
 
 msgid "disponible"
 msgstr "available"
@@ -10543,6 +10936,9 @@ msgstr "link"
 msgid "enlaces"
 msgstr "links"
 
+msgid "enorme"
+msgstr "enormous"
+
 msgid "entrada"
 msgstr "entrance"
 
@@ -10618,6 +11014,9 @@ msgstr "fluorine"
 msgid "formato de imagen no reconocido"
 msgstr "unrecognised image format"
 
+msgid "formato original"
+msgstr "original format"
+
 msgid "francio"
 msgstr "francium"
 
@@ -10647,6 +11046,9 @@ msgstr "gee"
 
 msgid "germanio"
 msgstr "germanium"
+
+msgid "grande"
+msgstr "big"
 
 msgid "grave"
 msgstr "serious"
@@ -10723,6 +11125,9 @@ msgstr "information"
 msgid "inicio"
 msgstr "start"
 
+msgid "interlineado de %s"
+msgstr "%s line spacing"
+
 msgid "iridio"
 msgstr "iridium"
 
@@ -10734,6 +11139,9 @@ msgstr "yttrium"
 
 msgid "jota"
 msgstr "jay"
+
+msgid "justificada"
+msgstr "justified"
 
 msgid "ka"
 msgstr "kay"
@@ -10749,6 +11157,9 @@ msgstr "the folder is not available: %s"
 
 msgid "la clave API no es válida"
 msgstr "the API key is not valid"
+
+msgid "la conexión con el servidor local se ha cortado varias veces seguidas (%s). Suele deberse a un filtro de red que vigila también las conexiones dentro del propio equipo, como AdGuard con «Filtrar localhost» o la protección web de un antivirus. El programa ya reintenta solo; si pasa a menudo, excluye el programa de ese filtro."
+msgstr "The connection to the local server has been dropped several times in a row (%s). This is usually due to a network filter that also monitors connections within the computer itself, such as AdGuard with \"Filter localhost\" or the web protection of an antivirus. The program already retries itself; if it happens often, exclude the program from that filter."
 
 msgid "la dirección personalizada"
 msgstr "the custom address"
@@ -10779,6 +11190,9 @@ msgstr "read text within images"
 
 msgid "leer y describir en cualquier idioma, sin tarjeta gráfica"
 msgstr "read and describe in any language, without graphics card"
+
+msgid "letra %s"
+msgstr "letter %s"
 
 msgid "libro abierto suelto"
 msgstr "book opened individually"
@@ -10831,6 +11245,9 @@ msgstr "ticked"
 msgid "marcadores"
 msgstr "bookmarks"
 
+msgid "margen izquierdo de %s"
+msgstr "left margin of %s"
+
 msgid "mayús"
 msgstr "shift"
 
@@ -10870,6 +11287,12 @@ msgstr "moscovium"
 msgid "muy acentuado"
 msgstr "very accentuated"
 
+msgid "muy grande"
+msgstr "very big"
+
+msgid "muy pequeña"
+msgstr "very small"
+
 msgid "muy picado"
 msgstr "very chopped"
 
@@ -10888,6 +11311,9 @@ msgstr "negative"
 msgid "negra"
 msgstr "quarter note"
 
+msgid "negrita"
+msgstr "bold type"
+
 msgid "neodimio"
 msgstr "neodymium"
 
@@ -10902,6 +11328,9 @@ msgstr "nihonium"
 
 msgid "ninguno elegido todavía"
 msgstr "none chosen yet"
+
+msgid "ningún dato propio"
+msgstr "no personal data"
 
 msgid "niobio"
 msgstr "niobium"
@@ -10935,6 +11364,9 @@ msgstr "it doesn't fit you now"
 
 msgid "nobelio"
 msgstr "nobelium"
+
+msgid "normal"
+msgstr "normal"
 
 msgid "notas"
 msgstr "grades"
@@ -10986,6 +11418,9 @@ msgstr "pee"
 
 msgid "pendiente"
 msgstr "pending"
+
+msgid "pequeña"
+msgstr "small"
 
 msgid "pestaña %d de %d"
 msgstr "tab %d of %d"
@@ -11110,6 +11545,12 @@ msgstr "exit"
 msgid "samario"
 msgstr "samarium"
 
+msgid "sangría de primera línea de %s"
+msgstr "frontline indentation by %s"
+
+msgid "sangría francesa de %s"
+msgstr "French Sangria by %s"
+
 msgid "se ha agotado la cuota de esta clave"
 msgstr "this key has run out of quota"
 
@@ -11182,6 +11623,9 @@ msgstr "no extension"
 msgid "sin idioma declarado"
 msgstr "no language declared"
 
+msgid "sin modelo"
+msgstr "no model"
+
 msgid "sin nada característico"
 msgstr "nothing distinctive"
 
@@ -11190,6 +11634,9 @@ msgstr "no name"
 
 msgid "sin proveedor"
 msgstr "no provider"
+
+msgid "sin remates (sans serif)"
+msgstr "without serifs (sans serif)"
 
 msgid "sin tarjeta gráfica dedicada: se usará el procesador"
 msgstr "without dedicated graphics card: the processor will be used"
@@ -11319,6 +11766,9 @@ msgstr "double you"
 
 msgid "vanadio"
 msgstr "vanadium"
+
+msgid "vas por el %d por ciento"
+msgstr "you go for the %d percent"
 
 msgid "versión %s"
 msgstr "version %s"
@@ -11852,6 +12302,11 @@ msgid "Un solo archivo con marcas de capítulo (%d marca)"
 msgid_plural "Un solo archivo con marcas de capítulo (%d marcas)"
 msgstr[0] "A single file with chapter marks (%d mark)"
 msgstr[1] "A single file with chapter marks (%d marks)"
+
+msgid "Vuelvo a intentar %d imagen que ha fallado."
+msgid_plural "Vuelvo a intentar las %d imágenes que han fallado."
+msgstr[0] "I try again %d image which has failed."
+msgstr[1] "I try again the %d images that have failed."
 
 msgid "dentro de %d día"
 msgid_plural "dentro de %d días"

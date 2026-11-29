@@ -112,6 +112,11 @@ def formatos_disponibles() -> list[tuple[str, str]]:
         analizador = base._REGISTRO.get(extension)
         nombre = getattr(analizador, "descripcion", "") or ""
         salida.append((extension.lower(), nombre))
+    # Los paquetes no tienen analizador —se importan, no se leen—, pero un
+    # doble clic en uno tiene que llevar aquí igual que un EPUB.
+    from .idioma import _
+
+    salida.append((".vupaq", _("Paquetes del Visor Universal")))
     return salida
 
 

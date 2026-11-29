@@ -161,6 +161,17 @@ ORDENES: tuple[AtajoOrden, ...] = (
     AtajoOrden("exportar_audio", _("Exportar a &audio (MP3)..."), "", _("Archivo"),
                _("Convierte el documento en archivos de sonido, uno por capítulo o uno solo, "
                  "para escucharlo en el móvil o en el coche.")),
+    AtajoOrden("exportar_paquete", _("Exportar un pa&quete con todo (.vupaq)..."),
+               "Ctrl+Shift+E", _("Archivo"),
+               _("Guarda en un solo archivo el documento con todo lo que has hecho en él: por "
+                 "dónde vas, los marcadores, las notas, los resaltados, las descripciones de "
+                 "las imágenes y la pronunciación. Se abre en otro equipo con el Visor "
+                 "Universal o en el teléfono con Lector Universal.")),
+    AtajoOrden("importar_paquete", _("Importar un pa&quete (.vupaq)..."), "Ctrl+Shift+I",
+               _("Archivo"),
+               _("Abre un paquete hecho aquí o en otro programa: guarda el documento, le pone "
+                 "todos sus datos sin borrar los que ya tuvieras y lo abre. También se puede "
+                 "abrir con Control+O o con doble clic en el explorador.")),
     AtajoOrden("salir", _("&Salir"), "Alt+F4", _("Archivo"),
                _("Cierra la aplicación.")),
     # --- Pestañas y zonas ---------------------------------------------------
@@ -279,6 +290,12 @@ ORDENES: tuple[AtajoOrden, ...] = (
                _("Dice cuánto falta para terminar el capítulo y el documento, en minutos, "
                  "al ritmo al que lees tú. Con la vista eso se ve por el grosor de lo que "
                  "queda; de oído no hay forma de saberlo.")),
+    AtajoOrden("formato_original", _("&Formato original del párrafo"), "Ctrl+Shift+F",
+               _("Herramientas"),
+               _("Dice con qué fuente, tamaño, sangría, alineación e interlineado está escrito "
+                 "el párrafo en el documento original, aunque en pantalla lo veas con tu "
+                 "letra. Sirve para revisar trabajos con normas de presentación. Pulsado dos "
+                 "veces seguidas, lo enseña en una ventana para leerlo con calma o en braille.")),
     AtajoOrden("informacion", _("&Información del documento..."), "Ctrl+D", _("Herramientas"),
                _("Muestra el título, el autor y las estadísticas del documento.")),
     AtajoOrden("ajuste_linea", _("&Ajuste de línea"), "Ctrl+Alt+W", _("Herramientas"),

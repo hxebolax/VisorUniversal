@@ -38,7 +38,7 @@ import wx
 from interfaz import ayuda_control
 from interfaz.accesible import etiquetar, fila_etiquetada
 from interfaz.dialogos import ayuda_opcion
-from nucleo import motores_voz, paquetes_voz, quimica
+from nucleo import despertar_audio, motores_voz, paquetes_voz, quimica
 from nucleo.idioma import _
 from nucleo.registro import obtener_registro, registrar_excepcion
 from nucleo.voz import RAPIDEZ_NORMAL, sapi_desde_porcentaje
@@ -281,6 +281,38 @@ class DialogoVoz(wx.Dialog):
             _("Pinta con fondo de color la frase que suena, para seguirla con la vista si\n"
             "conservas resto visual. No mueve el cursor, así que no interfiere con el lector\n"
             "de pantalla: se puede tener activado a la vez que se escucha.")
+        )), 0, wx.ALL, MARGEN)
+
+        # Auriculares y altavoces Bluetooth que se duermen en las pausas de la
+        # voz y se comen el principio de la frase siguiente.
+        self._modos_despierto = [
+            ("no", _("No")),
+            ("leyendo", _("Mientras se lee, y un rato después")),
+            ("siempre", _("Siempre, mientras el programa esté abierto")),
+        ]
+        self.despierto = fila_etiquetada(
+            panel, caja, _("Mantener des&pierto el auricular o altavoz Bluetooth:"),
+            lambda p: wx.Choice(p, choices=[texto for _c, texto in self._modos_despierto]),
+            margen=MARGEN, horizontal=True, proporcion=1)
+        guardado = str(self.configuracion.obtener("audio_mantener_despierto", "leyendo"))
+        claves = [clave for clave, _texto in self._modos_despierto]
+        self.despierto.SetSelection(claves.index(guardado) if guardado in claves else 1)
+        self.despierto_segundos = fila_etiquetada(
+            panel, caja, _("Segundos que sigue despierto al &parar la lectura:"),
+            lambda p: wx.SpinCtrl(p, min=0, max=600, initial=int(
+                self.configuracion.obtener("audio_despierto_segundos", 30) or 0)),
+            margen=MARGEN, horizontal=True)
+        self.despierto_ruido = wx.CheckBox(
+            panel, label=_("Usar un ruido inaudible en vez de silencio (para los aparatos "
+                           "que se apagan con el &silencio)"))
+        self.despierto_ruido.SetValue(
+            bool(self.configuracion.obtener("audio_despierto_ruido", False)))
+        caja.Add(self.despierto_ruido, 0, wx.ALL, MARGEN)
+        caja.Add(wx.StaticText(panel, label=(
+            _("Muchos auriculares Bluetooth se duermen en cuanto dejan de recibir sonido y\n"
+              "tardan un momento en despertar: se pierde el principio de la frase que sigue a\n"
+              "una pausa. Con esto el programa les manda silencio mientras lees, y no se\n"
+              "duermen. Es lo mismo que hace NVDA con su opción de mantener despierto el audio.")
         )), 0, wx.ALL, MARGEN)
 
         panel.SetSizer(caja)
@@ -882,7 +914,12 @@ class DialogoVoz(wx.Dialog):
         establecer("voz_saltar_notas", self.saltar_notas.GetValue())
         establecer("voz_saltar_folios", self.saltar_folios.GetValue())
         establecer("voz_saltar_cabeceras", self.saltar_cabeceras.GetValue())
+        establecer("audio_mantener_despierto",
+                   self._modos_despierto[max(0, self.despierto.GetSelection())][0])
+        establecer("audio_despierto_segundos", int(self.despierto_segundos.GetValue()))
+        establecer("audio_despierto_ruido", self.despierto_ruido.GetValue())
         self.configuracion.guardar()
+        despertar_audio.aplicar(self.configuracion)
         # Cambiar de motor obliga a rehacer el sintetizador: el que había es de
         # otro programa y no se convierte en el nuevo.
         self.lector.aplicar_motor()

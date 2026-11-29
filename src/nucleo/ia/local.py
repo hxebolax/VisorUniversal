@@ -21,6 +21,7 @@ import urllib.error
 import urllib.request
 
 from ..idioma import _
+from nucleo import red
 from nucleo.registro import obtener_registro
 
 log = obtener_registro(__name__)
@@ -51,6 +52,14 @@ def _normalizar(url: str) -> str:
 
 def _mensaje_de_error(error: Exception) -> str:
     """Traduce el fallo a algo que se pueda enseñar."""
+    if red.es_pasajero(error):
+        # Ya se ha reintentado varias veces (ver :func:`nucleo.red.pedir`):
+        # si sigue fallando, merece la pena decir de dónde suele venir.
+        return _("la conexión con el servidor local se ha cortado varias veces seguidas "
+                 "(%s). Suele deberse a un filtro de red que vigila también las conexiones "
+                 "dentro del propio equipo, como AdGuard con «Filtrar localhost» o la "
+                 "protección web de un antivirus. El programa ya reintenta solo; si pasa "
+                 "a menudo, excluye el programa de ese filtro.") % red.describir_fallo(error)
     if isinstance(error, urllib.error.HTTPError):
         try:
             detalle = json.loads(error.read().decode("utf-8", errors="replace"))
@@ -84,6 +93,12 @@ class Local:
         self.url = _normalizar(url)
         self.modelo = (modelo or MODELO_POR_OMISION).strip()
         self.tiempo_espera = tiempo_espera
+        #: Ganchos para los reintentos (ver :func:`nucleo.red.pedir`): quien
+        #: describe por lotes los usa para poder parar durante una espera y
+        #: para contar en pantalla que se está reintentando.
+        self.cancelar = None
+        self.al_reintentar = None
+        self.antes_de_reintentar = None
 
     def _pedir(self, mensajes: list, tiempo: float | None = None) -> str:
         """Manda los mensajes al servidor y devuelve el texto de la respuesta."""
@@ -92,8 +107,15 @@ class Local:
             self.url, data=cuerpo,
             headers={"Content-Type": "application/json", "Accept": "application/json"})
         try:
-            with urllib.request.urlopen(peticion, timeout=tiempo or self.tiempo_espera) as r:
-                respuesta = json.loads(r.read().decode("utf-8", errors="replace"))
+            # Con reintentos: un corte de la conexión con el servidor local
+            # —o del servidor con su motor, que Ollama devuelve como un 500—
+            # no es motivo para perder la imagen.  Ver :mod:`nucleo.red`.
+            respuesta = red.pedir_json(peticion, tiempo or self.tiempo_espera,
+                                       cancelar=self.cancelar,
+                                       al_reintentar=self.al_reintentar,
+                                       antes_de_reintentar=self.antes_de_reintentar)
+        except red.Cancelado:
+            raise
         except Exception as error:
             raise ConnectionError(_mensaje_de_error(error)) from error
         opciones = respuesta.get("choices") or []
@@ -110,8 +132,7 @@ class Local:
         """
         url = self.url.replace("/chat/completions", "/models")
         try:
-            with urllib.request.urlopen(url, timeout=10.0) as r:
-                respuesta = json.loads(r.read().decode("utf-8", errors="replace"))
+            respuesta = red.pedir_json(url, 10.0, intentos=3)
         except Exception as error:
             log.info("El servidor local no ha dado la lista de modelos: %s", error)
             return []

@@ -248,6 +248,10 @@ def _respuesta_falsa(monkeypatch, cuerpo: bytes):
             return False
 
     monkeypatch.setattr(urllib.request, "urlopen", lambda *_a, **_k: _Respuesta())
+    # Las peticiones ya no van por ``urlopen`` sino por :mod:`nucleo.red`,
+    # que reintenta los cortes: se sustituye ahí también.
+    from nucleo import red
+    monkeypatch.setattr(red, "pedir", lambda *_a, **_k: cuerpo)
 
 
 def test_sin_modelos_instalados_la_lista_sale_vacia(monkeypatch):

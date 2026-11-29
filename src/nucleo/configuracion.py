@@ -294,6 +294,14 @@ AJUSTES_POR_OMISION: dict[str, Any] = {
     # Qué no se dice al leer de corrido.  Los tres vienen apagados: son
     # decisiones sobre el contenido del libro, y quien estudia sí quiere oír
     # las llamadas de nota.
+    # Mantener despierto el auricular Bluetooth mientras se lee ("no",
+    # "leyendo" o "siempre"), cuántos segundos después de parar y si con
+    # silencio o con un ruido que no se oye (nucleo/despertar_audio.py).
+    # Encendido de fábrica «mientras se lee»: no suena, no gasta casi nada y
+    # evita perder el principio de las frases en los auriculares que se duermen.
+    "audio_mantener_despierto": "leyendo",
+    "audio_despierto_segundos": 30,
+    "audio_despierto_ruido": False,
     "voz_saltar_notas": False,
     "voz_saltar_folios": False,
     "voz_saltar_cabeceras": False,
@@ -372,6 +380,18 @@ AJUSTES_POR_OMISION: dict[str, Any] = {
     # cursor no se mueve.  Viene apagado porque alarga el texto, y en un libro
     # con quinientas notas eso son quinientas palabras más.
     "marcar_llamadas_de_nota": False,
+    # Cómo se escriben las llamadas de nota: "original", "parentesis",
+    # "numero", "nota", "nota_parentesis" o "plantilla" (ver
+    # nucleo/llamadas_nota.py).  Vacío quiere decir «lo que diga el sí o no de
+    # arriba», que es como se guardaba antes; así nadie pierde lo que tenía.
+    "llamadas_de_nota_estilo": "",
+    # La forma propia, con {n} en el sitio del número.
+    "llamadas_de_nota_plantilla": "({n})",
+    # Paquetes .vupaq (nucleo/paquete.py): dónde se dejan los documentos que
+    # llegan en un paquete (vacío: «Visor Universal» en Documentos) y la
+    # última carpeta donde se guardó uno.
+    "paquete_carpeta_importados": "",
+    "paquete_carpeta_exportar": "",
     # --- Bandeja y teclas globales ------------------------------------------
     # Al minimizar, quitarse de la barra de tareas y dejar solo el icono de la
     # bandeja.  Desactivado de fábrica: hacer desaparecer una ventana de la

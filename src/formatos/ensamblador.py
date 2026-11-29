@@ -126,6 +126,8 @@ def montar(secciones, metadatos: Metadatos, ruta, opciones: OpcionesAnalisis,
         tablas_en_linea=opciones.tablas_en_linea,
         anunciar_imagenes_sin_texto=opciones.anunciar_imagenes_sin_texto,
         marcar_llamadas_de_nota=getattr(opciones, "marcar_llamadas_de_nota", False),
+        estilo_llamadas=getattr(opciones, "estilo_llamadas", ""),
+        plantilla_llamadas=getattr(opciones, "plantilla_llamadas", ""),
     )
     partes: list[str] = []
     marcas: list[Marca] = []

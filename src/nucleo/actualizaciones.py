@@ -71,7 +71,7 @@ from typing import Any, Callable, Optional
 from version import (CLAVE_PUBLICA, NOMBRE_ARCHIVO, REPOSITORIO_GITHUB,
                      URL_ACTUALIZACIONES, VERSION)
 
-from . import rutas
+from . import red, rutas
 from .idioma import _
 from .registro import obtener_registro
 
@@ -256,9 +256,11 @@ def _leer_manifiesto(fuente: Fuente, espera: int) -> Optional[dict[str, Any]]:
     """Descarga y lee el ``version.json`` de una fuente, o ``None``."""
     try:
         peticion = urllib.request.Request(fuente.manifiesto, headers=CABECERAS)
-        with urllib.request.urlopen(peticion, timeout=espera) as respuesta:
-            # Con BOM o sin él: un manifiesto guardado con el Bloc de notas lo lleva.
-            datos = json.loads(respuesta.read().decode("utf-8-sig"))
+        # Con un par de reintentos: un filtro de anuncios o un antivirus que
+        # corta una conexión de cada muchas no debe hacer creer que no hay
+        # versión nueva.  Con BOM o sin él: un manifiesto guardado con el Bloc
+        # de notas lo lleva.
+        datos = json.loads(red.pedir(peticion, espera, intentos=3).decode("utf-8-sig"))
         if not isinstance(datos, dict) or not str(datos.get("version", "")).strip():
             log.warning("El manifiesto de %s no tiene versión", fuente.nombre)
             return None
@@ -434,7 +436,8 @@ def descargar(version: str, destino: Path,
         if cancelado is not None and cancelado():
             raise InterruptedError(_("Descarga cancelada."))
         try:
-            return _descargar_de(direccion, destino, progreso, cancelado, espera)
+            return _descargar_con_reintentos(direccion, destino, progreso, cancelado,
+                                             espera)
         except InterruptedError:
             raise
         except Exception as error:
@@ -446,13 +449,36 @@ def descargar(version: str, destino: Path,
     raise ultimo_error
 
 
+def _descargar_con_reintentos(direccion: str, destino: Path, progreso, cancelado,
+                              espera: int, intentos: int = 3) -> Path:
+    """Descarga de una dirección, repitiendo si la conexión se corta a medias.
+
+    Antes de pasar a la fuente siguiente se insiste un par de veces en la
+    misma: un corte pasajero —los que dejan algunos filtros de red— se
+    arregla repitiendo, y cambiar de servidor por eso es tirar lo que ya
+    funcionaba.
+    """
+    for intento in range(1, intentos + 1):
+        try:
+            return _descargar_de(direccion, destino, progreso, cancelado, espera)
+        except InterruptedError:
+            raise
+        except Exception as error:
+            cortado = red.es_pasajero(error) or isinstance(error, _DescargaCortada)
+            if intento >= intentos or not cortado:
+                raise
+            log.info("La descarga de %s se ha cortado (%s); se repite", direccion, error)
+            red._esperar(red.ESPERAS[intento - 1], cancelado)
+    raise AssertionError("no se llega aquí")      # pragma: no cover
+
+
 def _descargar_de(direccion: str, destino: Path,
                   progreso: Optional[Callable[[int, int], None]],
                   cancelado: Optional[Callable[[], bool]], espera: int) -> Path:
     """Descarga un ZIP de una dirección concreta."""
     log.info("Descargando la actualización: %s", direccion)
     peticion = urllib.request.Request(direccion, headers=CABECERAS)
-    respuesta = urllib.request.urlopen(peticion, timeout=espera)
+    respuesta = red.abrir(peticion, espera)
     try:
         total = int(respuesta.headers.get("Content-Length", 0) or 0)
         leido = 0
@@ -473,8 +499,12 @@ def _descargar_de(direccion: str, destino: Path,
     if total and leido < total:
         # Una conexión cortada a medias no da error: simplemente se acaba.
         # Hay que decirlo aquí para poder intentarlo en otra fuente.
-        raise IOError(_("La descarga se ha cortado antes de terminar."))
+        raise _DescargaCortada(_("La descarga se ha cortado antes de terminar."))
     return destino
+
+
+class _DescargaCortada(IOError):
+    """La conexión se acabó antes de que llegara el archivo entero."""
 
 
 def _prefijo_comun(nombres: list[str]) -> str:

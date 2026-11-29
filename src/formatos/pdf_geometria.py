@@ -1528,6 +1528,9 @@ def _bloque_a_html(lineas, pagina: PaginaGeometrica, contexto: "Contexto") -> st
     """Escribe un bloque de texto corrido decidiendo qué es cada renglón."""
     partes: list[str] = []
     parrafo: list[str] = []
+    #: Los renglones del párrafo en curso con su estilo, para el formato
+    #: original (ver :func:`_formato_de_parrafo`).
+    renglones: list[tuple] = []
     lista: list[str] = []
     codigo: list[tuple] = []
     ordenada = False
@@ -1544,8 +1547,10 @@ def _bloque_a_html(lineas, pagina: PaginaGeometrica, contexto: "Contexto") -> st
         """Vuelca el párrafo acumulado, uniendo palabras partidas por guion."""
         if parrafo:
             etiqueta = "blockquote" if sangrado else "p"
-            partes.append("<%s>%s</%s>" % (etiqueta, _unir(parrafo), etiqueta))
+            partes.append("<%s%s>%s</%s>" % (etiqueta, _formato_de_parrafo(renglones),
+                                             _unir(parrafo), etiqueta))
             parrafo.clear()
+        renglones.clear()
 
     def cerrar_lista() -> None:
         """Vuelca la lista acumulada con la etiqueta que le corresponde."""
@@ -1593,9 +1598,11 @@ def _bloque_a_html(lineas, pagina: PaginaGeometrica, contexto: "Contexto") -> st
         nivel = _nivel_encabezado(texto, estilo, contexto)
         if nivel:
             cerrar_parrafo()
-            partes.append("<h%d>%s</h%d>" % (nivel, marcado, nivel))
+            partes.append("<h%d%s>%s</h%d>" % (
+                nivel, _formato_de_parrafo([(linea, estilo)]), marcado, nivel))
             continue
         parrafo.append((texto, marcado))
+        renglones.append((linea, estilo))
     cerrar_parrafo()
     cerrar_lista()
     cerrar_codigo()
@@ -1691,6 +1698,53 @@ def _bloque_sangrado(lineas, contexto: "Contexto") -> bool:
         return False
     palabras = [len(linea.palabras) for linea in lineas]
     return median(palabras) >= PALABRAS_POR_RENGLON
+
+
+def _formato_de_parrafo(renglones) -> str:
+    """El formato original de un párrafo de PDF, como atributo ``style``.
+
+    Un PDF sin etiquetar no dice qué estilo tiene un párrafo, pero se puede
+    medir: la fuente y el cuerpo vienen en cada letra, y la sangría de la
+    primera línea es lo que el primer renglón empieza más a la derecha que los
+    demás.  Las medidas del PDF están en puntos tipográficos, así que se pasan
+    a centímetros sin suponer nada.  Lo que no se puede medir con seguridad —el
+    interlineado, que depende de cómo se encuadró la página— no se dice.
+    """
+    from nucleo import formato_original
+
+    if not renglones:
+        return ""
+    propiedades: dict[str, str] = {}
+    primero = renglones[0][1]
+    if primero.fuente:
+        nombre = formato_original.nombre_de_fuente_pdf(primero.fuente)
+        if nombre:
+            propiedades["font-family"] = nombre
+    tamanos = [estilo.tamano for _linea, estilo in renglones if estilo.tamano > 0]
+    if tamanos:
+        propiedades["font-size"] = formato_original.css_de_puntos(
+            round(median(tamanos) * 2) / 2.0)
+    if all(estilo.negrita for _linea, estilo in renglones):
+        propiedades["font-weight"] = "bold"
+    if all(estilo.cursiva for _linea, estilo in renglones):
+        propiedades["font-style"] = "italic"
+    if len(renglones) >= 2:
+        resto = [float(linea.x) for linea, _estilo in renglones[1:]]
+        sangria = float(renglones[0][0].x) - median(resto)
+        if abs(sangria) >= 3.0:
+            propiedades["text-indent"] = (
+                ("-" if sangria < 0 else "")
+                + formato_original.css_de_centimetros(abs(sangria)))
+    if len(renglones) >= 3:
+        # Justificado: todos los renglones menos el último acaban en el mismo
+        # sitio, y el último, antes.
+        finales = [float(linea.derecha) for linea, _estilo in renglones]
+        cuerpo = finales[:-1]
+        if max(cuerpo) - min(cuerpo) <= 2.0 and finales[-1] < min(cuerpo) - 6.0:
+            propiedades["text-align"] = "justify"
+    texto = formato_original.a_estilo_html(propiedades)
+    texto = texto.replace("&", "&amp;").replace("<", "&lt;")
+    return ' style="%s"' % texto if texto else ""
 
 
 def _estilo_de(linea, pagina: PaginaGeometrica) -> Estilo:

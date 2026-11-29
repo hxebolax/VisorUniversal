@@ -220,7 +220,12 @@ class Servicio:
                     "y elige uno de los que tienes descargados."))
             # Un modelo local tarda mucho más que la nube en un equipo sin
             # tarjeta gráfica: la espera se cuenta en minutos, no en segundos.
-            return Local(ollama.url_openai(), modelo, max(espera, 300.0))
+            cliente = Local(ollama.url_openai(), modelo, max(espera, 300.0))
+            # Si entre un intento y otro el servidor se ha caído, se vuelve a
+            # arrancar antes de repetir: así un lote de doscientas imágenes
+            # sobrevive también a que Ollama se cierre a mitad.
+            cliente.antes_de_reintentar = ollama.gestor.asegurar_en_marcha
+            return cliente
         raise ErrorIA(self.motivo_no_disponible() or _("No hay ningún proveedor de IA activo."))
 
     def _anotar(self, cliente, clase: str, fallo: bool = False) -> None:
@@ -240,7 +245,7 @@ class Servicio:
     # -- operaciones ---------------------------------------------------------
 
     def describir(self, datos: bytes, referencia: str, prompt=None,
-                  contexto: str = "") -> str:
+                  contexto: str = "", cancelar=None, al_reintentar=None) -> str:
         """Describe una imagen y devuelve el texto.
 
         Bloquea hasta que el proveedor responde, así que hay que llamarla desde
@@ -252,6 +257,10 @@ class Servicio:
         :param prompt: Prompt que se quiere usar.  Si es ``None`` se usa el
                        preferido.
         :param contexto: Datos del libro que ayuden a describir mejor.
+        :param cancelar: Función que dice si hay que parar; se mira durante
+                         las esperas entre reintentos.
+        :param al_reintentar: ``(numero, total, error)`` cuando se repite la
+                              petición por un corte pasajero.
         :raises ErrorIA: Con un mensaje ya redactado para el usuario.
         """
         motivo = self.motivo_no_disponible()
@@ -266,6 +275,9 @@ class Servicio:
         elegido = prompt or tabla_prompts.preferido(self.configuracion)
         instruccion = tabla_prompts.texto_completo(elegido, contexto)
         cliente = self._cliente()
+        if hasattr(cliente, "cancelar"):
+            cliente.cancelar = cancelar
+            cliente.al_reintentar = al_reintentar
         log.info("Describiendo «%s» con %s (%d KB, prompt «%s»)",
                  referencia, self.proveedor, len(datos) // 1024, elegido.nombre)
         try:
@@ -397,6 +409,12 @@ class Servicio:
         if self.proveedor == "local":
             return "modelo local (%s)" % nombre_corto_de_modelo(
                 str(obtener("ia_local_modelo", MODELO_LOCAL)))
+        if self.proveedor == "ollama_propio":
+            # Faltaba: las descripciones hechas con la IA local del programa
+            # se guardaban como «sin proveedor», y al releerlas no había forma
+            # de saber con qué modelo se habían hecho.
+            return _("IA local del programa (%s)") % nombre_corto_de_modelo(
+                str(obtener("ollama_modelo", "") or _("sin modelo")))
         return _("sin proveedor")
 
     def consumo(self) -> str:

@@ -35,6 +35,7 @@ from interfaz.dialogos.espera import ejecutar_esperando
 from interfaz.listas import ListaAccesible, ListaCasillas, rellenar_columnas
 from interfaz.temporizadores import parar_al_destruir
 from nucleo import actualizaciones, cache, descripciones, idioma, integracion
+from nucleo import llamadas_nota
 from nucleo import registro as modulo_registro
 from nucleo.ia import consumo as ia_consumo
 from nucleo.ia import openai as ia_openai
@@ -77,7 +78,8 @@ def _hay_entrada_esperando() -> bool:
 #: sus datos guardados para verlo.  Ahora se le ofrece releerlo, que es lo
 #: mismo sin perder los marcadores.
 OPCIONES_QUE_REANALIZAN = ("tablas_en_linea", "anunciar_imagenes_sin_texto",
-                           "marcar_llamadas_de_nota", "solo_articulo",
+                           "marcar_llamadas_de_nota", "llamadas_de_nota_estilo",
+                           "llamadas_de_nota_plantilla", "solo_articulo",
                            "pdf_estructura", "pdf_geometria",
                            "pdf_ocr_modo", "pdf_ocr_maximo", "pdf_ocr_idiomas",
                            "pdf_ocr_escala", "pdf_ocr_psm", "pdf_ocr_oem",
@@ -564,11 +566,6 @@ class DialogoOpciones(wx.Dialog):
             "página se lee entera, así que no hay nada que perder."
         )), 0, wx.LEFT | wx.RIGHT | wx.BOTTOM, 6)
 
-        self.marcar_notas = wx.CheckBox(
-            panel, label=_("Decir «&nota» en las llamadas de nota "
-                         "(requiere volver a abrir el libro)"))
-        self.marcar_notas.SetValue(
-            bool(self.configuracion.obtener("marcar_llamadas_de_nota", False)))
 
         self.tablas.SetValue(bool(self.configuracion.obtener("tablas_en_linea")))
         self.ajuste.SetValue(bool(self.configuracion.obtener("ajuste_de_linea")))
@@ -578,8 +575,7 @@ class DialogoOpciones(wx.Dialog):
         self.renglon_frase.SetValue(bool(self.configuracion.obtener("renglon_por_frase", False)))
 
         for casilla in (self.tablas, self.ajuste, self.renglon_frase, self.circular,
-                        self.recordar, self.formato,
-                        self.marcar_notas):
+                        self.recordar, self.formato):
             caja.Add(casilla, 0, wx.ALL, 6)
             if casilla is self.ajuste:
                 caja.Add(self.panel_ancho, 0, wx.EXPAND | wx.LEFT, 18)
@@ -601,14 +597,42 @@ class DialogoOpciones(wx.Dialog):
         self.ajuste.Bind(wx.EVT_CHECKBOX, self._al_cambiar_ajuste_de_linea)
         self._al_cambiar_ajuste_de_linea(None)
 
+        # Cómo se escriben las llamadas de nota.  Era un sí o no («decir
+        # nota»); ahora se elige la forma, porque cada lector de pantalla y
+        # cada nivel de puntuación suena distinto: con NVDA en «algunos»,
+        # «[12]» se oye «corchete doce corchete» y «(12)» se oye «doce».
+        self._estilos_llamada = list(llamadas_nota.ESTILOS)
+        self.estilo_llamadas = fila_etiquetada(
+            panel, caja,
+            _("Cómo se escriben las &llamadas de nota (requiere volver a abrir el libro):"),
+            lambda p: wx.Choice(p, choices=[rotulo for _c, rotulo in self._estilos_llamada]))
+        # Lo guardado, y si no hay nada, lo que diga el sí o no de antes.
+        actual = str(self.configuracion.obtener("llamadas_de_nota_estilo", "") or "")
+        if actual not in llamadas_nota.CLAVES:
+            actual = ("nota" if self.configuracion.obtener("marcar_llamadas_de_nota", False)
+                      else "original")
+        self.estilo_llamadas.SetSelection(
+            max(0, [clave for clave, _r in self._estilos_llamada].index(actual)))
+        self.plantilla_llamadas = fila_etiquetada(
+            panel, caja, _("Forma &propia, con {n} donde va el número:"),
+            lambda p: wx.TextCtrl(p, value=str(
+                self.configuracion.obtener("llamadas_de_nota_plantilla", "")
+                or llamadas_nota.PLANTILLA_POR_OMISION)),
+            horizontal=True)
+        self.estilo_llamadas.Bind(wx.EVT_CHOICE, self._al_cambiar_estilo_llamadas)
+        self._al_cambiar_estilo_llamadas(None)
+
         caja.Add(wx.StaticText(panel, label=_(
             "En un libro anotado, la llamada de una nota es un número suelto —«[12]»— y leído\n"
             "en voz alta suena igual que cualquier otro número del texto, que en una edición\n"
-            "clásica es justo el de la cita. Con la casilla de arriba se dice «nota 12».\n"
+            "clásica es justo el de la cita. Aquí se elige cómo se escribe: entre paréntesis,\n"
+            "que casi ningún lector de pantalla pronuncia; con la palabra «nota» delante, para\n"
+            "distinguirla de oído; o con una forma propia, como «nota {n}» o «^{n}».\n"
             "\n"
             "Es lo único que se oye en la lectura continua del lector de pantalla: los sonidos\n"
             "del programa acompañan al cursor, y en la lectura continua el cursor no se mueve.\n"
-            "A cambio alarga el texto, así que viene apagado."
+            "Solo cambia las llamadas que el programa reconoce como tales; los marcadores y\n"
+            "las notas no se pierden."
         )), 0, wx.LEFT | wx.RIGHT | wx.BOTTOM, 6)
 
         caja.Add(wx.StaticText(panel, label=_(
@@ -617,6 +641,15 @@ class DialogoOpciones(wx.Dialog):
         )), 0, wx.ALL, 6)
         panel.SetSizer(caja)
         return panel
+
+    def _al_cambiar_estilo_llamadas(self, evento) -> None:
+        """La forma propia solo se puede escribir si se ha elegido.
+
+        Se desactiva en vez de ocultarse para que quien recorra la pestaña
+        sepa que existe y por qué no responde.
+        """
+        indice = max(0, self.estilo_llamadas.GetSelection())
+        self.plantilla_llamadas.Enable(self._estilos_llamada[indice][0] == "plantilla")
 
     def _al_cambiar_ajuste_de_linea(self, evento) -> None:
         """Enseña u oculta el ancho del renglón según el ajuste de línea.
@@ -2695,7 +2728,14 @@ class DialogoOpciones(wx.Dialog):
             establecer("navegacion_circular", self.circular.GetValue())
             establecer("recordar_posicion", self.recordar.GetValue())
             establecer("mostrar_formato", self.formato.GetValue())
-            establecer("marcar_llamadas_de_nota", self.marcar_notas.GetValue())
+            estilo = self._estilos_llamada[max(0, self.estilo_llamadas.GetSelection())][0]
+            establecer("llamadas_de_nota_estilo", estilo)
+            establecer("llamadas_de_nota_plantilla",
+                       self.plantilla_llamadas.GetValue().strip()
+                       or llamadas_nota.PLANTILLA_POR_OMISION)
+            # El sí o no de antes se mantiene al día por las ventanas que
+            # todavía lo miran (el asistente del primer uso, la O de las notas).
+            establecer("marcar_llamadas_de_nota", estilo != "original")
             establecer("solo_articulo", self.solo_articulo.GetValue())
 
         if hecha("_pagina_personalizacion"):

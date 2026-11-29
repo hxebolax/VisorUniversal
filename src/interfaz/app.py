@@ -68,6 +68,14 @@ class Aplicacion(wx.App):
         self.SetTopWindow(self.ventana)
         self.ventana.Show()
         log.info("Ventana principal mostrada")
+        # Con «mantener despierto el audio» puesto en «siempre», se abre ya la
+        # salida de silencio; en los demás modos esto no hace nada.
+        try:
+            from nucleo import despertar_audio
+
+            despertar_audio.aplicar(self.configuracion)
+        except Exception:
+            log.debug("No se ha podido preparar el audio despierto", exc_info=True)
 
         # Se hace después de mostrar la ventana para que el aviso de
         # «Abriendo...» se vea desde el primer momento.

@@ -758,8 +758,15 @@ class DialogoDescribirTodo(wx.Dialog):
     :param contexto: Función ``marca -> str`` con los datos del libro para la IA.
     """
 
-    #: Fallos seguidos tras los cuales se deja de insistir.
-    FALLOS_SEGUIDOS = 3
+    #: Fallos seguidos tras los cuales se deja de insistir.  Cada uno ya lleva
+    #: dentro varios reintentos (ver :mod:`nucleo.red`), así que cinco
+    #: seguidos no son mala suerte: es que algo no funciona —el modelo no
+    #: admite imágenes, la clave no vale— y seguir solo haría esperar.
+    FALLOS_SEGUIDOS = 5
+
+    #: Segundos de respiro antes de la segunda vuelta: si la red ha tenido un
+    #: mal momento, que le dé tiempo a pasar.
+    ESPERA_SEGUNDA_VUELTA = 5
 
     def __init__(self, padre: wx.Window, marcas, configuracion, coleccion,
                  extraer, contexto) -> None:
@@ -923,24 +930,75 @@ class DialogoDescribirTodo(wx.Dialog):
                          name="describir-lote", daemon=True).start()
 
     def _trabajo(self, pendientes, prompt, pausa: int, con_datos: bool = False) -> None:
-        """Recorre las imágenes.  Se ejecuta fuera del hilo de la interfaz."""
+        """Recorre las imágenes.  Se ejecuta fuera del hilo de la interfaz.
+
+        Cada petición ya se reintenta sola cuando la conexión se corta (ver
+        :mod:`nucleo.red`).  Además, las imágenes que aun así fallan se
+        **vuelven a intentar al final**, en una segunda vuelta: un lote de
+        doscientas imágenes no debe quedarse con agujeros porque la red tuvo
+        un mal minuto en la imagen ochenta.
+        """
+        fallidas, abandonado = self._recorrer(pendientes, prompt, pausa, con_datos, 1)
+        if abandonado:
+            return
+        if fallidas and not self._parar.is_set():
+            wx.CallAfter(self._avisar_segunda_vuelta, len(fallidas))
+            log.info("Segunda vuelta para %d imágenes que fallaron", len(fallidas))
+            self._parar.wait(self.ESPERA_SEGUNDA_VUELTA)
+            if self._parar.is_set():
+                wx.CallAfter(self._contar_fallidas, len(fallidas))
+            else:
+                _fallidas, abandonado = self._recorrer(fallidas, prompt, pausa, con_datos, 2)
+                if abandonado:
+                    return
+        elif fallidas:
+            wx.CallAfter(self._contar_fallidas, len(fallidas))
+        wx.CallAfter(self._terminar)
+
+    def _recorrer(self, pendientes, prompt, pausa: int, con_datos: bool,
+                  vuelta: int) -> tuple[list, bool]:
+        """Describe una lista de imágenes.
+
+        :return: Las que han fallado en esta vuelta y si se ha abandonado.
+                 En la primera vuelta los fallos son **provisionales**: no se
+                 cuentan todavía, porque tienen otra ocasión al final.
+        """
         seguidos = 0
+        fallidas = []
+        total = len(pendientes)
         for numero, marca in enumerate(pendientes, start=1):
             if self._parar.is_set():
                 break
             referencia = marca.referencia or ""
-            wx.CallAfter(self._avisar_de_la_imagen, numero, len(pendientes), referencia)
+            wx.CallAfter(self._avisar_de_la_imagen, numero, total, referencia, vuelta)
+
+            def al_reintentar(intento, intentos, _fallo, numero=numero, referencia=referencia):
+                wx.CallAfter(self._avisar_reintento, numero, total, referencia,
+                             intento, intentos)
             try:
                 datos = self._extraer(marca)
                 if not datos:
                     raise ErrorIA(_("no se ha podido extraer del documento"))
-                texto = self.servicio.describir(datos, referencia, prompt, self._contexto(marca))
+                texto = self.servicio.describir(
+                    datos, referencia, prompt, self._contexto(marca),
+                    cancelar=self._parar.is_set, al_reintentar=al_reintentar)
             except Exception as error:
+                if self._parar.is_set():
+                    break           # lo ha parado el usuario: no es un fallo
                 seguidos += 1
-                wx.CallAfter(self._resultado, numero, referencia, "", str(error))
+                fallidas.append(marca)
+                log.warning("No se ha podido describir %s (vuelta %d): %s",
+                            referencia, vuelta, error)
+                if vuelta == 1:
+                    wx.CallAfter(self._anotar_fallo_provisional, numero, referencia,
+                                 str(error))
+                else:
+                    wx.CallAfter(self._resultado, numero, referencia, "", str(error))
                 if seguidos >= self.FALLOS_SEGUIDOS:
+                    if vuelta == 1:
+                        wx.CallAfter(self._contar_fallidas, len(fallidas))
                     wx.CallAfter(self._abandonar, str(error))
-                    return
+                    return fallidas, True
             else:
                 seguidos = 0
                 grafico = self._sacar_datos(datos, referencia) if con_datos else None
@@ -959,7 +1017,7 @@ class DialogoDescribirTodo(wx.Dialog):
                 wx.CallAfter(self._resultado, numero, referencia, texto, "")
             if pausa and not self._parar.is_set():
                 self._parar.wait(pausa)
-        wx.CallAfter(self._terminar)
+        return fallidas, False
 
     def _sacar_datos(self, datos: bytes, referencia: str):
         """Pide los valores del gráfico, si la imagen los tiene.
@@ -980,12 +1038,56 @@ class DialogoDescribirTodo(wx.Dialog):
 
     # -- avisos desde el hilo ------------------------------------------------
 
-    def _avisar_de_la_imagen(self, numero: int, total: int, referencia: str) -> None:
+    def _avisar_de_la_imagen(self, numero: int, total: int, referencia: str,
+                             vuelta: int = 1) -> None:
         """Dice por qué imagen va."""
         if not self:
             return
-        self.estado.SetLabel(_("Describiendo la imagen %d de %d: %s")
-                             % (numero, total, referencia.rsplit("/", 1)[-1]))
+        nombre = referencia.rsplit("/", 1)[-1]
+        if vuelta > 1:
+            self.estado.SetLabel(_("Segunda vuelta, imagen %d de %d: %s")
+                                 % (numero, total, nombre))
+        else:
+            self.estado.SetLabel(_("Describiendo la imagen %d de %d: %s")
+                                 % (numero, total, nombre))
+
+    def _avisar_reintento(self, numero: int, total: int, referencia: str,
+                          intento: int, intentos: int) -> None:
+        """Cuenta que la conexión se ha cortado y que se está repitiendo.
+
+        Solo en la etiqueta de estado, sin voz: un corte que se arregla solo
+        no merece interrumpir a nadie, pero quien mire tiene que poder saber
+        por qué esa imagen tarda más.
+        """
+        if not self:
+            return
+        self.estado.SetLabel(
+            _("Imagen %(n)d de %(t)d (%(que)s): la conexión se ha cortado, reintentando "
+              "(%(i)d de %(de)d)...") % {"n": numero, "t": total,
+                                         "que": referencia.rsplit("/", 1)[-1],
+                                         "i": intento + 1, "de": intentos})
+
+    def _avisar_segunda_vuelta(self, cuantas: int) -> None:
+        """Anuncia que se vuelve a por las que fallaron."""
+        if not self:
+            return
+        mensaje = _n("Vuelvo a intentar %d imagen que ha fallado.",
+                     "Vuelvo a intentar las %d imágenes que han fallado.", cuantas) % cuantas
+        self.registro.AppendText("\n%s\n" % mensaje)
+        self.estado.SetLabel(mensaje)
+
+    def _anotar_fallo_provisional(self, numero: int, referencia: str, error: str) -> None:
+        """Anota un fallo de la primera vuelta, que todavía tiene otra ocasión."""
+        if not self:
+            return
+        self.registro.AppendText(
+            _("%d. %s: ha fallado; se volverá a intentar al final (%s)\n")
+            % (numero, referencia.rsplit("/", 1)[-1], error))
+
+    def _contar_fallidas(self, cuantas: int) -> None:
+        """Suma al recuento fallos ya anotados en el registro."""
+        if self:
+            self.fallidas += cuantas
 
     def _resultado(self, numero: int, referencia: str, texto: str, error: str) -> None:
         """Anota en el registro cómo ha ido una imagen."""

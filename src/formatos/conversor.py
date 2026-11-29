@@ -30,6 +30,7 @@ from typing import NamedTuple
 
 from lxml import etree
 
+from nucleo import formato_original
 from nucleo import texto as util_texto
 from nucleo.marcas import Marca, TipoMarca, tipo_de_encabezado
 from nucleo.registro import obtener_registro
@@ -72,6 +73,15 @@ def _es_html5_suelto(datos: bytes) -> bool:
 
 #: Etiquetas cuyo contenido nunca se muestra al lector.
 IGNORADAS = frozenset({"script", "style", "noscript", "iframe", "object", "embed", "head", "svg"})
+
+#: Bloques de los que se apunta el formato original.  Las tablas y las listas
+#: enteras no: lo que se pregunta es el formato del párrafo, y una marca por
+#: tabla taparía la de la celda.
+_BLOQUES_CON_FORMATO = frozenset({
+    "body", "div", "p", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "li",
+    "dt", "dd", "section", "article", "td", "th", "pre", "figcaption", "address",
+    "center", "aside",
+})
 
 #: Etiquetas de bloque: al cerrarlas se termina la línea en curso.
 BLOQUE = frozenset({
@@ -302,10 +312,18 @@ class ConversorXHTML:
     """
 
     def __init__(self, tablas_en_linea: bool = True, anunciar_imagenes_sin_texto: bool = True,
-                 marcar_llamadas_de_nota: bool = False) -> None:
+                 marcar_llamadas_de_nota: bool = False, estilo_llamadas: str = "",
+                 plantilla_llamadas: str = "") -> None:
         self.tablas_en_linea = tablas_en_linea
         self.anunciar_imagenes_sin_texto = anunciar_imagenes_sin_texto
         self.marcar_llamadas_de_nota = marcar_llamadas_de_nota
+        self.estilo_llamadas = estilo_llamadas or ("nota" if marcar_llamadas_de_nota
+                                                   else "original")
+        self.plantilla_llamadas = plantilla_llamadas
+        #: Hojas de estilo del libro (:class:`nucleo.formato_original.HojaEstilos`),
+        #: de donde sale el formato original de cada párrafo.  La pone quien
+        #: conoce el libro —el analizador de EPUB— antes de convertir.
+        self.hoja_estilos = None
         self._parser_xml = crear_parser_xml()
         self._parser_html = crear_parser_html()
         self._cache_nombres: dict[object, str] = {}
@@ -478,20 +496,16 @@ class ConversorXHTML:
         return cls._va_en_superindice(elemento)
 
     @staticmethod
-    def _rotular_llamada(rotulo: str) -> str:
-        """Convierte «[12]» en «[nota 12]» para que se oiga lo que es.
+    def _rotular_llamada(rotulo: str, estilo: str = "nota", plantilla: str = "") -> str:
+        """Escribe la llamada de nota como se haya elegido en Opciones.
 
-        Se conserva el número, que es lo que ata la llamada con su nota y lo
-        que el lector necesita para buscarla.  Si la llamada no es un número
-        —un asterisco, una daga— se dice solo «[nota]»: leer «nota asterisco»
-        no añade nada.
+        Por omisión convierte «[12]» en «[nota 12]», que es lo que hacía antes
+        el sí o no.  Las demás formas —paréntesis, solo el número, una propia—
+        están en :mod:`nucleo.llamadas_nota`.
         """
-        from nucleo.idioma import _ as traducir
+        from nucleo import llamadas_nota
 
-        numero = rotulo.strip().strip("[](){}").strip()
-        if numero.isdigit():
-            return traducir("[nota %s]") % numero
-        return traducir("[nota]")
+        return llamadas_nota.rotular(rotulo, estilo, plantilla)
 
     @staticmethod
     def _va_en_superindice(elemento) -> bool:
@@ -526,6 +540,17 @@ class ConversorXHTML:
         # capítulo cuesta, y la mayoría de los libros no cambian de idioma ni
         # una vez.
         buscar_idiomas = b"lang" in datos
+        # Y con el formato original: solo si el libro trae hojas de estilo o
+        # algún ``style`` en línea.  Ver :mod:`nucleo.formato_original`.
+        hoja = self.hoja_estilos
+        if not hoja and b"<style" in datos:
+            # Una página web o un HTML suelto traen su hoja dentro, en <style>.
+            hoja = formato_original.HojaEstilos()
+            for nodo in raiz.iter():
+                if isinstance(nodo.tag, str) and self._nombre(nodo.tag) == "style":
+                    hoja.agregar(nodo.text or "")
+        buscar_formato = bool(hoja) or b"style=" in datos
+        pila_formato: list[tuple[object, dict, int]] = []
 
         constructor = ConstructorLineas()
         marcas: list[Marca] = []
@@ -597,6 +622,16 @@ class ConversorXHTML:
             # Apertura de elemento
             # ---------------------------------------------------------------
             if evento == "start":
+                if buscar_formato and nombre in _BLOQUES_CON_FORMATO:
+                    propias = (hoja.para(nombre, (elemento.get("class") or "").split())
+                               if hoja else {})
+                    en_linea = elemento.get("style")
+                    if en_linea:
+                        propias = dict(propias)
+                        propias.update(formato_original.leer_declaraciones(en_linea))
+                    padre = pila_formato[-1][1] if pila_formato else {}
+                    pila_formato.append((elemento, formato_original.heredar(padre, propias),
+                                         constructor.posicion))
                 if nombre == "body":
                     en_cuerpo = True
                     if elemento.text:
@@ -698,8 +733,9 @@ class ConversorXHTML:
                         # único que se oye en la lectura continua del lector de
                         # pantalla: los sonidos del programa van con el cursor,
                         # y en la lectura continua el cursor no se mueve.
-                        if es_nota and self.marcar_llamadas_de_nota:
-                            rotulo = self._rotular_llamada(rotulo)
+                        if es_nota and self.estilo_llamadas != "original":
+                            rotulo = self._rotular_llamada(rotulo, self.estilo_llamadas,
+                                                           self.plantilla_llamadas)
                         inicio = constructor.posicion
                         agregar_texto(rotulo)
                         marcas.append(
@@ -900,6 +936,16 @@ class ConversorXHTML:
                 longitud = max(constructor.posicion - inicio, 0)
                 if longitud > 0:
                     marcas.append(Marca(TipoMarca.IDIOMA, inicio, codigo, "", 0, longitud))
+
+            if pila_formato and pila_formato[-1][0] is elemento:
+                _abridor, propiedades, inicio = pila_formato.pop()
+                longitud = constructor.posicion - inicio
+                # El de <body> no se anota: es lo que heredan los párrafos, y
+                # una marca que cubre el capítulo entero no dice nada de ninguno.
+                if propiedades and nombre != "body" and longitud > 0:
+                    marcas.append(Marca(TipoMarca.ESTILO, inicio, "",
+                                        formato_original.serializar(propiedades), 0,
+                                        longitud))
 
             if elemento.tail:
                 agregar_texto(elemento.tail)
