@@ -21,6 +21,8 @@ cerrarse, en lugar de rehacer el trabajo por sorpresa.
 
 from __future__ import annotations
 
+import sys
+
 import threading
 
 import wx
@@ -1028,6 +1030,9 @@ class DialogoOpciones(wx.Dialog):
         from nucleo import tesseract
 
         if not tesseract.disponible():
+            if sys.platform != "win32":
+                # No viene con el programa: hay que decir cómo conseguirlo.
+                return tesseract.motivo_no_disponible()
             return _("Tesseract: no disponible.")
         puestos = tesseract.instalados()
         donde = _("incluido con el programa") if tesseract.es_portable() else _("del sistema")
@@ -1041,6 +1046,15 @@ class DialogoOpciones(wx.Dialog):
     def _al_idiomas_tesseract(self, evento) -> None:
         """Abre el gestor de idiomas del reconocimiento."""
         from interfaz.dialogos.idiomas_ocr import DialogoIdiomasOCR
+        from nucleo import tesseract
+
+        if sys.platform != "win32" and not tesseract.disponible():
+            # Sin Tesseract los idiomas que se bajaran no servirían de nada.  El
+            # botón no se desactiva: así el lector de pantalla llega a él y se
+            # sabe por qué no hay gestor.
+            wx.MessageBox(tesseract.motivo_no_disponible(), _("Idiomas del reconocimiento"),
+                          wx.OK | wx.ICON_INFORMATION, self)
+            return
 
         with DialogoIdiomasOCR(self, self.configuracion) as dialogo:
             dialogo.ShowModal()
