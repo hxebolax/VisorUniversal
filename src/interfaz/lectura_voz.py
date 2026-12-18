@@ -33,6 +33,7 @@ recorrer un libro entero sin intervención.
 
 from __future__ import annotations
 
+import sys
 import time
 
 import wx
@@ -420,7 +421,9 @@ class LectorEnVozAlta:
             return False
         if not self.sintetizador.disponible:
             wx.MessageBox(
-                _("Este equipo no tiene ninguna voz del sistema instalada, así que no se puede "
+                _("No se puede usar speech-dispatcher, el servicio de voz del "
+                  "sistema. Comprueba que está instalado.")
+                if sys.platform.startswith("linux") else _("Este equipo no tiene ninguna voz del sistema instalada, así que no se puede "
                 "leer en voz alta.\n\nLas voces se añaden en Configuración de Windows, "
                 "en «Hora e idioma», «Voz»."),
                 _("Lectura en voz alta"), wx.OK | wx.ICON_INFORMATION, self.ventana)

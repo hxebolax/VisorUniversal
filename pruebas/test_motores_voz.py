@@ -68,11 +68,11 @@ class PruebaContrato:
 
     def test_un_motor_que_no_esta_devuelve_la_de_windows_y_lo_dice(self):
         """Callarse sería lo peor: no se distingue de un programa colgado."""
-        from nucleo.voz import Sintetizador
+        from nucleo.voz import crear_sintetizador
 
         motor, aviso = motores_voz.crear("uno_que_no_existe")
 
-        assert isinstance(motor, Sintetizador)
+        assert type(motor) is type(crear_sintetizador())
         assert aviso and "uno_que_no_existe" in aviso
 
     def test_sapi5_es_siempre_el_primero_del_catalogo(self):
@@ -412,7 +412,7 @@ class PruebaInstalarYQuitar:
 
     def test_un_motor_que_no_cumple_el_contrato_no_se_usa(self, tmp_path, monkeypatch):
         """Se carga, se mira lo que trae y se rechaza. Sin quedarse mudo."""
-        from nucleo.voz import Sintetizador
+        from nucleo.voz import crear_sintetizador
 
         carpeta = tmp_path / "motores"
         monkeypatch.setattr(motores_voz, "carpeta_de_motores", lambda: carpeta)
@@ -425,12 +425,12 @@ class PruebaInstalarYQuitar:
 
         motor, aviso = motores_voz.crear("prueba")
 
-        assert isinstance(motor, Sintetizador)
+        assert type(motor) is type(crear_sintetizador())
         assert "compatible" in aviso
 
     def test_un_motor_que_revienta_al_arrancar_no_tumba_la_lectura(
             self, tmp_path, monkeypatch):
-        from nucleo.voz import Sintetizador
+        from nucleo.voz import crear_sintetizador
 
         carpeta = tmp_path / "motores"
         monkeypatch.setattr(motores_voz, "carpeta_de_motores", lambda: carpeta)
@@ -444,7 +444,7 @@ class PruebaInstalarYQuitar:
 
         motor, aviso = motores_voz.crear("prueba")
 
-        assert isinstance(motor, Sintetizador)
+        assert type(motor) is type(crear_sintetizador())
         assert "biblioteca" in aviso
 
     def test_un_motor_roto_no_esconde_a_los_demas(self, tmp_path, monkeypatch):
