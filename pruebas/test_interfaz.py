@@ -11,6 +11,7 @@ diálogos se construyen y se destruyen, que es donde están los fallos que se
 cuelan —un atributo que no existe, una etiqueta sin nombre—.
 """
 
+import sys
 import time
 
 import pytest
@@ -64,19 +65,37 @@ def test_todos_los_menus_estan(ventana):
 def test_las_ordenes_nuevas_estan_en_su_menu(ventana):
     """Una orden sin entrada de menú es una orden que nadie encuentra."""
     for identificador in ("exportar_audio", "diccionario", "pronunciacion",
-                          "temporizador", "buscar_actualizaciones", "primer_uso"):
+                          "temporizador", "primer_uso"):
         assert identificador in ventana._identificadores, identificador
 
 
-def test_buscar_actualizaciones_esta_encima_del_cafe(ventana):
-    """Es donde el usuario lo espera: las dos son cosas del programa."""
+def _rotulos_de_ayuda(ventana):
     barra = ventana.GetMenuBar()
     ayuda = barra.GetMenu(barra.FindMenu("Ayuda"))
-    rotulos = [e.GetItemLabelText() for e in ayuda.GetMenuItems() if not e.IsSeparator()]
-    posicion = [numero for numero, r in enumerate(rotulos) if "actualizaciones" in r.lower()]
-    cafe = [numero for numero, r in enumerate(rotulos) if "café" in r.lower()]
-    assert posicion and cafe
-    assert posicion[0] == cafe[0] - 1
+    return [e.GetItemLabelText() for e in ayuda.GetMenuItems() if not e.IsSeparator()]
+
+
+if sys.platform == "win32":
+
+    def test_buscar_actualizaciones_esta_encima_del_cafe(ventana):
+        """Es donde el usuario lo espera: las dos son cosas del programa."""
+        rotulos = _rotulos_de_ayuda(ventana)
+        posicion = [n for n, r in enumerate(rotulos) if "actualizaciones" in r.lower()]
+        cafe = [n for n, r in enumerate(rotulos) if "café" in r.lower()]
+        assert posicion and cafe
+        assert posicion[0] == cafe[0] - 1
+
+else:
+
+    def test_no_se_ofrece_buscar_actualizaciones(ventana):
+        """El paquete que se publica es el de Windows."""
+        from interfaz import atajos
+
+        assert "buscar_actualizaciones" not in ventana._identificadores
+        assert not any("actualizaciones" in r.lower() for r in _rotulos_de_ayuda(ventana))
+        assert not any("versión nueva del programa" in descripcion
+                       for _grupo, entradas in atajos.resumen_para_ayuda()
+                       for _teclas, descripcion in entradas)
 
 
 # --- disponibilidad ---------------------------------------------------------

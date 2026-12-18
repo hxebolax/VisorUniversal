@@ -222,6 +222,15 @@ def de_configuracion(configuracion) -> tuple[str, str]:
     return origen, url
 
 
+def se_ofrecen() -> bool:
+    """Indica si en este sistema el programa se actualiza a sí mismo.
+
+    El paquete que se publica es el de Windows.  En Linux cada distribución
+    instala a su manera, así que se actualiza como se haya instalado.
+    """
+    return sys.platform == "win32"
+
+
 def activadas(origen: Optional[str] = None, url_propia: str = "") -> bool:
     """Indica si hay algún sitio donde buscar actualizaciones.
 

@@ -248,7 +248,8 @@ class VentanaPrincipal(wx.Frame):
 
         actualizaciones.limpiar_restos()
         wx.CallAfter(self._revisar_actualizacion_anterior)
-        if self.configuracion.obtener("comprobar_actualizaciones", True):
+        if actualizaciones.se_ofrecen() and self.configuracion.obtener(
+                "comprobar_actualizaciones", True):
             wx.CallAfter(self._comprobar_actualizaciones, False)
 
         # El temporizador de apagado manda tanto sobre la voz sintética como
@@ -900,7 +901,8 @@ class VentanaPrincipal(wx.Frame):
         # las dos son «cosas del programa» y no del documento.  Aparece siempre,
         # aunque no haya servidor configurado en version.py; en ese caso lo dice
         # al pulsarla, que se entiende mejor que una orden que falta.
-        self._anadir(menu_ayuda, "buscar_actualizaciones", self.al_buscar_actualizaciones)
+        if actualizaciones.se_ofrecen():
+            self._anadir(menu_ayuda, "buscar_actualizaciones", self.al_buscar_actualizaciones)
         self._anadir(menu_ayuda, "invitar_cafe", self.al_invitar_cafe)
         self._anadir(menu_ayuda, "acerca_de", self.al_acerca_de)
         barra.Append(menu_ayuda, _("A&yuda"))
