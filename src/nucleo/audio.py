@@ -14,6 +14,9 @@ y que las alternativas sencillas no dan:
 * **Abrir lo que traiga el libro.**  MP3 de 1998, WAV, y también los formatos
   nuevos.  BASS los abre todos.
 
+basskit solo funciona en Windows.  En los demás sistemas la reproducción la
+hace :mod:`nucleo.audio_mpv`, con la misma interfaz.
+
 Este módulo no sabe nada de DAISY: recibe archivos y segundos.  La lógica del
 libro está en :mod:`interfaz.reproductor_daisy`.
 """
@@ -21,6 +24,7 @@ libro está en :mod:`interfaz.reproductor_daisy`.
 from __future__ import annotations
 
 import ctypes
+import sys
 import threading
 from pathlib import Path
 
@@ -366,3 +370,9 @@ def reloj(segundos: float) -> str:
     """Escribe una duración como un reloj, para las etiquetas de la pantalla."""
     total = max(0, int(segundos))
     return "%d:%02d:%02d" % (total // 3600, (total % 3600) // 60, total % 60)
+
+
+if sys.platform != "win32":
+    # BASS es de Windows: fuera de él suena con libmpv.
+    from nucleo.audio_mpv import (Altavoz, disponible, iniciar,  # noqa: F401,E402
+                                  motivo_no_disponible, terminar)

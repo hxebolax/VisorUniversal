@@ -195,7 +195,7 @@ nix profile install github:hxebolax/VisorUniversal  # instalarlo
 ```
 
 El paquete trae la voz (speech-dispatcher), Tesseract con los cinco idiomas del
-programa y 7-Zip. Queda la orden `visoruniversal` y una entrada en el menú de
+programa, 7-Zip y libmpv. Queda la orden `visoruniversal` y una entrada en el menú de
 aplicaciones. Tus ajustes, marcadores y notas están en
 `~/.local/share/visoruniversal/data`. Para actualizar, `nix profile upgrade`
 con el nombre que muestre `nix profile list`.
@@ -206,7 +206,7 @@ Para oírlo con Orca, en NixOS: `services.orca.enable = true;`.
 
 ```sh
 sudo apt install git python3-venv libgtk-3-0t64 libwebkit2gtk-4.1-0 libnotify4 libsdl2-2.0-0
-sudo apt install speech-dispatcher tesseract-ocr tesseract-ocr-spa 7zip
+sudo apt install speech-dispatcher tesseract-ocr tesseract-ocr-spa 7zip libmpv2
 git clone https://github.com/hxebolax/VisorUniversal.git
 cd VisorUniversal
 ./VisorUniversal.sh
@@ -225,12 +225,12 @@ requisitos, borra `entorno/.listo`.
 | Reconocer texto en páginas escaneadas | `tesseract` y sus idiomas |
 | Abrir RAR y 7z | `7zz` o `bsdtar` |
 | Sonidos | `pw-play`, `paplay` o `aplay` |
+| La grabación de los libros DAISY | `libmpv` |
 | IA local (opcional) | [Ollama](https://ollama.com) |
 
 #### Lo que en Linux no hay
 
 - Exportar audio ni DAISY con voz.
-- El sonido de los libros DAISY grabados (se leen con la voz sintética).
 - Los motores de voz para Windows.
 - Teclas globales; la bandeja, solo si el escritorio la tiene.
 - «Abrir con» desde el gestor de archivos.
