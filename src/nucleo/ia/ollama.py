@@ -40,6 +40,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import threading
 import time
 import unicodedata
@@ -149,8 +150,27 @@ def carpeta_modelos() -> Path:
     return rutas.directorio_datos() / "ollama_modelos"
 
 
+def del_sistema() -> bool:
+    """Indica si se usa el Ollama instalado en el sistema y no uno portable.
+
+    Fuera de Windows el programa no descarga el motor: lo pone el gestor de
+    paquetes, que además sabe actualizarlo.
+    """
+    return sys.platform != "win32"
+
+
+def como_instalar() -> str:
+    """Qué decir cuando no hay Ollama en el sistema."""
+    return _("Ollama no está instalado en este equipo. Instálalo con el gestor de paquetes "
+             "de tu sistema o desde ollama.com, y vuelve a abrir esta ventana.")
+
+
 def ejecutable() -> Path:
     """El programa que hay que lanzar."""
+    if del_sistema():
+        encontrado = shutil.which("ollama")
+        # Si no está, se devuelve un sitio donde no hay nada.
+        return Path(encontrado) if encontrado else carpeta_ollama() / "ollama"
     return carpeta_ollama() / "ollama.exe"
 
 
@@ -171,6 +191,18 @@ def instalado() -> bool:
 
 def version_instalada() -> str:
     """Versión que hay en disco, o cadena vacía."""
+    if del_sistema():
+        if not instalado():
+            return ""
+        try:
+            salida = subprocess.run([str(ejecutable()), "--version"], capture_output=True,
+                                    text=True, errors="replace", timeout=15)
+        except Exception:
+            log.debug("No se ha podido preguntar la versión de Ollama", exc_info=True)
+            return ""
+        # Sin servidor en marcha añade un aviso, con la versión en otra línea.
+        numero = re.search(r"\d+\.\d+\.\d+", salida.stdout + salida.stderr)
+        return numero.group(0) if numero else ""
     ficha = carpeta_ollama() / "VERSION.txt"
     try:
         return ficha.read_text(encoding="utf-8").strip()
@@ -450,6 +482,8 @@ class Ollama:
         :return: ``{"version", "url", "tamano", "sha256"}`` y, si la hay, la
                  entrada ``"amd"`` con lo mismo del paquete para gráficas AMD.
         """
+        if del_sistema():
+            raise ErrorOllama(como_instalar())
         try:
             datos = _pedir_json(API_VERSIONES)
         except Exception as error:
@@ -488,6 +522,8 @@ class Ollama:
 
         :return: La versión que ha quedado instalada.
         """
+        if del_sistema() and instalado():
+            return version_instalada()
         meta = self.ultima_version()
         actual = version_instalada()
         if actual and actual == meta["version"] and instalado():
@@ -608,8 +644,26 @@ class Ollama:
         if pid is None:
             pid = self._pid_en_el_puerto()
         ruta = self._ruta_del_proceso(pid) if pid else ""
-        propio = bool(ruta) and self._misma_ruta(ruta, str(ejecutable()))
+        propio = self._es_nuestro(pid, ruta)
         return EstadoServidor(True, str(datos.get("version", "")), pid, ruta, propio)
+
+    @staticmethod
+    def _es_nuestro(pid: int | None, ruta: str) -> bool:
+        """Indica si el proceso que escucha es un servidor de este programa.
+
+        En Windows basta la ruta, que es la del portable.  Con el del sistema
+        el programa es el mismo para todos, así que se mira con qué almacén de
+        modelos se arrancó: solo nosotros le damos el de ``data``.
+        """
+        if not del_sistema():
+            return bool(ruta) and Ollama._misma_ruta(ruta, str(ejecutable()))
+        if not pid:
+            return False
+        try:
+            entorno = Path("/proc/%d/environ" % pid).read_bytes().split(b"\0")
+        except OSError:
+            return False
+        return b"OLLAMA_MODELS=" + os.fsencode(str(carpeta_modelos())) in entorno
 
     @staticmethod
     def _misma_ruta(una: str, otra: str) -> bool:
@@ -639,8 +693,8 @@ class Ollama:
         ``None`` si no se ha podido saber (fuera de Windows, o si la llamada
         falla); con ``None`` hay que averiguarlo de la forma lenta.
         """
-        if os.name != "nt":
-            return None
+        if del_sistema():
+            return Ollama._pid_en_proc(puerto, familia)
         if familia == 0:
             # Las dos tablas: la de IPv6, que es donde escucha ahora nuestro
             # servidor, y la de IPv4, donde escuchaban los de antes.
@@ -693,6 +747,34 @@ class Ollama:
             return None
 
     @staticmethod
+    def _pid_en_proc(puerto: int, familia: int = 0) -> int | None:
+        """Lo mismo que :meth:`_pid_escuchando`, leyendo ``/proc``.
+
+        ``None`` si no hay ``/proc`` o el que escucha es de otro usuario.
+        """
+        tablas = {4: ("tcp",), 6: ("tcp6",)}.get(familia, ("tcp6", "tcp"))
+        enchufes = set()
+        try:
+            for tabla in tablas:
+                for linea in Path("/proc/net", tabla).read_text().splitlines()[1:]:
+                    campos = linea.split()
+                    # El estado 0A es «escuchando».
+                    if campos[3] == "0A" and int(campos[1].rsplit(":", 1)[1], 16) == puerto:
+                        enchufes.add("socket:[%s]" % campos[9])
+        except OSError:
+            return None
+        if not enchufes:
+            return 0
+        for proceso in Path("/proc").glob("[0-9]*"):
+            try:
+                if any(os.readlink(abierto) in enchufes
+                       for abierto in (proceso / "fd").iterdir()):
+                    return int(proceso.name)
+            except OSError:
+                continue
+        return None
+
+    @staticmethod
     def _pid_en_el_puerto() -> int:
         """Qué proceso escucha en nuestro puerto, según Windows.
 
@@ -730,8 +812,13 @@ class Ollama:
         nada cuando no se sabe: equivocarse aquí es usar los modelos de otro
         sin permiso, o cerrarle el servidor en mitad de su trabajo.
         """
-        if not pid or os.name != "nt":
+        if not pid:
             return ""
+        if del_sistema():
+            try:
+                return os.readlink("/proc/%d/exe" % pid)
+            except OSError:
+                return ""
         try:
             salida = subprocess.run(
                 ["powershell", "-NoProfile", "-NonInteractive", "-Command",
@@ -836,6 +923,8 @@ class Ollama:
                 self._adoptado = True
                 return
             if not instalado():
+                if del_sistema():
+                    raise ErrorOllama(como_instalar())
                 raise ErrorOllama(_(
                     "Ollama no está instalado todavía. Ve a Opciones, «IA local», y usa el "
                     "asistente para instalarlo."))
@@ -847,11 +936,18 @@ class Ollama:
             except OSError:
                 pass
             self._registro = open(registro, "a", encoding="utf-8")
-            self._proceso = subprocess.Popen(
-                [str(ejecutable()), "serve"], cwd=str(carpeta_ollama()),
-                env=self._entorno(), stdout=self._registro,
-                stderr=subprocess.STDOUT,
-                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            try:
+                self._proceso = subprocess.Popen(
+                    [str(ejecutable()), "serve"],
+                    cwd=str(carpeta_modelos() if del_sistema() else carpeta_ollama()),
+                    env=self._entorno(), stdout=self._registro,
+                    stderr=subprocess.STDOUT,
+                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+                    # En su propio grupo, para poder pararlo con sus ayudantes.
+                    start_new_session=del_sistema())
+            except OSError as error:
+                self._registro.close()
+                raise ErrorOllama(_("No se ha podido arrancar Ollama: %s") % error)
             self._adoptado = False
             log.info("Servidor Ollama lanzado (proceso %s) en %s",
                      self._proceso.pid, url_servidor())
@@ -865,6 +961,10 @@ class Ollama:
             if self.estado().activo:
                 return
             if self._proceso is not None and self._proceso.poll() is not None:
+                if del_sistema():
+                    raise ErrorOllama(_(
+                        "El servidor de Ollama se ha cerrado nada más arrancar. En %s está "
+                        "lo que ha dicho.") % (rutas.ruta_logs() / "ollama.log"))
                 raise ErrorOllama(_(
                     "El servidor de Ollama se ha cerrado nada más arrancar. En "
                     "data\\logs\\ollama.log está lo que ha dicho."))
@@ -924,8 +1024,12 @@ class Ollama:
                 return
             except Exception:
                 log.debug("taskkill no ha podido con el proceso %s", pid, exc_info=True)
+        senal = 9 if forzar else 15
         try:
-            os.kill(pid, 9 if forzar else 15)
+            if del_sistema() and os.getpgid(pid) == pid:
+                os.killpg(pid, senal)
+            else:
+                os.kill(pid, senal)
         except OSError:
             pass
 
@@ -1613,7 +1717,15 @@ def equipo() -> Equipo:
     para que al final no arranque.
     """
     total = libre = 0.0
-    if os.name == "nt":
+    if del_sistema():
+        try:
+            datos = dict(linea.split(":", 1)
+                         for linea in Path("/proc/meminfo").read_text().splitlines())
+            total = int(datos["MemTotal"].split()[0]) / (1024 ** 2)
+            libre = int(datos["MemAvailable"].split()[0]) / (1024 ** 2)
+        except (OSError, KeyError, ValueError):
+            log.debug("No se ha podido leer la memoria del equipo", exc_info=True)
+    elif os.name == "nt":
         try:
             import ctypes
 

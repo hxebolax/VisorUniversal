@@ -12335,3 +12335,32 @@ msgid_plural "marcadores de %d documentos"
 msgstr[0] "Marcadores de documentos %d"
 msgstr[1] "Marcadores de documentos %d"
 
+msgid "%s\n\n%s\n\n%s\n\nPulsa Siguiente para comprobar el motor."
+msgstr "%s\n\n%s\n\n%s\n\nPrime Seguinte para verificar o motor."
+
+msgid "%s\n\nQué ha quedado hecho:\n\n• El modelo %s, descargado y elegido.\n• La inteligencia artificial, activada con este modelo.\n\nQué puedes hacer ahora: colócate en una imagen y pulsa la tecla A para que te la describa, Control+Alt+U para resumir el capítulo o Control+Alt+Q para preguntar sobre lo que lees.\n\nDónde se maneja todo esto: Opciones, pestaña «IA local».\n\nPulsa Terminar."
+msgstr "%s\n\nO que ficou feito:\n\n• O modelo %s, descarregado e escolhido.\n• A inteligência artificial, ativada com este modelo.\n\nO que podes fazer agora: coloca-te numa imagem e prime a tecla A para que ta descreva, Control+Alt+U para resumir o capítulo ou Control+Alt+Q para perguntar sobre o que lês.\n\nOnde se gere tudo isto: Opções, separador «IA local».\n\nPrime Terminar."
+
+msgid "El programa usa el Ollama que tengas instalado en el sistema, en un\nservidor propio: nada sale del equipo y no hay cuota. Los modelos se\neligen con el asistente y se manejan desde aquí."
+msgstr "O programa usa o Ollama instalado no sistema, com um servidor\npróprio: nada sai do computador e não há quota. Os modelos escolhem-se\ncom o assistente e gerem-se aqui."
+
+msgid "El servidor de Ollama se ha cerrado nada más arrancar. En %s está lo que ha dicho."
+msgstr "O servidor do Ollama fechou-se logo ao arrancar. O que disse está em %s."
+
+msgid "Este asistente deja montada una inteligencia artificial que funciona **dentro de tu ordenador**, sin cuenta, sin clave y sin conexión una vez instalado el modelo.\n\nPara qué sirve aquí: describir las ilustraciones de un libro, contarte lo que dice un gráfico o una tabla, resumir un capítulo y responder preguntas sobre lo que estás leyendo.\n\nLo que gana: **nada sale de tu equipo**. Ni el libro ni sus imágenes viajan a ningún servidor, y no hay cuota que se agote a mitad de un documento.\n\nQué hace falta: tener **Ollama** instalado en el sistema, y descargar un modelo, de entre dos y siete gigas, que se guarda en la carpeta «data» del programa. Si usas Ollama por tu cuenta, el tuyo sigue igual, porque este usa su propio puerto y su propio almacén.\n\nPulsa Siguiente para ver qué tal anda tu equipo."
+msgstr "Este assistente prepara uma inteligência artificial que funciona **dentro do teu computador**, sem conta, sem chave e sem ligação depois de instalado o modelo.\n\nPara que serve aqui: descrever as ilustrações de um livro, dizer-te o que mostra um gráfico ou uma tabela, resumir um capítulo e responder a perguntas sobre o que estás a ler.\n\nO que ganhas: **nada sai do teu computador**. Nem o livro nem as imagens viajam para nenhum servidor, e não há quota que se esgote a meio de um documento.\n\nO que é preciso: ter o **Ollama** instalado no sistema e descarregar um modelo, entre dois e sete gigas, que fica na pasta «data» do programa. Se usas o Ollama por tua conta, o teu continua igual, porque este usa o seu próprio porto e o seu próprio armazém.\n\nPrime Seguinte para ver como está o teu computador."
+
+msgid "Falta Ollama"
+msgstr "Falta o Ollama"
+
+msgid "Motor: Ollama %s, el instalado en el sistema."
+msgstr "Motor: Ollama %s, o instalado no sistema."
+
+msgid "No se ha podido arrancar Ollama: %s"
+msgstr "Não foi possível arrancar o Ollama: %s"
+
+msgid "Ollama no está instalado en este equipo. Instálalo con el gestor de paquetes de tu sistema o desde ollama.com, y vuelve a abrir esta ventana."
+msgstr "O Ollama não está instalado neste computador. Instala-o com o gestor de pacotes do sistema ou a partir de ollama.com e volta a abrir esta janela."
+
+msgid "Se usa el Ollama %s instalado en el sistema.\n\nPulsa Siguiente para elegir el modelo."
+msgstr "Usa-se o Ollama %s instalado no sistema.\n\nPrime Seguinte para escolher o modelo."

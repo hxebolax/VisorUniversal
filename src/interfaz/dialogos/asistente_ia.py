@@ -199,6 +199,23 @@ class DialogoAsistenteIA(wx.Dialog):
         self.voz.decir(titulo)
 
     def _paso_bienvenida(self) -> tuple[str, str, str]:
+        if ollama.del_sistema():
+            return (
+                _("Tu propia inteligencia artificial, en este ordenador"),
+                _("Este asistente deja montada una inteligencia artificial que funciona "
+                  "**dentro de tu ordenador**, sin cuenta, sin clave y sin conexión una vez "
+                  "instalado el modelo.\n\n"
+                  "Para qué sirve aquí: describir las ilustraciones de un libro, contarte lo "
+                  "que dice un gráfico o una tabla, resumir un capítulo y responder preguntas "
+                  "sobre lo que estás leyendo.\n\n"
+                  "Lo que gana: **nada sale de tu equipo**. Ni el libro ni sus imágenes viajan "
+                  "a ningún servidor, y no hay cuota que se agote a mitad de un documento.\n\n"
+                  "Qué hace falta: tener **Ollama** instalado en el sistema, y descargar un "
+                  "modelo, de entre dos y siete gigas, que se guarda en la carpeta «data» del "
+                  "programa. Si usas Ollama por tu cuenta, el tuyo sigue igual, porque este "
+                  "usa su propio puerto y su propio almacén.\n\n"
+                  "Pulsa Siguiente para ver qué tal anda tu equipo."),
+                "")
         return (
             _("Tu propia inteligencia artificial, en este ordenador"),
             _("Este asistente deja montada una inteligencia artificial que funciona "
@@ -242,13 +259,26 @@ class DialogoAsistenteIA(wx.Dialog):
                        "algún programa y vuelve a este paso, o sigue de todos modos: la "
                        "descarga funciona igual y podrás usarlo cuando tengas más memoria "
                        "libre.")
+        despues = (_("%s\n\n%s\n\n%s\n\nPulsa Siguiente para comprobar el motor.")
+                   if ollama.del_sistema()
+                   else _("%s\n\n%s\n\n%s\n\nPulsa Siguiente para descargar el motor."))
         return (
             _("Qué ordenador tienes"),
-            _("%s\n\n%s\n\n%s\n\nPulsa Siguiente para descargar el motor.")
+            despues
             % (self.equipo.resumen(), consejo, cuales),
             _("&Volver a mirar"))
 
     def _paso_motor(self) -> tuple[str, str, str]:
+        if ollama.del_sistema():
+            self.hecho["motor"] = ollama.instalado()
+            if self.hecho["motor"]:
+                return (
+                    _("El motor ya está instalado"),
+                    _("Se usa el Ollama %s instalado en el sistema.\n\n"
+                      "Pulsa Siguiente para elegir el modelo.")
+                    % (ollama.version_instalada() or _("(versión desconocida)")),
+                    "")
+            return (_("Falta Ollama"), ollama.como_instalar(), _("&Volver a mirar"))
         if ollama.instalado():
             self.hecho["motor"] = True
             return (
@@ -302,6 +332,19 @@ class DialogoAsistenteIA(wx.Dialog):
         else:
             cabecera = _("Ya está instalada. No se ha llegado a probar, pero puedes "
                          "hacerlo desde Opciones, «IA local».")
+        if ollama.del_sistema():
+            return (
+                _("Listo"),
+                _("%s\n\n"
+                  "Qué ha quedado hecho:\n\n"
+                  "• El modelo %s, descargado y elegido.\n"
+                  "• La inteligencia artificial, activada con este modelo.\n\n"
+                  "Qué puedes hacer ahora: colócate en una imagen y pulsa la tecla A para que "
+                  "te la describa, Control+Alt+U para resumir el capítulo o Control+Alt+Q para "
+                  "preguntar sobre lo que lees.\n\n"
+                  "Dónde se maneja todo esto: Opciones, pestaña «IA local».\n\n"
+                  "Pulsa Terminar.") % (cabecera, modelo or _("(ninguno)")),
+                "")
         return (
             _("Listo"),
             _("%s\n\n"
@@ -378,12 +421,18 @@ class DialogoAsistenteIA(wx.Dialog):
             self._pintar()
             self._decir(self.equipo.resumen())
             return
+        if self.paso == "motor" and ollama.del_sistema():
+            # No hay nada que descargar: se vuelve a mirar si ya está.
+            self._pintar()
+            self._decir(self.titulo.GetLabel())
+            return
         if self.paso == "motor":
             self._en_segundo_plano(self._instalar_motor, _("Descargando el motor"))
             return
         if self.paso == "modelo":
             if not ollama.instalado():
-                wx.MessageBox(_("Antes hay que descargar el motor. Vuelve al paso anterior."),
+                wx.MessageBox(ollama.como_instalar() if ollama.del_sistema()
+                              else _("Antes hay que descargar el motor. Vuelve al paso anterior."),
                               _("Falta el motor"), wx.OK | wx.ICON_INFORMATION, self)
                 return
             self._en_segundo_plano(self._instalar_modelo, _("Descargando el modelo"))
