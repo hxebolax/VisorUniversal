@@ -70,7 +70,9 @@ class Aplicacion(wx.App):
         if self._comprobador.IsAnotherRunning():
             log.info("El programa ya estaba abierto; se le pasa el libro y esta copia termina")
             instancia.dejar_encargo(self.archivo_inicial)
-            if not instancia.traer_al_frente():
+            # Fuera de Windows es la ventana abierta la que se pone delante al
+            # recoger el encargo: que aquí no se pueda no es un fallo.
+            if not instancia.traer_al_frente() and sys.platform == "win32":
                 log.warning("No se ha podido traer al frente la ventana que ya estaba abierta")
             return False
 

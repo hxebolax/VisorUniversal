@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import os
 import re
+import sys
 import threading
 import time
 import weakref
@@ -3918,6 +3919,10 @@ class VentanaPrincipal(wx.Frame):
         # bandeja, devolver el foco al texto ni anunciarlo.  Eso solo puede
         # hacerlo la ventana consigo misma.
         self.traer_al_frente()
+        # En Wayland una aplicación no puede quitarle el foco a otra; lo más
+        # que puede hacer es pedir al escritorio que señale su ventana.
+        if sys.platform != "win32":
+            self.RequestUserAttention()
         if encargo:
             self.abrir_libro(encargo)
 
