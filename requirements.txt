@@ -2,6 +2,10 @@
 # --------------------------------
 # Instálalos con la opción 1 del archivo VisorUniversal.bat, que los pone
 # dentro de un entorno virtual y no toca el Python del sistema.
+#
+# Las líneas marcadas con «sys_platform == "win32"» solo se instalan en Windows.
+# En Linux, «pip install wxPython» compila desde el código fuente y tarda mucho;
+# hay ruedas ya compiladas en https://extras.wxpython.org/wxPython4/extras/linux/
 
 # Interfaz gráfica.  Es la que aporta el control de texto nativo de Windows,
 # que es lo que hace que la aplicación sea accesible y rápida.
@@ -15,7 +19,7 @@ lxml>=5.0.0
 # del libro como una tabla de verdad, con las órdenes de tabla del lector de
 # pantalla.  Si falta, o si el equipo no tiene el motor de Edge WebView2, el
 # programa muestra ese contenido como texto y sigue funcionando.
-wx-accessible-webview>=0.2.0
+wx-accessible-webview>=0.2.0 ; sys_platform == "win32"
 
 # Lectura de PDF: extrae el texto y rasteriza las páginas escaneadas para el
 # OCR.  Es el motor PDF de Chrome (PDFium) empaquetado para Python: no necesita
@@ -48,7 +52,7 @@ Pillow>=10.0
 # Reconocimiento óptico de caracteres de Windows, para los PDF escaneados
 # cuando no hay inteligencia artificial configurada.  Es OPCIONAL: sin él se
 # usa la IA, y si tampoco la hay se avisa de que el PDF no tiene texto.
-winsdk>=1.0.0b10
+winsdk>=1.0.0b10 ; sys_platform == "win32"
 
 # Reproducción de audio para los libros DAISY grabados.  Envuelve BASS, de
 # Un4seen, que es lo que permite las tres cosas que un audiolibro necesita:
@@ -62,23 +66,23 @@ winsdk>=1.0.0b10
 #
 # Es OPCIONAL: sin ella los libros DAISY se abren igual y se leen con la voz
 # sintética, pero no suena su grabación.
-./dependencias/basskit-0.3.3-py3-none-any.whl
+./dependencias/basskit-0.3.3-py3-none-any.whl ; sys_platform == "win32"
 
 # Acceso a las API de Windows.  Hacen falta para la lectura en voz alta, que
 # usa las voces SAPI 5 del sistema a través de COM.
-pywin32>=306
+pywin32>=306 ; sys_platform == "win32"
 
 # Comunicación directa con NVDA, JAWS y el Narrador de Windows.
 # Es OPCIONAL: si no se instala, la aplicación anuncia igualmente usando las
 # regiones activas del sistema de accesibilidad de Windows.
-accessible-output2>=0.17
+accessible-output2>=0.17 ; sys_platform == "win32"
 
 # Generación del ejecutable (solo hace falta para compilar, no para usar).
 # Con Python 3.15 hace falta freeze-core 0.8 o posterior: la 0.7 trae su
 # ejecutable base hecho con la 3.15.0rc1, y con el Python 3.15.0 definitivo el
 # programa compilado no arranca («Failed to import encodings module»).
-cx_Freeze>=8.7.2
-freeze-core>=0.8.0
+cx_Freeze>=8.7.2 ; sys_platform == "win32"
+freeze-core>=0.8.0 ; sys_platform == "win32"
 
 # Firma de las actualizaciones.  El programa la usa para comprobar que el aviso
 # de versión nueva lo ha escrito quien dice, y no quien haya podido hacerse con
