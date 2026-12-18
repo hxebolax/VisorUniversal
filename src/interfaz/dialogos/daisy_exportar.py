@@ -15,6 +15,7 @@ de ser de DAISY.
 
 from __future__ import annotations
 
+import sys
 import threading
 from pathlib import Path
 
@@ -62,7 +63,8 @@ class DialogoExportarDaisy(wx.Dialog):
         self.modo.SetSelection(0)
 
         sintetizador = crear_sintetizador()
-        voces = sintetizador.voces()
+        # Grabar a archivo solo se puede con SAPI: en Linux no se ofrecen voces.
+        voces = [] if sys.platform.startswith("linux") else sintetizador.voces()
         self.voz = fila_etiquetada(
             self, contenedor, _("&Voz para la grabación:"),
             lambda p: wx.Choice(p, choices=voces or [_("(no hay ninguna voz instalada)")]),

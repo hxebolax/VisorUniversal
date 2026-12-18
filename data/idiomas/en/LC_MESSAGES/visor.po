@@ -5582,6 +5582,10 @@ msgstr "This computer does not have the Windows browser engine, so the content i
 msgid "Este equipo no tiene ninguna voz del sistema instalada, así que no hay con qué grabar.\n\nLas voces se añaden en Configuración de Windows, en «Hora e idioma», «Voz»."
 msgstr "This computer has no system voice installed, so there is nothing to record with.\n\nVoices are added in Windows Settings, under “Time & language”, “Speech”."
 
+#: src/nucleo/voz_speechd.py:382
+msgid "No se puede usar speech-dispatcher, el servicio de voz del sistema. Comprueba que está instalado."
+msgstr "speech-dispatcher, the system speech service, cannot be used. Check that it is installed."
+
 msgid "Este equipo no tiene ninguna voz del sistema instalada, así que no se puede leer en voz alta.\n\nLas voces se añaden en Configuración de Windows, en «Hora e idioma», «Voz»."
 msgstr "This computer has no system voice installed, so it cannot read aloud.\n\nVoices are added in Windows Settings, under “Time & language”, “Speech”."
 

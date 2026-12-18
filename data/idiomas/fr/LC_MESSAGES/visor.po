@@ -5582,6 +5582,10 @@ msgstr "Cet ordinateur ne dispose pas du moteur de navigateur Windows, le conten
 msgid "Este equipo no tiene ninguna voz del sistema instalada, así que no hay con qué grabar.\n\nLas voces se añaden en Configuración de Windows, en «Hora e idioma», «Voz»."
 msgstr "Aucun système vocal n'est installé sur cet appareil, il n'y a donc rien avec lequel enregistrer.\n\nLes voix sont ajoutées dans les paramètres Windows, sous « Heure et langue », « Voix »."
 
+#: src/nucleo/voz_speechd.py:382
+msgid "No se puede usar speech-dispatcher, el servicio de voz del sistema. Comprueba que está instalado."
+msgstr "Impossible d'utiliser speech-dispatcher, le service vocal du système. Vérifiez qu'il est installé."
+
 msgid "Este equipo no tiene ninguna voz del sistema instalada, así que no se puede leer en voz alta.\n\nLas voces se añaden en Configuración de Windows, en «Hora e idioma», «Voz»."
 msgstr "Aucune voix système n'est installée sur cet ordinateur, elle ne peut donc pas être lue à haute voix.\n\nLes voix sont ajoutées dans les paramètres Windows, sous « Heure et langue », « Voix »."
 

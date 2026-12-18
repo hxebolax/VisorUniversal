@@ -18,6 +18,8 @@ inicializar COM allí y no aportaría nada.
 
 from __future__ import annotations
 
+import sys
+
 from .registro import obtener_registro
 
 log = obtener_registro(__name__)
@@ -379,4 +381,8 @@ def crear_sintetizador() -> Sintetizador:
     Es el único sitio que sabe cuál es: el resto del programa pide «un
     sintetizador» y lo usa por su contrato (``motores_voz.CONTRATO``).
     """
+    if sys.platform.startswith("linux"):
+        from .voz_speechd import SintetizadorSpeechd
+
+        return SintetizadorSpeechd()
     return Sintetizador()
