@@ -2028,7 +2028,21 @@ class VentanaPrincipal(wx.Frame):
             return
         self.lector.ir_a(posicion, registrar=True)
         if mensaje:
-            self.anunciar(mensaje, inmediato=inmediato)
+            self.anunciar(self._con_la_linea(mensaje), inmediato=inmediato)
+
+    def _con_la_linea(self, mensaje: str) -> str:
+        """Antepone, donde hace falta, la línea a la que se ha saltado.
+
+        En Windows el lector de pantalla la lee solo al moverse el cursor.
+        Orca no lee lo que mueve el programa, así que hay que decírsela.
+        """
+        if sys.platform == "win32":
+            return mensaje
+        linea = self.lector.linea_actual().strip()
+        if not linea or linea in mensaje:
+            return mensaje
+        punto = "" if linea[-1] in ".:;!?…" else "."
+        return "%s%s %s" % (linea, punto, mensaje)
 
     def navegar_a(self, objetivo: Objetivo, siguiente: bool, nivel: int = 0) -> None:
         """Salta al elemento anterior o siguiente del tipo indicado."""
@@ -2064,7 +2078,8 @@ class VentanaPrincipal(wx.Frame):
         if descripcion:
             self._linea_descrita = self.documento.linea_de(resultado.posicion)
         self.lector.ir_a(resultado.posicion, registrar=True)
-        self.anunciar(resultado.mensaje + descripcion, inmediato=True)
+        self.anunciar(self._con_la_linea(resultado.mensaje) + descripcion,
+                      inmediato=True)
 
     def _descripcion_guardada_en(self, posicion: int) -> str:
         """Devuelve la descripción guardada de la imagen que hay en un punto.
@@ -2123,7 +2138,8 @@ class VentanaPrincipal(wx.Frame):
         self.sonidos.reproducir("nota" if elegido.es_nota else "marcador")
         self.lector.ir_a(elegido.inicio, registrar=True)
         if elegido.es_nota:
-            self.anunciar("Nota: %s" % elegido.nota, inmediato=True)
+            self.anunciar(self._con_la_linea("Nota: %s" % elegido.nota),
+                          inmediato=True)
         else:
             self.anunciar("Marcador. %s" % self.lector.linea_actual().strip(), inmediato=True)
 

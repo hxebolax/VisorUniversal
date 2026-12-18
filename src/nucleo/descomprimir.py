@@ -15,6 +15,9 @@ Por si acaso, se prueban también ``unrar`` y ``7z`` si el usuario los tiene en
 el PATH: quien ya los tenga instalados abrirá incluso los archivos que bsdtar no
 alcanza.
 
+En Linux el ``tar`` es el de GNU, que no lee RAR ni 7z: allí se busca
+``bsdtar``, y el 7-Zip puede llamarse ``7z`` o ``7zz`` según la distribución.
+
 Qué no se puede
 ---------------
 
@@ -209,6 +212,12 @@ def _ruta_de(programa: str) -> str:
         propio = ruta_del_7zip()
         if propio:
             return propio
+    if sys.platform.startswith("linux"):
+        # El ``tar`` de GNU no sabe de RAR, así que no se cuenta con él; el
+        # que hace aquí su papel es ``bsdtar``.  Y el paquete oficial de 7-Zip
+        # instala ``7zz``, no ``7z``.
+        nombres = {"7z": ("7z", "7zz"), "tar": ("bsdtar",)}.get(programa, (programa,))
+        return next((ruta for ruta in map(shutil.which, nombres) if ruta), "")
     if programa == "tar" and sys.platform == "win32":
         propio = Path(r"C:\Windows\System32\tar.exe")
         if propio.exists():
@@ -419,6 +428,10 @@ def motivo_de_fallo(nombre: str) -> str:
     podido» a secas no ayuda a ninguno de los dos.
     """
     if not hay_extractor():
+        if sys.platform.startswith("linux"):
+            return _("Este archivo está comprimido en RAR o en 7z y no se ha "
+                     "encontrado con qué abrirlo. Instala 7-Zip o bsdtar con el "
+                     "gestor de paquetes de tu sistema.")
         return _("Este archivo está comprimido en RAR o en 7z y no se ha encontrado "
                  "con qué abrirlo. El programa trae su propio 7-Zip en la carpeta "
                  "«data/bin»: si esa carpeta se ha borrado, vuelve a copiarla desde "

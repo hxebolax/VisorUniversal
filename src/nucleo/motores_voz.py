@@ -449,20 +449,20 @@ def crear(identificador: str, ajustes: dict | None = None):
     :return: ``(sintetizador, aviso)``.  El aviso va vacío cuando todo ha ido
         bien, y si no, cuenta qué ha pasado en una frase que se pueda leer.
     """
-    from .voz import Sintetizador
+    from .voz import crear_sintetizador
 
     if not identificador or identificador == SAPI5:
-        return Sintetizador(), ""
+        return crear_sintetizador(), ""
     motor = buscar(identificador)
     if motor is None:
-        return Sintetizador(), _(
+        return crear_sintetizador(), _(
             "El motor de voz «%s» ya no está instalado. Se usará la voz de "
             "Windows.") % identificador
     try:
         objeto = _cargar(motor, dict(ajustes or {}))
     except Exception as error:
         registrar_excepcion(log, "Motor de voz %s" % motor.identificador, error)
-        return Sintetizador(), _(
+        return crear_sintetizador(), _(
             "El motor de voz «%(motor)s» no ha podido arrancar: %(fallo)s. Se "
             "usará la voz de Windows.") % {"motor": motor.nombre,
                                            "fallo": error}
@@ -470,7 +470,7 @@ def crear(identificador: str, ajustes: dict | None = None):
     if falta:
         log.error("El motor %s no cumple el contrato: falta %s",
                   motor.identificador, ", ".join(falta))
-        return Sintetizador(), _(
+        return crear_sintetizador(), _(
             "El motor de voz «%s» no es compatible con esta versión del "
             "programa. Se usará la voz de Windows.") % motor.nombre
     return objeto, ""

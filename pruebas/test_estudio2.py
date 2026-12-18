@@ -11,6 +11,8 @@ quien los sufre, y por eso están todos probados aquí.
 
 from __future__ import annotations
 
+import sys
+
 from pathlib import Path
 
 import pytest
@@ -772,11 +774,17 @@ class PruebaComicPorVolumenes:
 
     def test_un_comic_solido_se_abre_entero(self):
         from formatos import base, comic  # noqa: F401
+        from nucleo import descomprimir
         from nucleo.marcas import TipoMarca
 
         ruta = DATOS / "comic_solido.cbr"
         if not ruta.is_file():
             pytest.skip("no están las muestras de cómic")
+        if sys.platform.startswith("linux") and not descomprimir.hay_extractor():
+            # En Linux el programa no trae el suyo: tiene que decir qué falta.
+            with pytest.raises(base.ErrorFormato, match="Instala 7-Zip o bsdtar"):
+                base.analizar(ruta)
+            return
         documento = base.analizar(ruta)
         assert documento.marcas.cantidad(TipoMarca.IMAGEN) == 6
 
@@ -2650,7 +2658,11 @@ class PruebaSieteZipPropio:
 
         aviso = descomprimir.motivo_de_fallo("album.cbr")
 
-        assert "instala" not in aviso.lower()
+        if sys.platform.startswith("linux") and not descomprimir.hay_extractor():
+            # Allí no viaja con el programa: hay que decir qué instalar.
+            assert "7-Zip o bsdtar" in aviso and "data/bin" not in aviso
+        else:
+            assert "instala" not in aviso.lower()
         assert "WinRAR" not in aviso
 
 

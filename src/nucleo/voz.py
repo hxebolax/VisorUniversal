@@ -371,3 +371,12 @@ class Sintetizador:
             return int(self._voz.Status.RunningState) == _HABLANDO
         except Exception:
             return False
+
+
+def crear_sintetizador() -> Sintetizador:
+    """Devuelve el sintetizador propio de la plataforma.
+
+    Es el único sitio que sabe cuál es: el resto del programa pide «un
+    sintetizador» y lo usa por su contrato (``motores_voz.CONTRATO``).
+    """
+    return Sintetizador()

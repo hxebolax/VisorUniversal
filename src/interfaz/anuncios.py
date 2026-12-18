@@ -140,14 +140,26 @@ class SalidaAutomatica:
 def obtener_voz():
     """Devuelve la biblioteca de voz directa, cargándola la primera vez.
 
+    En Linux es :class:`interfaz.salida_gtk.SalidaGtk`.
+
     :return: El objeto que habla con el lector de pantalla, o ``None`` si
-             ``accessible_output2`` no está; en ese caso se anuncia por
-             regiones activas.
+             no lo hay; en ese caso se anuncia por regiones activas (que solo
+             hacen algo en Windows).
     """
     global _voz_compartida, _voz_intentada
     if _voz_intentada:
         return _voz_compartida
     _voz_intentada = True
+    if sys.platform.startswith("linux"):
+        try:
+            from interfaz.salida_gtk import SalidaGtk
+
+            _voz_compartida = SalidaGtk()
+            log.info("Anuncios: se usará la accesibilidad de GTK")
+        except Exception as error:
+            _voz_compartida = None
+            log.info("No se puede avisar al lector de pantalla (%s)", error)
+        return _voz_compartida
     try:
         _voz_compartida = SalidaAutomatica()
         log.info("Anuncios: se usará accessible_output2 (Auto)")

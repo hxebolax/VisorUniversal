@@ -21,7 +21,7 @@ from interfaz.listas import ListaAccesible
 from nucleo import pronunciacion
 from nucleo.idioma import _
 from nucleo.registro import obtener_registro
-from nucleo.voz import Sintetizador
+from nucleo.voz import Sintetizador, crear_sintetizador
 
 log = obtener_registro(__name__)
 
@@ -118,7 +118,7 @@ class DialogoPronunciacion(wx.Dialog):
         self.ventana = padre
         self.configuracion = padre.configuracion
         self.ruta = getattr(padre, "ruta_actual", "")
-        self.sintetizador = Sintetizador()
+        self.sintetizador = crear_sintetizador()
         self.voz = Voz(self)
 
         self.del_documento = pronunciacion.del_documento(self.configuracion, self.ruta)
