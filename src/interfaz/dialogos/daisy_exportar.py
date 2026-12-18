@@ -26,7 +26,7 @@ from interfaz.dialogos import progreso as dialogos_progreso
 from nucleo import audio_libro, daisy_exportar, pronunciacion
 from nucleo.idioma import _, _n
 from nucleo.registro import obtener_registro, registrar_excepcion
-from nucleo.voz import RAPIDEZ_NORMAL, Sintetizador
+from nucleo.voz import RAPIDEZ_NORMAL, crear_sintetizador
 
 log = obtener_registro(__name__)
 
@@ -61,7 +61,7 @@ class DialogoExportarDaisy(wx.Dialog):
             margen=MARGEN, horizontal=True, proporcion=1)
         self.modo.SetSelection(0)
 
-        sintetizador = Sintetizador()
+        sintetizador = crear_sintetizador()
         voces = sintetizador.voces()
         self.voz = fila_etiquetada(
             self, contenedor, _("&Voz para la grabación:"),

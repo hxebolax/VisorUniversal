@@ -631,3 +631,9 @@ class PruebaBibliotecasQueSePrecargan:
         }), encoding="utf-8")
 
         assert motores_voz.leer_manifiesto(carpeta).precargar == ()
+
+
+def test_el_sintetizador_del_sistema_cumple_el_contrato():
+    from nucleo import motores_voz, voz
+
+    assert motores_voz.comprobar_contrato(voz.crear_sintetizador()) == []
