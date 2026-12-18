@@ -24,7 +24,7 @@ from interfaz.dialogos import progreso as dialogos_progreso
 from nucleo import audio_libro, pronunciacion, rutas
 from nucleo.idioma import _, _n
 from nucleo.registro import obtener_registro, registrar_excepcion
-from nucleo.voz import RAPIDEZ_NORMAL, Sintetizador
+from nucleo.voz import RAPIDEZ_NORMAL, crear_sintetizador
 
 log = obtener_registro(__name__)
 
@@ -101,7 +101,7 @@ class DialogoExportarAudio(wx.Dialog):
                 "No se ha podido cargar el compresor de MP3, así que se dejará en WAV."
             )), 0, wx.LEFT | wx.RIGHT | wx.BOTTOM, MARGEN)
 
-        sintetizador = Sintetizador()
+        sintetizador = crear_sintetizador()
         voces = sintetizador.voces()
         self.voz = fila_etiquetada(
             self, contenedor, _("&Voz:"),

@@ -44,7 +44,7 @@ from nucleo import despertar_audio, omisiones, pronunciacion, quimica, segmentad
 from nucleo.idioma import _
 from nucleo.marcas import TipoMarca
 from nucleo.registro import obtener_registro
-from nucleo.voz import (RAPIDEZ_NORMAL, Sintetizador, parecido,
+from nucleo.voz import (RAPIDEZ_NORMAL, crear_sintetizador, parecido,
                        sapi_desde_porcentaje)
 
 log = obtener_registro(__name__)
@@ -92,7 +92,7 @@ class LectorEnVozAlta:
         #: El sintetizador del motor elegido.  Empieza siendo el de Windows y
         #: se cambia en cuanto se sabe cuál toca: construirlo aquí obligaría a
         #: leer la configuración antes de que la ventana esté montada.
-        self.sintetizador = Sintetizador()
+        self.sintetizador = crear_sintetizador()
         #: Lo que hubo que decir al arrancar el motor, si hubo algo.  Se guarda
         #: en vez de enseñarlo aquí porque al construir el lector todavía no hay
         #: dónde enseñarlo.
