@@ -8,6 +8,8 @@ ocurre al asociar la extensión ``.epub`` con el programa).
 
 from __future__ import annotations
 
+import sys
+
 import wx
 
 from interfaz.ventana import VentanaPrincipal
@@ -42,9 +44,20 @@ class Aplicacion(wx.App):
         # sobre todo, permite que reconozca los nombres españoles de las teclas
         # («Inicio», «Izquierda»...) al interpretar los atajos de los menús.
         # El objeto debe conservarse mientras viva la aplicación.
+        # Fuera de Windows, además, wxWidgets escribe su propio aviso si no
+        # puede; se calla solo durante esta llamada, que ya se anota debajo.
+        silencio = None if sys.platform == "win32" else wx.LogNull()
         self._idioma = wx.Locale(wx.LANGUAGE_SPANISH)
+        del silencio
         if not self._idioma.IsOk():
-            log.warning("No se ha podido fijar el idioma español en wxWidgets")
+            # En Linux es normal que el sistema no tenga generado el «locale»
+            # español, y los atajos no dependen de él: no es un fallo.
+            if sys.platform == "win32":
+                log.warning("No se ha podido fijar el idioma español en wxWidgets")
+            else:
+                log.info("El sistema no tiene el idioma español para wxWidgets "
+                         "(falta generar es_ES.UTF-8); los diálogos del sistema "
+                         "saldrán en el idioma por omisión")
         else:
             log.debug("Idioma de wxWidgets: %s", self._idioma.GetCanonicalName())
         # Una sola copia del programa a la vez.  Si ya hay otra en marcha, se
