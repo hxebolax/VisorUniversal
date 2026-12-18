@@ -12335,3 +12335,32 @@ msgid_plural "marcadores de %d documentos"
 msgstr[0] "bookmarks from %d document"
 msgstr[1] "bookmarks from %d documents"
 
+msgid "%s\n\n%s\n\n%s\n\nPulsa Siguiente para comprobar el motor."
+msgstr "%s\n\n%s\n\n%s\n\nPress Next to check the engine."
+
+msgid "%s\n\nQué ha quedado hecho:\n\n• El modelo %s, descargado y elegido.\n• La inteligencia artificial, activada con este modelo.\n\nQué puedes hacer ahora: colócate en una imagen y pulsa la tecla A para que te la describa, Control+Alt+U para resumir el capítulo o Control+Alt+Q para preguntar sobre lo que lees.\n\nDónde se maneja todo esto: Opciones, pestaña «IA local».\n\nPulsa Terminar."
+msgstr "%s\n\nWhat has been done:\n\n• The model %s, downloaded and selected.\n• Artificial intelligence, switched on with this model.\n\nWhat you can do now: place yourself on an image and press the A key to have it described, Control+Alt+U to summarise the chapter or Control+Alt+Q to ask about what you are reading.\n\nWhere all this is managed: Options, «Local AI» tab.\n\nPress Finish."
+
+msgid "El programa usa el Ollama que tengas instalado en el sistema, en un\nservidor propio: nada sale del equipo y no hay cuota. Los modelos se\neligen con el asistente y se manejan desde aquí."
+msgstr "The program uses the Ollama installed on your system, with its own\nserver: nothing leaves the computer and there is no quota. Models are\nchosen with the assistant and managed from here."
+
+msgid "El servidor de Ollama se ha cerrado nada más arrancar. En %s está lo que ha dicho."
+msgstr "The Ollama server closed as soon as it started. What it said is in %s."
+
+msgid "Este asistente deja montada una inteligencia artificial que funciona **dentro de tu ordenador**, sin cuenta, sin clave y sin conexión una vez instalado el modelo.\n\nPara qué sirve aquí: describir las ilustraciones de un libro, contarte lo que dice un gráfico o una tabla, resumir un capítulo y responder preguntas sobre lo que estás leyendo.\n\nLo que gana: **nada sale de tu equipo**. Ni el libro ni sus imágenes viajan a ningún servidor, y no hay cuota que se agote a mitad de un documento.\n\nQué hace falta: tener **Ollama** instalado en el sistema, y descargar un modelo, de entre dos y siete gigas, que se guarda en la carpeta «data» del programa. Si usas Ollama por tu cuenta, el tuyo sigue igual, porque este usa su propio puerto y su propio almacén.\n\nPulsa Siguiente para ver qué tal anda tu equipo."
+msgstr "This assistant sets up an artificial intelligence that runs **inside your computer**, with no account, no key and no connection once the model is installed.\n\nWhat it is for here: describing the illustrations in a book, telling you what a chart or a table says, summarising a chapter and answering questions about what you are reading.\n\nWhat you gain: **nothing leaves your computer**. Neither the book nor its images travel to any server, and there is no quota to run out halfway through a document.\n\nWhat you need: **Ollama** installed on your system, and to download a model, between two and seven gigabytes, which is kept in the program's «data» folder. If you use Ollama on your own, yours stays as it is, because this one uses its own port and its own store.\n\nPress Next to see how your computer is doing."
+
+msgid "Falta Ollama"
+msgstr "Ollama is missing"
+
+msgid "Motor: Ollama %s, el instalado en el sistema."
+msgstr "Engine: Ollama %s, the one installed on the system."
+
+msgid "No se ha podido arrancar Ollama: %s"
+msgstr "Ollama could not be started: %s"
+
+msgid "Ollama no está instalado en este equipo. Instálalo con el gestor de paquetes de tu sistema o desde ollama.com, y vuelve a abrir esta ventana."
+msgstr "Ollama is not installed on this computer. Install it with your system's package manager or from ollama.com, and open this window again."
+
+msgid "Se usa el Ollama %s instalado en el sistema.\n\nPulsa Siguiente para elegir el modelo."
+msgstr "The Ollama %s installed on the system is being used.\n\nPress Next to choose the model."

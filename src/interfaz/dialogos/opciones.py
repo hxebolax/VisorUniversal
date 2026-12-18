@@ -21,6 +21,8 @@ cerrarse, en lugar de rehacer el trabajo por sorpresa.
 
 from __future__ import annotations
 
+import sys
+
 import threading
 
 import wx
@@ -1410,6 +1412,9 @@ class DialogoOpciones(wx.Dialog):
         """Escribe en la pestaña de IA en qué estado está la local del programa."""
         from nucleo.ia import ollama
 
+        if not ollama.instalado() and ollama.del_sistema():
+            self.ollama_resumen.SetValue(ollama.como_instalar())
+            return
         if not ollama.instalado():
             self.ollama_resumen.SetValue(_(
                 "Todavía no está instalada. Ve a la pestaña «IA local» y usa el asistente: "
@@ -1579,11 +1584,19 @@ class DialogoOpciones(wx.Dialog):
         panel.SetScrollRate(0, 12)
         caja = wx.BoxSizer(wx.VERTICAL)
 
-        caja.Add(wx.StaticText(panel, label=_(
-            "El programa puede traer su propia inteligencia artificial, funcionando dentro\n"
-            "de este ordenador: nada sale del equipo y no hay cuota. Se instala con el\n"
-            "asistente y se maneja desde aquí."
-        )), 0, wx.ALL, 6)
+        from nucleo.ia import ollama
+
+        if ollama.del_sistema():
+            presentacion = _(
+                "El programa usa el Ollama que tengas instalado en el sistema, en un\n"
+                "servidor propio: nada sale del equipo y no hay cuota. Los modelos se\n"
+                "eligen con el asistente y se manejan desde aquí.")
+        else:
+            presentacion = _(
+                "El programa puede traer su propia inteligencia artificial, funcionando dentro\n"
+                "de este ordenador: nada sale del equipo y no hay cuota. Se instala con el\n"
+                "asistente y se maneja desde aquí.")
+        caja.Add(wx.StaticText(panel, label=presentacion), 0, wx.ALL, 6)
 
         self.ollama_asistente = wx.Button(
             panel, label=_("&Asistente: instalar la IA local paso a paso..."))
@@ -1609,6 +1622,9 @@ class DialogoOpciones(wx.Dialog):
             boton = wx.Button(panel, label=etiqueta)
             boton.Bind(wx.EVT_BUTTON, manejador)
             fila.Add(boton, 0, wx.RIGHT, 6)
+            if manejador == self._al_actualizar_ollama:
+                # Al del sistema lo actualiza el sistema.
+                boton.Show(not ollama.del_sistema())
         caja.Add(fila, 0, wx.ALL, 6)
 
         # -- modelos -----------------------------------------------------------
@@ -1700,6 +1716,7 @@ class DialogoOpciones(wx.Dialog):
             panel, label=_("&Quitar la IA local y sus modelos del disco"))
         self.ollama_desinstalar.Bind(wx.EVT_BUTTON, self._al_desinstalar_ollama)
         caja.Add(self.ollama_desinstalar, 0, wx.ALL, 6)
+        self.ollama_desinstalar.Show(not ollama.del_sistema())
 
         panel.SetSizer(caja)
         self._refrescar_ollama()
@@ -1720,13 +1737,16 @@ class DialogoOpciones(wx.Dialog):
 
         gestor = self._gestor_ollama()
         lineas = []
-        if not ollama.instalado():
+        if not ollama.instalado() and ollama.del_sistema():
+            lineas.append(ollama.como_instalar())
+        elif not ollama.instalado():
             lineas.append(_("La IA local no está instalada todavía."))
             lineas.append(_("Usa el asistente de arriba: te lleva de la mano y en unos "
                             "minutos la tienes funcionando."))
         else:
-            lineas.append(_("Motor: Ollama %s, en la carpeta «data» del programa.")
-                          % (ollama.version_instalada() or _("(versión desconocida)")))
+            donde = (_("Motor: Ollama %s, el instalado en el sistema.") if ollama.del_sistema()
+                     else _("Motor: Ollama %s, en la carpeta «data» del programa."))
+            lineas.append(donde % (ollama.version_instalada() or _("(versión desconocida)")))
             estado = gestor.estado()
             if estado.activo and estado.propio:
                 lineas.append(_("Servidor: en marcha, en %s.") % ollama.url_servidor())
@@ -1865,7 +1885,8 @@ class DialogoOpciones(wx.Dialog):
         from nucleo.ia import modelos_vision, ollama
 
         if not ollama.instalado():
-            wx.MessageBox(_("Primero hay que instalar la IA local con el asistente."),
+            wx.MessageBox(ollama.como_instalar() if ollama.del_sistema()
+                          else _("Primero hay que instalar la IA local con el asistente."),
                           _("Instalar un modelo"), wx.OK | wx.ICON_INFORMATION, self)
             return
         opciones = [modelos_vision.resumen(modelo) for modelo in modelos_vision.MODELOS]
@@ -1906,7 +1927,8 @@ class DialogoOpciones(wx.Dialog):
         from nucleo.ia import ollama
 
         if not ollama.instalado():
-            wx.MessageBox(_("Primero hay que instalar la IA local con el asistente."),
+            wx.MessageBox(ollama.como_instalar() if ollama.del_sistema()
+                          else _("Primero hay que instalar la IA local con el asistente."),
                           _("Importar un modelo"), wx.OK | wx.ICON_INFORMATION, self)
             return
         with DialogoImportarModelo(self) as dialogo:
