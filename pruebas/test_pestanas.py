@@ -189,6 +189,29 @@ def test_apagar_las_pestanas_no_pierde_el_documento(ventana_con_pestanas):
     ventana.pestanas.actual.documento = None
 
 
+def test_cambiar_de_modo_conserva_los_documentos_y_el_activo(ventana_con_pestanas):
+    """En el acto y después de procesar eventos, y se puede ir a todos."""
+    pestanas = ventana_con_pestanas.pestanas
+    while len(pestanas) < 3:
+        pestanas.nueva()
+    pestanas.seleccionar(1)
+    paneles = [sesion.panel for sesion in pestanas.sesiones]
+    try:
+        for con_pestanas in (False, True, False, True):
+            assert pestanas.cambiar_modo(con_pestanas)
+            assert pestanas.indice_actual == 1
+            assert [pestanas.libro.GetPage(i) for i in range(3)] == paneles
+            wx.SafeYield()
+            assert pestanas.indice_actual == 1
+        for destino in (2, 0, 1):
+            pestanas.seleccionar(destino)
+            wx.SafeYield()
+            assert pestanas.libro.GetSelection() == destino
+    finally:
+        while len(pestanas) > 1:
+            pestanas.cerrar(len(pestanas) - 1)
+
+
 # ---------------------------------------------------------------------------
 # Árbol de contenido
 # ---------------------------------------------------------------------------

@@ -27,6 +27,7 @@ entre unas pestañas de verdad y un menú de documentos recientes.
 
 from __future__ import annotations
 
+import sys
 from typing import Callable
 
 import wx
@@ -65,6 +66,8 @@ class Pestanas(wx.Panel):
         self._al_salir = al_salir
         self._con_pestanas = bool(con_pestanas)
         self.sesiones: list[Sesion] = []
+        #: Última pestaña que se ha pedido enseñar; ver ``indice_actual``.
+        self._pedida = 0
         self._contenedor = wx.BoxSizer(wx.VERTICAL)
         self.libro = self._crear_libro()
         self._contenedor.Add(self.libro, 1, wx.EXPAND)
@@ -119,16 +122,35 @@ class Pestanas(wx.Panel):
         """
         if bool(con_pestanas) == self._con_pestanas:
             return False
-        activa = max(self.libro.GetSelection(), 0)
+        activa = max(self.indice_actual, 0)
         antiguo = self.libro
         self._con_pestanas = bool(con_pestanas)
         nuevo = self._crear_libro()
-        for sesion in self.sesiones:
+        # El libro viejo se retira sin avisos: irían a la ventana con los
+        # paneles a medio mudar.
+        antiguo.Unbind(wx.EVT_BOOKCTRL_PAGE_CHANGED)
+        antiguo.Unbind(wx.EVT_BOOKCTRL_PAGE_CHANGING)
+        # Las páginas se sacan antes de mudarlas: si siguieran en la lista del
+        # libro viejo, al destruirlo se destruirían también (en GTK, el
+        # programa caía).
+        while antiguo.GetPageCount():
+            antiguo.RemovePage(0)
+        orden = list(range(len(self.sesiones)))
+        if sys.platform != "win32":
+            # GTK se queda delante la primera página visible que recibe, y no
+            # cambia a las que sigan ocultas: la activa entra la primera.
+            orden.sort(key=lambda indice: indice != activa)
+        for indice in orden:
+            sesion = self.sesiones[indice]
             sesion.panel.Reparent(nuevo)
-            nuevo.AddPage(sesion.panel, sesion.rotulo_corto())
+            if sys.platform != "win32" and self._con_pestanas:
+                sesion.panel.Show()
+            nuevo.InsertPage(min(indice, nuevo.GetPageCount()),
+                             sesion.panel, sesion.rotulo_corto())
         self._contenedor.Replace(antiguo, nuevo)
         self.libro = nuevo
         antiguo.Destroy()
+        self._pedida = activa
         if 0 <= activa < nuevo.GetPageCount():
             nuevo.SetSelection(activa)
         self.Layout()
@@ -145,7 +167,13 @@ class Pestanas(wx.Panel):
     @property
     def indice_actual(self) -> int:
         """Número de la pestaña activa, empezando en cero."""
-        return self.libro.GetSelection() if self.libro.GetPageCount() else -1
+        total = self.libro.GetPageCount()
+        if not total:
+            return -1
+        indice = self.libro.GetSelection()
+        # Un ``wx.Notebook`` recién creado en GTK responde -1 hasta que procesa
+        # sus eventos, aunque ya se le haya dicho qué página enseñar.
+        return indice if indice >= 0 else min(self._pedida, total - 1)
 
     def __len__(self) -> int:
         return len(self.sesiones)
@@ -155,6 +183,8 @@ class Pestanas(wx.Panel):
         panel = self._crear_panel(self.libro)
         sesion = Sesion(panel)
         self.sesiones.append(sesion)
+        if seleccionar:
+            self._pedida = len(self.sesiones) - 1
         self.libro.AddPage(panel, sesion.rotulo_corto(), select=seleccionar)
         return sesion
 
@@ -170,13 +200,15 @@ class Pestanas(wx.Panel):
         self.sesiones.pop(indice)
         self.libro.DeletePage(indice)      # destruye también el panel
         if self.libro.GetPageCount():
-            self.libro.SetSelection(min(indice, self.libro.GetPageCount() - 1))
+            self._pedida = min(indice, self.libro.GetPageCount() - 1)
+            self.libro.SetSelection(self._pedida)
         return True
 
     def seleccionar(self, indice: int) -> bool:
         """Cambia a una pestaña por su número."""
         if not 0 <= indice < len(self.sesiones) or indice == self.indice_actual:
             return False
+        self._pedida = indice
         self.libro.SetSelection(indice)
         return True
 
