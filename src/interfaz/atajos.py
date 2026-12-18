@@ -20,6 +20,7 @@ riesgo de que la documentación se quede desfasada.
 
 from __future__ import annotations
 
+import sys
 from typing import NamedTuple
 
 from nucleo.idioma import _
@@ -475,10 +476,37 @@ def orden(identificador: str) -> AtajoOrden:
     raise KeyError(identificador)
 
 
+#: Nombres que wxGTK entiende al pintar el atajo junto a la opción de menú.
+_NOMBRES_GTK = {
+    "Mayús": "Shift", "Tabulador": "Tab", "RePag": "PageUp", "AvPag": "PageDown",
+    "Inicio": "Home", "Fin": "End", "Izquierda": "Left", "Derecha": "Right",
+    "Arriba": "Up", "Abajo": "Down", "Espacio": "Space",
+}
+
+
+def _para_el_menu(atajo: str) -> str:
+    """El atajo tal como hay que escribirlo en la etiqueta del menú.
+
+    wxGTK no pinta los nombres de tecla que no reconoce, y en español reconoce
+    unos u otros según el sistema tenga o no el idioma.  En inglés los pinta
+    siempre, y GTK los rotula en el idioma del escritorio.
+    """
+    if sys.platform == "win32":
+        return atajo
+    return "+".join(_NOMBRES_GTK.get(parte, parte) for parte in atajo.split("+"))
+
+
 def etiqueta_de_menu(identificador: str) -> str:
     """Devuelve la etiqueta de menú de una orden, con su atajo incorporado."""
     definicion = orden(identificador)
-    return "%s\t%s" % (definicion.etiqueta, definicion.atajo) if definicion.atajo else definicion.etiqueta
+    if not definicion.atajo:
+        return definicion.etiqueta
+    # wxGTK no admite el tabulador como atajo de menú y borraría la combinación:
+    # va en el propio texto, que se ve y lo lee el lector de pantalla.  La tecla
+    # la atiende la tabla de aceleradores de la ventana.
+    if sys.platform != "win32" and definicion.atajo.endswith("Tabulador"):
+        return "%s (%s)" % (definicion.etiqueta, definicion.atajo)
+    return "%s\t%s" % (definicion.etiqueta, _para_el_menu(definicion.atajo))
 
 
 def resumen_para_ayuda() -> list[tuple[str, list[tuple[str, str]]]]:
