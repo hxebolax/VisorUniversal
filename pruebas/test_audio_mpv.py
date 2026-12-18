@@ -79,8 +79,10 @@ else:
         time.sleep(0.6)
         assert altavoz.sonando and altavoz.posicion > 0.3
         altavoz.pausar()
-        parado = altavoz.posicion
+        # libmpv tarda un instante en asentar la posición al pausar.
         time.sleep(0.3)
+        parado = altavoz.posicion
+        time.sleep(0.5)
         assert altavoz.posicion == pytest.approx(parado, abs=0.05)
 
     def test_la_velocidad_cambia_lo_que_avanza(altavoz):
