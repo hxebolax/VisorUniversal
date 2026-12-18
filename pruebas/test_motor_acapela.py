@@ -10,6 +10,12 @@ import sys
 import zipfile
 from pathlib import Path
 
+import pytest
+
+# Acapela solo existe en Windows: fuera de él no hay motor que probar.
+if sys.platform != "win32":
+    pytest.skip("Acapela solo existe en Windows", allow_module_level=True)
+
 
 RAIZ = Path(__file__).resolve().parent.parent
 FUENTE = RAIZ / "plugins_voz" / "fuentes" / "acapela"
