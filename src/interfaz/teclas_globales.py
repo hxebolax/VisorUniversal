@@ -37,6 +37,7 @@ existe y el módulo se limita a no registrar nada.
 
 from __future__ import annotations
 
+import sys
 from typing import NamedTuple
 
 import wx
@@ -358,6 +359,11 @@ def guardar(configuracion, asignadas: dict) -> None:
     })
 
 
+def disponibles() -> bool:
+    """Indica si este sistema puede registrar teclas globales."""
+    return sys.platform == "win32"
+
+
 class Registro:
     """Mantiene registradas las teclas globales de una ventana.
 
@@ -379,7 +385,7 @@ class Registro:
         suelta lo que hubiera registrado.
         """
         self.soltar()
-        if not configuracion.obtener("teclas_globales_activas", False):
+        if not disponibles() or not configuracion.obtener("teclas_globales_activas", False):
             return 0
         asignadas = combinaciones(configuracion)
         registradas = 0

@@ -60,6 +60,7 @@ from interfaz.lectura_voz import LectorEnVozAlta
 from interfaz.reproductor_daisy import DialogoReproductor, ReproductorDaisy
 from interfaz import teclas_globales
 from interfaz.temporizador import DialogoTemporizador, Temporizador
+from interfaz import bandeja
 from interfaz.bandeja import IconoBandeja
 from nucleo import actualizaciones, audio, cache, daisy as lector_daisy
 from nucleo import descripciones, diccionario, estadisticas, html_elementos
@@ -3812,6 +3813,10 @@ class VentanaPrincipal(wx.Frame):
     def esconder_en_bandeja(self) -> None:
         """Quita la ventana de la pantalla y deja el icono de la bandeja."""
         if self.icono_bandeja is not None:
+            return
+        if not bandeja.disponible():
+            # Sin icono no habría forma de volver a una ventana escondida.
+            log.info("Este escritorio no tiene bandeja: la ventana no se esconde")
             return
         self.icono_bandeja = IconoBandeja(self)
         self.Hide()
