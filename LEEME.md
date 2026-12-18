@@ -45,6 +45,18 @@ usa `entorno\Scripts\python.exe`, nunca el Python del sistema.
 > saltos de Unix (LF), `cmd.exe` pierde la cuenta de las posiciones dentro del
 > archivo y falla al buscar etiquetas.
 
+### En Linux
+
+La guía para instalarlo está en el `README.md`. Para programar:
+
+| Orden | Qué hace |
+|---|---|
+| `./VisorUniversal.sh` | Crea el entorno (la primera vez) y ejecuta el programa |
+| `nix develop` | En NixOS, una consola con Python, las dependencias y pytest |
+| `xvfb-run -a python -m pytest` | Batería de pruebas sin pantalla |
+
+`flake.lock` fija la versión de nixpkgs; `nix flake update` la renueva.
+
 ---
 
 ## Rendimiento medido

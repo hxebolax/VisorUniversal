@@ -12,6 +12,7 @@ Narrador) en Windows.
 [![Última versión](https://img.shields.io/github/v/release/hxebolax/VisorUniversal?label=versi%C3%B3n)](https://github.com/hxebolax/VisorUniversal/releases/latest)
 [![Licencia: GPL v3](https://img.shields.io/badge/licencia-GPL%20v3-blue.svg)](LICENSE)
 ![Windows 10 y 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6)
+![Linux experimental](https://img.shields.io/badge/Linux-experimental-yellow)
 ![Python](https://img.shields.io/badge/Python-3.13%2B-3776AB)
 
 [**Descargar**](https://github.com/hxebolax/VisorUniversal/releases/latest) ·
@@ -168,9 +169,66 @@ texto (Tesseract), su 7-Zip y los componentes de Visual C++ que necesita.
 
 **Requisitos:** Windows 10 u 11 de 64 bits.
 
+### Linux (experimental)
+
+Se ejecuta desde el código fuente. Los anuncios llegan a Orca, y la voz, el
+reconocimiento de texto y la IA local usan los programas del sistema.
+
+#### NixOS y otras distribuciones con Nix
+
+Hay que tener activados los *flakes*
+(`experimental-features = nix-command flakes`).
+
+```sh
+nix run github:hxebolax/VisorUniversal              # probarlo sin instalar
+nix profile install github:hxebolax/VisorUniversal  # instalarlo
+```
+
+El paquete trae la voz (speech-dispatcher), Tesseract con los cinco idiomas del
+programa y 7-Zip. Queda la orden `visoruniversal` y una entrada en el menú de
+aplicaciones. Tus ajustes, marcadores y notas están en
+`~/.local/share/visoruniversal/data`. Para actualizar, `nix profile upgrade`
+con el nombre que muestre `nix profile list`.
+
+Para oírlo con Orca, en NixOS: `services.orca.enable = true;`.
+
+#### Ubuntu 24.04 y parecidas
+
+```sh
+sudo apt install git python3-venv libgtk-3-0t64 libwebkit2gtk-4.1-0 libnotify4 libsdl2-2.0-0
+sudo apt install speech-dispatcher tesseract-ocr tesseract-ocr-spa 7zip
+git clone https://github.com/hxebolax/VisorUniversal.git
+cd VisorUniversal
+./VisorUniversal.sh
+```
+
+La primera vez crea el entorno e instala lo que falta; las siguientes solo abre
+el programa. Hace falta Python 3.12 o posterior. En otras distribuciones cambian
+los nombres de los paquetes. Para actualizar, `git pull`; si cambian los
+requisitos, borra `entorno/.listo`.
+
+#### Lo que usa del sistema
+
+| Para qué | Programa |
+|---|---|
+| Leer en voz alta | `speech-dispatcher` |
+| Reconocer texto en páginas escaneadas | `tesseract` y sus idiomas |
+| Abrir RAR y 7z | `7zz` o `bsdtar` |
+| Sonidos | `pw-play`, `paplay` o `aplay` |
+| IA local (opcional) | [Ollama](https://ollama.com) |
+
+#### Lo que en Linux no hay
+
+- Exportar audio ni DAISY con voz.
+- El sonido de los libros DAISY grabados (se leen con la voz sintética).
+- Los motores de voz para Windows.
+- Teclas globales; la bandeja, solo si el escritorio la tiene.
+- «Abrir con» desde el gestor de archivos.
+- Actualización desde el propio programa.
+
 ### Actualizaciones
 
-El programa comprueba al arrancar si hay una versión nueva (`Ayuda → Buscar
+En Windows, el programa comprueba al arrancar si hay una versión nueva (`Ayuda → Buscar
 actualizaciones` para hacerlo a mano) y la instala en caliente: descarga,
 comprueba, se cierra y vuelve a abrirse ya actualizado, **sin tocar tus ajustes,
 marcadores ni notas**.
@@ -400,3 +458,8 @@ The interface is available in Spanish, English, French, Italian and Portuguese.
 The source code, comments and documentation are in Spanish. Download the latest
 version from the [releases page](https://github.com/hxebolax/VisorUniversal/releases/latest).
 Licensed under the GPL v3.
+
+Linux support is experimental: on NixOS or with Nix, run
+`nix run github:hxebolax/VisorUniversal`; on Ubuntu 24.04, clone the repository
+and run `./VisorUniversal.sh` (see the Spanish guide above for the system
+packages).
