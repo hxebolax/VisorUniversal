@@ -45,6 +45,7 @@ disposición deje alguno mudo sin que nadie se dé cuenta.
 
 from __future__ import annotations
 
+import sys
 from typing import Callable, TypeVar
 
 import wx
@@ -117,6 +118,8 @@ def etiquetar(control: C, nombre: str) -> C:
     """
     limpio = limpiar_etiqueta(nombre)
     control.SetName(limpio)
+    if sys.platform.startswith("linux"):
+        _nombrar_en_gtk(control, limpio)
     if isinstance(control, _CONTROLES_SIN_ELEMENTOS):
         try:
             control.SetAccessible(_NombreForzado(limpio))
@@ -124,6 +127,21 @@ def etiquetar(control: C, nombre: str) -> C:
         except Exception as error:  # pragma: no cover - plataformas sin MSAA
             log.debug("No se ha podido fijar el nombre accesible de %s: %s", limpio, error)
     return control
+
+
+def _nombrar_en_gtk(control: wx.Window, nombre: str) -> None:
+    """Pone el nombre donde lo lee Orca.
+
+    ``wx.Accessible`` es de Windows y GTK no deduce el nombre del texto que hay
+    delante, así que sin esto el control solo se anuncia por su tipo.  Aquí el
+    nombre no se contagia a los elementos, de modo que vale para todos.
+    """
+    try:
+        from . import salida_gtk
+
+        salida_gtk.nombrar(control, nombre)
+    except Exception as error:
+        log.debug("No se ha podido fijar el nombre accesible de %s: %s", nombre, error)
 
 
 #: Piezas de las que se componen por dentro algunos controles y que son las que

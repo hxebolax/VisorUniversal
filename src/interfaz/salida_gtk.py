@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Avisos al lector de pantalla en Linux, por la accesibilidad de GTK.
+"""Lo que se le dice al lector de pantalla en Linux, por la accesibilidad de GTK.
 
 ``accessible_output2`` y las regiones activas son de Windows.  En Linux el
 camino es otro: se pide al control con el foco que emita una notificación de
@@ -31,6 +31,31 @@ class _Lista(ctypes.Structure):
 _Lista._fields_ = [("dato", ctypes.c_void_p),
                    ("siguiente", ctypes.POINTER(_Lista)),
                    ("anterior", ctypes.POINTER(_Lista))]
+
+
+def nombrar(control, nombre: str) -> None:
+    """Le pone a un control de wx su nombre accesible.
+
+    :param control: Control de wxPython sobre GTK.
+    :param nombre: Lo que tiene que anunciar el lector de pantalla.
+    """
+    puntero = ctypes.c_void_p
+    gtk = ctypes.CDLL("libgtk-3.so.0")
+    gobject = ctypes.CDLL("libgobject-2.0.so.0")
+    atk = ctypes.CDLL("libatk-1.0.so.0")
+    for funcion in (gtk.gtk_bin_get_child, gtk.gtk_widget_get_accessible):
+        funcion.argtypes = [puntero]
+        funcion.restype = puntero
+    gobject.g_type_name_from_instance.argtypes = [puntero]
+    gobject.g_type_name_from_instance.restype = ctypes.c_char_p
+    atk.atk_object_set_name.argtypes = [puntero, ctypes.c_char_p]
+
+    widget = int(control.GetGtkWidget())
+    # Los que tienen barras de desplazamiento van dentro de una caja, y el
+    # foco no lo coge la caja sino lo de dentro.
+    if gobject.g_type_name_from_instance(widget) == b"GtkScrolledWindow":
+        widget = gtk.gtk_bin_get_child(widget)
+    atk.atk_object_set_name(gtk.gtk_widget_get_accessible(widget), nombre.encode("utf-8"))
 
 
 class SalidaGtk:
