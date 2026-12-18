@@ -18,3 +18,8 @@
 *.xlsx  binary
 *.odp   binary
 *.ods   binary
+
+# Los de Linux, con saltos de Unix aunque se clone en Windows.
+*.sh    text eol=lf
+*.nix   text eol=lf
+flake.lock text eol=lf
