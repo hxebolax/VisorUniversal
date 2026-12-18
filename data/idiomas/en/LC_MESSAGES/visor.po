@@ -5503,6 +5503,10 @@ msgstr "This help file has no text to read."
 msgid "Este archivo está comprimido en RAR o en 7z y no se ha encontrado con qué abrirlo. El programa trae su propio 7-Zip en la carpeta «data/bin»: si esa carpeta se ha borrado, vuelve a copiarla desde la descarga del programa."
 msgstr "This file is compressed in RAR or 7z and there is no way to open it. The program comes with its own 7-Zip in the “data/bin” folder: if that folder has been deleted, copy it again from the program download."
 
+#: src/nucleo/descomprimir.py:432
+msgid "Este archivo está comprimido en RAR o en 7z y no se ha encontrado con qué abrirlo. Instala 7-Zip o bsdtar con el gestor de paquetes de tu sistema."
+msgstr "This file is compressed with RAR or 7z and nothing was found to open it. Install 7-Zip or bsdtar with your system's package manager."
+
 msgid "Este archivo no contiene braille: es una página HTML guardada con la extensión .bra.%s Vuelve a descargar el archivo BRA original."
 msgstr "This file does not contain braille: it is an HTML page saved with the .bra extension.%s Download the original BRA file again."
 

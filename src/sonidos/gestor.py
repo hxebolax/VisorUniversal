@@ -15,6 +15,9 @@ se reproduce el de mayor prioridad, para no encadenar pitidos.
 
 from __future__ import annotations
 
+import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 from nucleo import rutas
@@ -60,6 +63,20 @@ SONIDO_POR_MARCA: dict[TipoMarca, str] = {
 #: pueden acabar diciendo cosas distintas.
 PRIORIDAD: tuple[TipoMarca, ...] = ORDEN_DE_INTERES
 
+#: Reproductores de Linux, por orden de preferencia.
+REPRODUCTORES = ("pw-play", "paplay", "aplay")
+
+
+def buscar_reproductor() -> str:
+    """Programa con el que sonar en Linux, o cadena vacía si toca usar wx.
+
+    ``wx.adv.Sound`` usa allí una vía antigua que en muchos equipos no saca
+    ningún audio, y además dice que ha sonado.
+    """
+    if not sys.platform.startswith("linux"):
+        return ""
+    return next((ruta for ruta in map(shutil.which, REPRODUCTORES) if ruta), "")
+
 
 class GestorSonidos:
     """Carga, regenera y reproduce los sonidos de la aplicación.
@@ -74,6 +91,9 @@ class GestorSonidos:
         self._carpeta: Path = rutas.ruta_sonidos()
         self._sonidos: dict[str, object] = {}
         self._disponible = True
+        self._reproductor = buscar_reproductor()
+        #: Reproducciones en marcha, para recogerlas cuando terminen.
+        self._procesos: list[subprocess.Popen] = []
         self.preparar()
 
     # -- preparación ---------------------------------------------------------
@@ -141,6 +161,13 @@ class GestorSonidos:
             log.debug("Sonido desconocido: %s", nombre)
             return
         try:
+            if self._reproductor:
+                self._procesos = [uno for uno in self._procesos if uno.poll() is None]
+                self._procesos.append(subprocess.Popen(
+                    [self._reproductor, str(self._carpeta / (nombre + ".wav"))],
+                    stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL))
+                return
             import wx.adv
             sonido.Play(wx.adv.SOUND_ASYNC)
         except Exception as error:
