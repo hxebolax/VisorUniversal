@@ -13,11 +13,17 @@ msgstr ""
 msgid "\n\nEs el de la sesión en curso: se seguirán añadiendo entradas nuevas a partir de ahora."
 msgstr "\n\nÉ o da sessão atual: novas entradas continuarão a ser adicionadas a partir de agora."
 
+msgid "\n\nHas elegido reconocer solo con Windows, y en este sistema no existe.\n\n• Cambia el modo de reconocimiento en Opciones, «Lectura», «PDF escaneado»."
+msgstr "\n\nEscolheste reconhecer apenas com o Windows, que não existe neste sistema.\n\n• Muda o modo de reconhecimento em Opções, «Leitura», «PDF digitalizado»."
+
 msgid "\n\nHas elegido reconocer solo con Windows y no está disponible.\n\n• Instálalo con: pip install winsdk\n• O cambia el modo de reconocimiento para que pueda usar también Tesseract."
 msgstr "\n\nVocê optou por reconhecer apenas com Windows e não está disponível.\n\n• Instale-o com: pip install winsdk\n• Ou altere o modo de reconhecimento para que também possa usar o Tesseract."
 
 msgid "\n\nHas elegido reconocer solo con la inteligencia artificial y no está configurada.\n\n• Configúrala en Opciones, «Inteligencia artificial».\n• O cambia el modo de reconocimiento para que pueda usar también Tesseract."
 msgstr "\n\nVocê optou por reconhecer apenas com inteligência artificial e ela não está configurada.\n\n• Configure-o em Opções, “Inteligência Artificial”.\n• Ou altere o modo de reconhecimento para que também possa usar o Tesseract."
+
+msgid "\n\nNo hay ningún motor disponible. Formas de arreglarlo:\n• Instala Tesseract y el idioma que necesites con el gestor de paquetes del sistema (en Debian y Ubuntu, «tesseract-ocr» y «tesseract-ocr-spa»).\n• Configura la inteligencia artificial en Opciones."
+msgstr "\n\nNão há nenhum motor disponível. Formas de resolver:\n• Instala o Tesseract e o idioma de que precisas com o gestor de pacotes do sistema (no Debian e no Ubuntu, «tesseract-ocr» e «tesseract-ocr-spa»).\n• Configura a inteligência artificial em Opções."
 
 msgid "\n\nNo hay ningún motor disponible. Formas de arreglarlo:\n• Tesseract debería venir con el programa, en «data\\tesseract»; comprueba que esa carpeta existe y tiene algún idioma.\n• Configura la inteligencia artificial en Opciones.\n• O instala el reconocimiento de Windows: pip install winsdk"
 msgstr "\n\nNão há motor disponível. Maneiras de consertar:\n• Tesseract deverá vir junto com o programa, em “data\\tesseract”; Verifique se esta pasta existe e possui um idioma.\n• Configure a inteligência artificial em Opções.\n• Ou instale o reconhecimento do Windows: pip install winsdk"
@@ -9855,6 +9861,9 @@ msgstr "O Tesseract demorou muito nesta página."
 
 msgid "Tesseract lleva dentro dos reconocedores: el clásico, de los años noventa, y uno de redes neuronales bastante mejor.\n\nRecomendado: el que Tesseract prefiera, que elige el de redes neuronales cuando el idioma lo admite. El clásico solo compensa si necesitas velocidad por encima de acierto."
 msgstr "O Tesseract inclui dois reconhecedores: o clássico, dos anos noventa, e um de rede neural muito melhor.\n\nRecomendado: o que o Tesseract preferir, escolhendo redes neurais quando a linguagem suportar. O clássico só compensa se você precisar de velocidade em vez de precisão."
+
+msgid "Tesseract no está disponible.\n\nInstálalo, con el idioma que necesites, desde el gestor de paquetes del sistema (en Debian y Ubuntu, «tesseract-ocr» y «tesseract-ocr-spa»)."
+msgstr "O Tesseract não está disponível.\n\nInstala-o, com o idioma de que precisas, a partir do gestor de pacotes do sistema (no Debian e no Ubuntu, «tesseract-ocr» e «tesseract-ocr-spa»)."
 
 msgid "Tesseract no está disponible.\n\nDebería venir con el programa, en la carpeta «data\\tesseract». Si has copiado el programa a mano puede que falte esa carpeta; vuelve a copiarla desde el original."
 msgstr "Tesseract não está disponível.\n\nDeve vir junto com o programa, na pasta “data\\tesseract”. Se você copiou o programa manualmente, essa pasta pode estar faltando; copie-o novamente do original."

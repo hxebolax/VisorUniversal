@@ -13,11 +13,17 @@ msgstr ""
 msgid "\n\nEs el de la sesión en curso: se seguirán añadiendo entradas nuevas a partir de ahora."
 msgstr "\n\nC'est celui de la session en cours : de nouvelles entrées continueront à être ajoutées désormais."
 
+msgid "\n\nHas elegido reconocer solo con Windows, y en este sistema no existe.\n\n• Cambia el modo de reconocimiento en Opciones, «Lectura», «PDF escaneado»."
+msgstr "\n\nVous avez choisi de reconnaître uniquement avec Windows, qui n'existe pas sur ce système.\n\n• Changez le mode de reconnaissance dans Options, « Lecture », « PDF numérisé »."
+
 msgid "\n\nHas elegido reconocer solo con Windows y no está disponible.\n\n• Instálalo con: pip install winsdk\n• O cambia el modo de reconocimiento para que pueda usar también Tesseract."
 msgstr "\n\nVous avez choisi de reconnaître uniquement avec Windows et ce n'est pas disponible.\n\n• Installez-le avec : pip install winsdk\n• Ou changer le mode de reconnaissance pour qu'il puisse également utiliser Tesseract."
 
 msgid "\n\nHas elegido reconocer solo con la inteligencia artificial y no está configurada.\n\n• Configúrala en Opciones, «Inteligencia artificial».\n• O cambia el modo de reconocimiento para que pueda usar también Tesseract."
 msgstr "\n\nVous avez choisi de reconnaître uniquement avec l'intelligence artificielle et elle n'est pas configurée.\n\n• Configurez-le dans Options, « Intelligence Artificielle ».\n• Ou changer le mode de reconnaissance pour qu'il puisse également utiliser Tesseract."
+
+msgid "\n\nNo hay ningún motor disponible. Formas de arreglarlo:\n• Instala Tesseract y el idioma que necesites con el gestor de paquetes del sistema (en Debian y Ubuntu, «tesseract-ocr» y «tesseract-ocr-spa»).\n• Configura la inteligencia artificial en Opciones."
+msgstr "\n\nAucun moteur n'est disponible. Pour y remédier :\n• Installez Tesseract et la langue voulue avec le gestionnaire de paquets du système (sous Debian et Ubuntu, « tesseract-ocr » et « tesseract-ocr-spa »).\n• Configurez l'intelligence artificielle dans Options."
 
 msgid "\n\nNo hay ningún motor disponible. Formas de arreglarlo:\n• Tesseract debería venir con el programa, en «data\\tesseract»; comprueba que esa carpeta existe y tiene algún idioma.\n• Configura la inteligencia artificial en Opciones.\n• O instala el reconocimiento de Windows: pip install winsdk"
 msgstr "\n\nIl n'y a pas de moteur disponible. Façons de résoudre ce problème :\n• Tesseract devrait être fourni avec le programme, à « data\\tesseract » ; Vérifiez que ce dossier existe et a une langue.\n• Configurez l'intelligence artificielle dans Options.\n• Ou installez la reconnaissance Windows : pip install winsdk"
@@ -9855,6 +9861,9 @@ msgstr "Tesseract a mis trop de temps sur cette page."
 
 msgid "Tesseract lleva dentro dos reconocedores: el clásico, de los años noventa, y uno de redes neuronales bastante mejor.\n\nRecomendado: el que Tesseract prefiera, que elige el de redes neuronales cuando el idioma lo admite. El clásico solo compensa si necesitas velocidad por encima de acierto."
 msgstr "Tesseract comprend deux outils de reconnaissance : le classique, des années 90, et un bien meilleur pour le réseau neuronal.\n\nRecommandé : quelle que soit la préférence de Tesseract, choisir les réseaux de neurones lorsque le langage le prend en charge. Le classique ne compense que si vous préférez la vitesse à la précision."
+
+msgid "Tesseract no está disponible.\n\nInstálalo, con el idioma que necesites, desde el gestor de paquetes del sistema (en Debian y Ubuntu, «tesseract-ocr» y «tesseract-ocr-spa»)."
+msgstr "Tesseract n'est pas disponible.\n\nInstallez-le, avec la langue voulue, depuis le gestionnaire de paquets du système (sous Debian et Ubuntu, « tesseract-ocr » et « tesseract-ocr-spa »)."
 
 msgid "Tesseract no está disponible.\n\nDebería venir con el programa, en la carpeta «data\\tesseract». Si has copiado el programa a mano puede que falte esa carpeta; vuelve a copiarla desde el original."
 msgstr "Tesseract n’est pas disponible.\n\nIl devrait être fourni avec le programme, dans le dossier \"data\\tesseract\". Si vous avez copié le programme à la main, ce dossier est peut-être manquant ; copiez-le à nouveau à partir de l'original."

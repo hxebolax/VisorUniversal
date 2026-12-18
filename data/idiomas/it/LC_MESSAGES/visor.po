@@ -13,11 +13,17 @@ msgstr ""
 msgid "\n\nEs el de la sesión en curso: se seguirán añadiendo entradas nuevas a partir de ahora."
 msgstr "\n\nÈ quello della sessione corrente: d'ora in poi continueranno ad aggiungersi nuovi elementi."
 
+msgid "\n\nHas elegido reconocer solo con Windows, y en este sistema no existe.\n\n• Cambia el modo de reconocimiento en Opciones, «Lectura», «PDF escaneado»."
+msgstr "\n\nHai scelto di riconoscere solo con Windows, che in questo sistema non esiste.\n\n• Cambia la modalità di riconoscimento in Opzioni, «Lettura», «PDF scansionato»."
+
 msgid "\n\nHas elegido reconocer solo con Windows y no está disponible.\n\n• Instálalo con: pip install winsdk\n• O cambia el modo de reconocimiento para que pueda usar también Tesseract."
 msgstr "\n\nHai scelto di riconoscere solo con Windows e non è disponibile.\n\n• Installalo con: pip install winsdk\n• Oppure modificare la modalità di riconoscimento in modo che possa utilizzare anche Tesseract."
 
 msgid "\n\nHas elegido reconocer solo con la inteligencia artificial y no está configurada.\n\n• Configúrala en Opciones, «Inteligencia artificial».\n• O cambia el modo de reconocimiento para que pueda usar también Tesseract."
 msgstr "\n\nHai scelto di riconoscere solo con l'intelligenza artificiale e non è configurata.\n\n• Configurarlo in Opzioni, “Intelligenza Artificiale”.\n• Oppure modificare la modalità di riconoscimento in modo che possa utilizzare anche Tesseract."
+
+msgid "\n\nNo hay ningún motor disponible. Formas de arreglarlo:\n• Instala Tesseract y el idioma que necesites con el gestor de paquetes del sistema (en Debian y Ubuntu, «tesseract-ocr» y «tesseract-ocr-spa»).\n• Configura la inteligencia artificial en Opciones."
+msgstr "\n\nNon è disponibile nessun motore. Come risolvere:\n• Installa Tesseract e la lingua che ti serve con il gestore di pacchetti del sistema (in Debian e Ubuntu, «tesseract-ocr» e «tesseract-ocr-spa»).\n• Configura l'intelligenza artificiale in Opzioni."
 
 msgid "\n\nNo hay ningún motor disponible. Formas de arreglarlo:\n• Tesseract debería venir con el programa, en «data\\tesseract»; comprueba que esa carpeta existe y tiene algún idioma.\n• Configura la inteligencia artificial en Opciones.\n• O instala el reconocimiento de Windows: pip install winsdk"
 msgstr "\n\nNon c'è nessun motore disponibile. Modi per risolverlo:\n• Tesseract dovrebbe essere fornito con il programma, all'indirizzo “data\\tesseract”; Controlla che questa cartella esista e abbia una lingua.\n• Configura l'intelligenza artificiale in Opzioni.\n• Oppure installa il riconoscimento di Windows: pip install winsdk"
@@ -9855,6 +9861,9 @@ msgstr "Tesseract ha impiegato troppo tempo su questa pagina."
 
 msgid "Tesseract lleva dentro dos reconocedores: el clásico, de los años noventa, y uno de redes neuronales bastante mejor.\n\nRecomendado: el que Tesseract prefiera, que elige el de redes neuronales cuando el idioma lo admite. El clásico solo compensa si necesitas velocidad por encima de acierto."
 msgstr "Tesseract include due riconoscitori: quello classico, degli anni Novanta, e uno molto migliore della rete neurale.\n\nConsigliato: qualunque preferisca Tesseract, scegliendo le reti neurali quando la lingua lo supporta. Il classico compensa solo se hai bisogno di velocità piuttosto che di precisione."
+
+msgid "Tesseract no está disponible.\n\nInstálalo, con el idioma que necesites, desde el gestor de paquetes del sistema (en Debian y Ubuntu, «tesseract-ocr» y «tesseract-ocr-spa»)."
+msgstr "Tesseract non è disponibile.\n\nInstallalo, con la lingua che ti serve, dal gestore di pacchetti del sistema (in Debian e Ubuntu, «tesseract-ocr» e «tesseract-ocr-spa»)."
 
 msgid "Tesseract no está disponible.\n\nDebería venir con el programa, en la carpeta «data\\tesseract». Si has copiado el programa a mano puede que falte esa carpeta; vuelve a copiarla desde el original."
 msgstr "Tesseract non è disponibile.\n\nDovrebbe essere fornito con il programma, nella cartella \"data\\tesseract\". Se hai copiato il programma a mano, quella cartella potrebbe mancare; copiarlo nuovamente dall'originale."

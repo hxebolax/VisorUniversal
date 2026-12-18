@@ -283,6 +283,11 @@ def tamano_idiomas() -> int:
 def motivo_no_disponible() -> str:
     """Explica qué falta, o cadena vacía si está todo listo."""
     if not disponible():
+        if sys.platform != "win32":
+            return _(
+                "Tesseract no está disponible.\n\n"
+                "Instálalo, con el idioma que necesites, desde el gestor de paquetes del "
+                "sistema (en Debian y Ubuntu, «tesseract-ocr» y «tesseract-ocr-spa»).")
         return _(
             "Tesseract no está disponible.\n\n"
             "Debería venir con el programa, en la carpeta «data\\tesseract». Si has copiado "
