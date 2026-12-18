@@ -6,8 +6,8 @@
 
 Abre veinticuatro familias de formatos, deduce la estructura de los que no la
 traen, lee en voz alta y exporta a braille, a DAISY y a audio. Pensado desde el
-primer día para manejarse con el teclado y con lector de pantalla (NVDA, JAWS,
-Narrador) en Windows.
+primer día para manejarse con el teclado y con lector de pantalla: NVDA, JAWS y
+Narrador en Windows, y Orca en Linux.
 
 [![Última versión](https://img.shields.io/github/v/release/hxebolax/VisorUniversal?label=versi%C3%B3n)](https://github.com/hxebolax/VisorUniversal/releases/latest)
 [![Licencia: GPL v3](https://img.shields.io/badge/licencia-GPL%20v3-blue.svg)](LICENSE)
@@ -35,13 +35,15 @@ Narrador) en Windows.
 - [Para programadores](#para-programadores)
 - [Colaborar](#colaborar)
 - [Licencia y créditos](#licencia-y-créditos)
+  - [Autores](#autores)
 - [In English](#in-english)
 
 ---
 
 ## Qué es
 
-El Visor Universal es un lector de escritorio para Windows que convierte
+El Visor Universal es un lector de escritorio para Windows (y, de forma
+experimental, para [Linux](#linux-experimental)) que convierte
 cualquier documento —un EPUB, un PDF escaneado, un Word de hace veinte años, un
 libro DAISY, una partitura, un cómic— en un texto que **se recorre igual que una
 página web con el lector de pantalla**: por encabezados, enlaces, tablas, listas,
@@ -52,8 +54,8 @@ etiquetas, los títulos de un `.txt`, las tablas de una hoja de cálculo, el tex
 de una página escaneada. Y lo que no se puede leer como texto —una fórmula, un
 gráfico, una partitura— se cuenta en palabras y se escribe en braille.
 
-Es **portable**: se descomprime en una carpeta (o en un pendrive) y funciona, sin
-instalar nada. Tus ajustes, marcadores y notas viajan con él.
+En Windows es **portable**: se descomprime en una carpeta (o en un pendrive) y
+funciona, sin instalar nada. Tus ajustes, marcadores y notas viajan con él.
 
 ### Para quién es
 
@@ -94,8 +96,9 @@ instalar nada. Tus ajustes, marcadores y notas viajan con él.
 
 ### Voz y braille
 
-- **Lectura en voz alta** con las voces del sistema (SAPI 5 y OneCore), que
-  cambian solas con el idioma del texto y de tono en los diálogos.
+- **Lectura en voz alta** con las voces del sistema (SAPI 5 y OneCore en
+  Windows, speech-dispatcher en Linux), que cambian solas con el idioma del texto
+  y de tono en los diálogos.
 - **Motores de voz instalables** como paquetes (`.motorvoz`): eSpeak NG,
   RHVoice, Eloquence, Vocalizer y otros.
 - **Exportar a braille** (`.brf` y `.pef`) siguiendo las normas de la Comisión
@@ -148,7 +151,7 @@ instalar nada. Tus ajustes, marcadores y notas viajan con él.
 - **`Mayús+F1`** enseña todas las teclas, generadas del propio programa.
 - Letras de acceso sin repetir, etiquetas en todos los controles, listas que
   anuncian su estado y progreso hablado en todo lo que tarda.
-- Recorrido guiado la primera vez, y **teclas globales** opcionales.
+- Recorrido guiado la primera vez, y **teclas globales** opcionales (en Windows).
 
 ### Idiomas
 
@@ -158,6 +161,8 @@ traducir a otros.
 ---
 
 ## Descargar e instalar
+
+### Windows
 
 1. Descarga el ZIP de la **[última versión](https://github.com/hxebolax/VisorUniversal/releases/latest)**
    (`VisorUniversal_v<versión>.zip`).
@@ -171,8 +176,13 @@ texto (Tesseract), su 7-Zip y los componentes de Visual C++ que necesita.
 
 ### Linux (experimental)
 
+> **La versión para Linux es obra de [Jesús Pavón Abián](https://github.com/jpavonabian)
+> ([@jpavonabian](https://github.com/jpavonabian))**, que ha llevado el programa a
+> Linux paso a paso sin cambiar nada de lo que ya funcionaba en Windows.
+
 Se ejecuta desde el código fuente. Los anuncios llegan a Orca, y la voz, el
-reconocimiento de texto y la IA local usan los programas del sistema.
+reconocimiento de texto y la IA local usan los programas del sistema. Cada
+cambio se prueba automáticamente en Ubuntu antes de entrar.
 
 #### NixOS y otras distribuciones con Nix
 
@@ -266,11 +276,12 @@ con qué tecla, y [NOVEDADES.md](NOVEDADES.md) lo que trae cada versión.
 
 - **No hay cuenta, ni telemetría, ni anuncios.**
 - Lo único que el programa pregunta a internet por su cuenta es **si hay versión
-  nueva**, y se puede apagar.
+  nueva** (en Windows), y se puede apagar.
 - La **inteligencia artificial** es opcional y solo se usa cuando tú lo pides,
   con el servicio que elijas o con un modelo local.
 - Tus ajustes, tu biblioteca, tus marcadores y tus notas se guardan en la carpeta
-  `data`, junto al programa, y en ningún otro sitio.
+  `data`, junto al programa, y en ningún otro sitio (con el paquete de Nix, en
+  `~/.local/share/visoruniversal/data`).
 
 ---
 
@@ -286,6 +297,11 @@ textos de la interfaz pasan por `gettext` para poder traducirse.
 - Python 3.13 o posterior, de 64 bits (se desarrolla con 3.15). Las compilaciones
   «sin GIL» no sirven: wxPython no las admite.
 - Git.
+
+En Linux basta con Python 3.12 o posterior y las bibliotecas de la
+[guía de instalación](#linux-experimental); `./VisorUniversal.sh` prepara el
+entorno, y en NixOS `nix develop` abre una consola con todo lo necesario. Las
+órdenes para programar allí están en [LEEME.md](LEEME.md#en-linux).
 
 ### Puesta en marcha
 
@@ -353,8 +369,10 @@ y se instala con los requisitos.
 entorno\Scripts\python.exe -m pytest
 ```
 
-Más de mil cien pruebas. Además, unas herramientas que revisan el código y fallan
-si algo se ha quedado a medias:
+En Linux, sin pantalla: `xvfb-run -a python -m pytest`.
+
+Más de mil trescientas pruebas. Además, unas herramientas que revisan el código y
+fallan si algo se ha quedado a medias:
 
 | Herramienta | Qué comprueba |
 |---|---|
@@ -364,6 +382,11 @@ si algo se ha quedado a medias:
 | `herramientas/revisar_opciones.py` | Que cada opción se guarde, se cargue y la use alguien |
 | `herramientas/revisar_traducciones.py` | Variables, atajos y letras de acceso en las traducciones |
 | `herramientas/revisar_textos.py` | Que ningún texto nombre algo que ya no existe |
+| `herramientas/revisar_motores.py` | Que cada motor de voz use los ajustes que declara, y solo esos |
+
+En cada *pull request* y en cada cambio de `main`, GitHub Actions pasa la batería y
+los siete revisores en Ubuntu con Python 3.12 y 3.13
+([`.github/workflows/linux.yml`](.github/workflows/linux.yml)).
 
 ### Organización
 
@@ -381,6 +404,10 @@ plugins_voz/         Adaptadores de los motores de voz y el guion que arma los p
 data/idiomas/        Traducciones (.po/.mo) y el manual
 data/sonidos/        Sonidos del programa
 dependencias/        Ruedas que no están en PyPI
+VisorUniversal.bat   Menú para preparar, ejecutar y compilar en Windows
+VisorUniversal.sh    Prepara el entorno y ejecuta el programa en Linux
+flake.nix            Paquete y entorno de desarrollo para NixOS y Nix
+.github/workflows/   Pruebas automáticas en Linux
 ```
 
 [LEEME.md](LEEME.md) es el documento técnico: cómo está hecho cada formato, las
@@ -420,6 +447,8 @@ código.
   - todo control nuevo lleva su etiqueta, su letra de acceso sin repetir y su
     explicación de `Control+F1` en `src/interfaz/ayuda_control.py`;
   - todo lo que tarde va en otro hilo, con progreso hablado y forma de pararlo;
+  - lo que solo deba pasar en un sistema va tras `sys.platform`, de modo que en
+    el otro todo siga exactamente igual;
   - pasa `pytest` y los revisores de `herramientas/`.
 
 ---
@@ -430,6 +459,18 @@ Copyright © 2026 Héctor J. Benítez Corredera.
 
 El Visor Universal es software libre: puedes redistribuirlo y modificarlo según
 los términos de la [Licencia Pública General de GNU, versión 3](LICENSE).
+
+### Autores
+
+| Quién | Qué ha hecho |
+|---|---|
+| **Héctor J. Benítez Corredera** ([@hxebolax](https://github.com/hxebolax)) | Autor y responsable del proyecto |
+| **Jesús Pavón Abián** ([@jpavonabian](https://github.com/jpavonabian)) | Colaborador: llevó el Visor Universal a Linux (Orca, speech-dispatcher, Tesseract y Ollama del sistema, paquete de Nix, guía de instalación y pruebas automáticas en Ubuntu) |
+
+¡Gracias a todas las personas que informan de fallos, proponen ideas y
+traducen!
+
+### Componentes de terceros
 
 Usa, entre otros, [wxPython](https://wxpython.org),
 [lxml](https://lxml.de), [pypdfium2](https://github.com/pypdfium2-team/pypdfium2),
@@ -446,8 +487,9 @@ Si te resulta útil, puedes
 ## In English
 
 **Visor Universal** is a portable, screen-reader-first document reader for
-Windows 10 and 11. It opens EPUB, PDF (including scanned PDFs, via OCR), Kindle
-without DRM, Word/Excel/PowerPoint (modern and 97), LibreOffice, DAISY, HTML,
+Windows 10 and 11, with experimental Linux support. It opens EPUB, PDF
+(including scanned PDFs, via OCR), Kindle without DRM, Word/Excel/PowerPoint
+(modern and 97), LibreOffice, DAISY, HTML,
 CHM/HLP, DjVu, MusicXML, comics and more, and makes all of them navigable with
 single-key commands like a web page in NVDA or JAWS. It reads aloud, exports to
 Spanish braille (including maths, chemistry and music), DAISY and MP3, and
@@ -462,4 +504,10 @@ Licensed under the GPL v3.
 Linux support is experimental: on NixOS or with Nix, run
 `nix run github:hxebolax/VisorUniversal`; on Ubuntu 24.04, clone the repository
 and run `./VisorUniversal.sh` (see the Spanish guide above for the system
-packages).
+packages). It works with Orca and uses speech-dispatcher, Tesseract and Ollama
+from the system.
+
+**Authors:** Héctor J. Benítez Corredera ([@hxebolax](https://github.com/hxebolax)),
+author and maintainer, and Jesús Pavón Abián
+([@jpavonabian](https://github.com/jpavonabian)), who ported Visor Universal to
+Linux.
