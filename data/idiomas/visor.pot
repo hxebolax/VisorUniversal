@@ -14,12 +14,20 @@ msgstr ""
 msgid "\n\nEs el de la sesión en curso: se seguirán añadiendo entradas nuevas a partir de ahora."
 msgstr ""
 
+#: src/formatos/ocr.py:327
+msgid "\n\nHas elegido reconocer solo con Windows, y en este sistema no existe.\n\n• Cambia el modo de reconocimiento en Opciones, «Lectura», «PDF escaneado»."
+msgstr ""
+
 #: src/formatos/ocr.py:326
 msgid "\n\nHas elegido reconocer solo con Windows y no está disponible.\n\n• Instálalo con: pip install winsdk\n• O cambia el modo de reconocimiento para que pueda usar también Tesseract."
 msgstr ""
 
 #: src/formatos/ocr.py:320
 msgid "\n\nHas elegido reconocer solo con la inteligencia artificial y no está configurada.\n\n• Configúrala en Opciones, «Inteligencia artificial».\n• O cambia el modo de reconocimiento para que pueda usar también Tesseract."
+msgstr ""
+
+#: src/formatos/ocr.py:338
+msgid "\n\nNo hay ningún motor disponible. Formas de arreglarlo:\n• Instala Tesseract y el idioma que necesites con el gestor de paquetes del sistema (en Debian y Ubuntu, «tesseract-ocr» y «tesseract-ocr-spa»).\n• Configura la inteligencia artificial en Opciones."
 msgstr ""
 
 #: src/formatos/ocr.py:330
@@ -7763,6 +7771,10 @@ msgstr ""
 msgid "Este equipo no tiene ninguna voz del sistema instalada, así que no hay con qué grabar.\n\nLas voces se añaden en Configuración de Windows, en «Hora e idioma», «Voz»."
 msgstr ""
 
+#: src/nucleo/voz_speechd.py:382
+msgid "No se puede usar speech-dispatcher, el servicio de voz del sistema. Comprueba que está instalado."
+msgstr ""
+
 #: src/interfaz/lectura_voz.py:423
 msgid "Este equipo no tiene ninguna voz del sistema instalada, así que no se puede leer en voz alta.\n\nLas voces se añaden en Configuración de Windows, en «Hora e idioma», «Voz»."
 msgstr ""
@@ -13787,6 +13799,10 @@ msgstr ""
 
 #: src/interfaz/ayuda_control.py:1787
 msgid "Tesseract lleva dentro dos reconocedores: el clásico, de los años noventa, y uno de redes neuronales bastante mejor.\n\nRecomendado: el que Tesseract prefiera, que elige el de redes neuronales cuando el idioma lo admite. El clásico solo compensa si necesitas velocidad por encima de acierto."
+msgstr ""
+
+#: src/nucleo/tesseract.py:287
+msgid "Tesseract no está disponible.\n\nInstálalo, con el idioma que necesites, desde el gestor de paquetes del sistema (en Debian y Ubuntu, «tesseract-ocr» y «tesseract-ocr-spa»)."
 msgstr ""
 
 #: src/nucleo/tesseract.py:286

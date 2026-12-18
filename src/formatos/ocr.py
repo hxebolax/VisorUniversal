@@ -45,6 +45,7 @@ import asyncio
 import csv
 import io
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -322,11 +323,21 @@ def motivo_sin_ocr(modo: str = MODO_POR_OMISION) -> str:
             "configurada.\n\n"
             "• Configúrala en Opciones, «Inteligencia artificial».\n"
             "• O cambia el modo de reconocimiento para que pueda usar también Tesseract.")
+    if modo == "windows" and sys.platform != "win32":
+        return cabecera + _(
+            "\n\nHas elegido reconocer solo con Windows, y en este sistema no existe.\n\n"
+            "• Cambia el modo de reconocimiento en Opciones, «Lectura», «PDF escaneado».")
     if modo == "windows":
         return cabecera + _(
             "\n\nHas elegido reconocer solo con Windows y no está disponible.\n\n"
             "• Instálalo con: pip install winsdk\n"
             "• O cambia el modo de reconocimiento para que pueda usar también Tesseract.")
+    if sys.platform != "win32":
+        return cabecera + _(
+            "\n\nNo hay ningún motor disponible. Formas de arreglarlo:\n"
+            "• Instala Tesseract y el idioma que necesites con el gestor de paquetes del "
+            "sistema (en Debian y Ubuntu, «tesseract-ocr» y «tesseract-ocr-spa»).\n"
+            "• Configura la inteligencia artificial en Opciones.")
     return cabecera + _(
         "\n\nNo hay ningún motor disponible. Formas de arreglarlo:\n"
         "• Tesseract debería venir con el programa, en «data\\tesseract»; comprueba que "
