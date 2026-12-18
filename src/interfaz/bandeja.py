@@ -26,6 +26,15 @@ from version import NOMBRE
 log = obtener_registro(__name__)
 
 
+def disponible() -> bool:
+    """Indica si el escritorio tiene dónde enseñar el icono.
+
+    Hay que preguntarlo: sin bandeja, ``SetIcon`` responde que todo ha ido
+    bien y el icono no se ve en ningún sitio.
+    """
+    return wx.adv.TaskBarIcon.IsAvailable()
+
+
 class IconoBandeja(wx.adv.TaskBarIcon):
     """Icono del programa en la bandeja, con el menú del lector.
 

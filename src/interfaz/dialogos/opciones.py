@@ -28,7 +28,7 @@ import wx
 from formatos import ocr
 from interfaz import colores
 from interfaz.accesible import etiquetar, fila_etiquetada
-from interfaz import teclas_globales
+from interfaz import bandeja, teclas_globales
 from interfaz.dialogos import ayuda_opcion
 from interfaz.dialogos import progreso as dialogos_progreso
 from interfaz.dialogos.espera import ejecutar_esperando
@@ -219,8 +219,13 @@ class DialogoOpciones(wx.Dialog):
             ("_pagina_apariencia", _("Apariencia")),
             ("_pagina_sonidos", _("Sonidos")),
             ("_pagina_biblioteca", _("Biblioteca y sincronización")),
-            ("_pagina_globales", _("Teclas globales")),
         ]
+        # Cada sistema ofrece lo que puede: las teclas globales son de Windows,
+        # y la bandeja depende del escritorio.
+        if teclas_globales.disponibles():
+            perezosas.append(("_pagina_globales", _("Teclas globales")))
+        elif bandeja.disponible():
+            perezosas.append(("_pagina_globales", _("Al minimizar, quedarse en la bandeja")))
         if integracion.disponible():
             perezosas.append(("_pagina_integracion", _("Integración con el sistema")))
         perezosas.append(("_pagina_avanzado", _("Avanzado")))
@@ -2473,6 +2478,11 @@ class DialogoOpciones(wx.Dialog):
 
         self._globales = teclas_globales.combinaciones(self.configuracion)
         self._rellenar_globales()
+        if not teclas_globales.disponibles():
+            # Queda solo la casilla de la bandeja.  Lo demás se oculta, y así
+            # tampoco se llega a ello con el tabulador.
+            for elemento in list(caja.GetChildren())[1:]:
+                elemento.Show(False)
         panel.SetSizer(caja)
         return panel
 
