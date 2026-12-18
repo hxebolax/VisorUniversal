@@ -31,6 +31,7 @@ La descarga se hace con la biblioteca estándar, sin depender de nada.
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -159,12 +160,72 @@ def directorio_datos_tesseract() -> Path | None:
     """Carpeta ``tessdata`` que hay que pasarle a Tesseract.
 
     Con el portable es la suya.  Con uno del sistema se deja que lo resuelva
-    él, que sabe dónde tiene los suyos.
+    él, que sabe dónde tiene los suyos, salvo que se haya descargado algún
+    idioma desde aquí: fuera de Windows se juntan entonces los dos sitios.
     """
     propia = carpeta_idiomas()
-    if propia.exists() and any(propia.glob("*.traineddata")):
-        return propia
-    return None
+    if not (propia.exists() and any(propia.glob("*.traineddata"))):
+        return None
+    if sys.platform != "win32" and not es_portable():
+        return _juntar_con_el_sistema(propia)
+    return propia
+
+
+def _del_sistema() -> tuple[set[str], Path | None]:
+    """Idiomas del Tesseract del sistema y la carpeta en la que los tiene."""
+    encontrados: set[str] = set()
+    donde = None
+    binario = ejecutable()
+    if binario is not None:
+        try:
+            salida = subprocess.run(
+                [str(binario), "--list-langs"], capture_output=True, text=True,
+                timeout=20, creationflags=_sin_consola())
+            lineas = (salida.stdout or "").splitlines()
+            cabecera = re.search(r'"(.+)"', lineas[0]) if lineas else None
+            if cabecera:
+                donde = Path(cabecera.group(1))
+            for linea in lineas[1:]:
+                codigo = linea.strip()
+                if codigo and "/" not in codigo and "\\" not in codigo:
+                    encontrados.add(codigo)
+        except Exception as error:
+            log.debug("No se han podido listar los idiomas: %s", error)
+    return encontrados, donde
+
+
+def _juntar_con_el_sistema(propia: Path) -> Path | None:
+    """Carpeta de enlaces con lo del sistema y lo descargado.
+
+    Tesseract solo admite una carpeta ``tessdata``, y además busca en ella
+    ``configs/tsv``: apuntándole solo a los idiomas descargados se quedaba sin
+    los del sistema y sin poder escribir las palabras con sus coordenadas.  Se
+    rehace cada vez, porque el sistema puede haberse actualizado.
+
+    :return: La carpeta, o ``None`` para que Tesseract use la suya.
+    """
+    sistema = _del_sistema()[1]
+    if sistema is None or not sistema.is_dir():
+        return None
+    junta = carpeta() / "tessdata-junta"
+    try:
+        junta.mkdir(parents=True, exist_ok=True)
+        quiero = {archivo.name: archivo for archivo in sistema.iterdir()}
+        quiero.update({archivo.name: archivo for archivo in propia.glob("*.traineddata")})
+        for enlace in junta.iterdir():
+            if enlace.name not in quiero:
+                enlace.unlink(missing_ok=True)
+        for nombre, origen in quiero.items():
+            enlace = junta / nombre
+            if enlace.is_symlink() and os.readlink(enlace) == str(origen):
+                continue
+            enlace.unlink(missing_ok=True)
+            enlace.symlink_to(origen)
+    except OSError as error:
+        # Un disco sin enlaces simbólicos (una memoria en FAT, por ejemplo).
+        log.warning("No se han podido juntar los idiomas de reconocimiento: %s", error)
+        return None
+    return junta
 
 
 def instalados() -> list[str]:
@@ -175,26 +236,18 @@ def instalados() -> list[str]:
     funcionar igual en cualquier ordenador, y si aquí se contaran los del
     sistema, una copia del programa llevada a otro equipo se quedaría de
     repente sin idiomas sin que nada lo hubiera anunciado.
+
+    Fuera de Windows no hay portable: se suman los del sistema y los
+    descargados desde aquí.
     """
     encontrados: set[str] = set()
     propia = carpeta_idiomas()
     if propia.exists():
         encontrados.update(archivo.stem for archivo in propia.glob("*.traineddata"))
-    if encontrados or es_portable():
+    if es_portable() or (encontrados and sys.platform == "win32"):
         return sorted(encontrados)
     # Sin portable, se le pregunta al Tesseract del sistema.
-    binario = ejecutable()
-    if binario is not None:
-        try:
-            salida = subprocess.run(
-                [str(binario), "--list-langs"], capture_output=True, text=True,
-                timeout=20, creationflags=_sin_consola())
-            for linea in (salida.stdout or "").splitlines()[1:]:
-                codigo = linea.strip()
-                if codigo and "/" not in codigo and "\\" not in codigo:
-                    encontrados.add(codigo)
-        except Exception as error:
-            log.debug("No se han podido listar los idiomas: %s", error)
+    encontrados.update(_del_sistema()[0])
     return sorted(encontrados)
 
 
