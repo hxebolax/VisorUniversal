@@ -541,6 +541,9 @@ def resumen_para_ayuda() -> list[tuple[str, list[tuple[str, str]]]]:
         for definicion in ORDENES:
             if definicion.categoria != categoria:
                 continue
+            # Fuera de Windows no está en el menú: no se anuncia.
+            if definicion.identificador == "buscar_actualizaciones" and sys.platform != "win32":
+                continue
             teclas = definicion.atajo or "(sin atajo)"
             if definicion.atajo_alterno:
                 teclas += " o " + definicion.atajo_alterno

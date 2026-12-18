@@ -2614,6 +2614,7 @@ class DialogoOpciones(wx.Dialog):
         boton_carpeta.Bind(wx.EVT_BUTTON, self._al_abrir_carpeta)
         caja.Add(boton_carpeta, 0, wx.ALL, 6)
 
+        primero_de_actualizar = caja.GetItemCount()
         caja.Add(wx.StaticText(panel, label=_("ACTUALIZACIONES")), 0, wx.ALL, 6)
         self.comprobar_actualizaciones = wx.CheckBox(
             panel, label=_("Comprobar al arrancar si hay una versión &nueva"))
@@ -2646,6 +2647,10 @@ class DialogoOpciones(wx.Dialog):
         )), 0, wx.LEFT | wx.RIGHT | wx.BOTTOM, 6)
         self.actualizaciones_origen.Bind(wx.EVT_CHOICE, self._al_cambiar_origen)
         self._al_cambiar_origen(None)
+        if not actualizaciones.se_ofrecen():
+            # Se crean igual, para que guardar las opciones no cambie.
+            for numero in range(primero_de_actualizar, caja.GetItemCount()):
+                caja.Show(numero, False)
 
         panel.SetSizer(caja)
         return panel
