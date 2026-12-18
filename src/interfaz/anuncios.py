@@ -193,13 +193,17 @@ class RegionActiva:
     """
 
     def __init__(self, ventana: wx.Window) -> None:
+        # La etiqueta solo sirve para que Windows emita el evento de región
+        # activa.  Fuera de Windows no tiene función, y en GTK crearla como hija
+        # de un control nativo de lista (``ListaCasillas``) tumba el programa.
+        self._etiqueta = None
+        self._usuario32 = None
+        if sys.platform != "win32":
+            return
         # Se le da tamaño cero y no se muestra, pero debe existir como ventana
         # real para que el sistema de accesibilidad pueda referirse a ella.
         self._etiqueta = wx.StaticText(ventana, label="", size=(1, 1))
         self._etiqueta.Hide()
-        self._usuario32 = None
-        if sys.platform != "win32":
-            return
         try:
             import ctypes
 
@@ -209,6 +213,8 @@ class RegionActiva:
 
     def anunciar(self, mensaje: str) -> None:
         """Cambia el texto de la etiqueta y avisa al sistema de accesibilidad."""
+        if self._etiqueta is None:
+            return
         try:
             # Un texto idéntico al anterior puede no generar evento, así que
             # se añade un espacio alterno para forzar siempre el cambio.

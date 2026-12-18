@@ -1198,3 +1198,24 @@ def test_ninguna_letra_de_acceso_se_repite_en_su_menu(ventana):
             for rotulo, submenu in _submenus(menu).items():
                 pendientes.append(("%s / %s" % (camino, rotulo), submenu))
     assert not repetidas, "letras de acceso repetidas: %s" % repetidas
+
+
+def test_la_region_activa_solo_crea_etiqueta_en_windows(aplicacion):
+    """En GTK, una etiqueta hija de un control de lista nativo tumba el programa."""
+    import sys
+
+    import wx
+
+    from interfaz import anuncios
+
+    marco = wx.Frame(None)
+    try:
+        region = anuncios.RegionActiva(marco)
+        region.anunciar("hola")
+        if sys.platform == "win32":
+            assert region._etiqueta.GetLabel() == "hola"
+        else:
+            assert region._etiqueta is None
+            assert not marco.GetChildren()
+    finally:
+        marco.Destroy()
