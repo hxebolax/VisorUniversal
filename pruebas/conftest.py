@@ -33,6 +33,20 @@ rutas.preparar_estructura()
 registro.iniciar("ERROR", "pruebas")
 idioma.instalar("es")
 
+if sys.platform != "win32":
+    try:
+        import wx
+    except ImportError:
+        pass
+    else:
+        # Al salir, wxWidgets intenta enseñar en una ventana los avisos que
+        # dejaron las pruebas cuando ya no hay aplicación, y el intérprete cae
+        # con un fallo de segmentación.  El proceso termina igual sin esa
+        # limpieza.
+        import atexit
+
+        atexit.unregister(wx._core._wxPyCleanup)
+
 
 @pytest.fixture
 def carpeta(tmp_path: Path) -> Path:
