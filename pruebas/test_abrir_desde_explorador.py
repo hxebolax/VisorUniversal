@@ -43,10 +43,17 @@ class PruebaMismaRuta:
         assert _misma_ruta(str(uno), str(uno).replace("\\", "/"))
 
     def test_mayusculas_y_minusculas(self, tmp_path):
-        """En Windows da igual, y el explorador puede mandarla de cualquier forma."""
+        """En Windows da igual y el explorador puede mandarla de cualquier forma;
+        en Linux las mayúsculas cuentan, y es otro archivo."""
         uno = tmp_path / "Libro.epub"
         uno.write_text("x", encoding="utf-8")
-        assert _misma_ruta(str(uno), str(uno).upper())
+        mayusculas = str(uno).upper()
+        if sys.platform == "win32":
+            assert _misma_ruta(str(uno), mayusculas)
+        else:
+            # Aquí ``LIBRO.EPUB`` no es ``Libro.epub``: tratarlas como la misma
+            # ruta haría que abrir un libro enfocara la pestaña de otro.
+            assert not _misma_ruta(str(uno), mayusculas)
 
     def test_dos_archivos_distintos_no_son_el_mismo(self, tmp_path):
         uno = tmp_path / "uno.epub"
