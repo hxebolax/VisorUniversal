@@ -26,6 +26,10 @@
         pkgs.speechd       # voz
         pkgs.alsa-utils    # sonidos, si no hay PipeWire ni PulseAudio
         pkgs.xdg-utils     # abrir carpetas y enlaces
+        pkgs.espeak-ng     # grabar el audio de un libro
+        pkgs.lame          # y dejarlo en MP3
+        pkgs.desktop-file-utils
+        pkgs.shared-mime-info  # «Abrir con»
       ];
     in
     {
@@ -77,6 +81,7 @@
                 cp -rf --no-preserve=mode,ownership $out/share/visoruniversal/. "\$destino/"
                 printf %s "$out" > "\$destino/.version"
               fi
+              export VISOR_LANZADOR="$out/bin/visoruniversal"
               exec ${python}/bin/python "\$destino/src/main.py" "\$@"
               LANZADOR
               chmod +x $out/bin/visoruniversal

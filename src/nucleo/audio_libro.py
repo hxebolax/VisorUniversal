@@ -22,6 +22,9 @@ trozo.  El avance se mide en **caracteres dichos** y no en capítulos: los
 capítulos son de tamaños muy distintos y una barra que salta del 10 al 40 por
 ciento no dice nada.
 
+Todo eso es en Windows.  En los demás sistemas graba eSpeak NG: véase
+:mod:`nucleo.audio_libro_linux`.
+
 Se ejecuta siempre desde un hilo aparte, y por eso el módulo inicializa COM por
 su cuenta: SAPI es un objeto COM y cada hilo que lo use tiene que anunciarse.
 """
@@ -30,6 +33,7 @@ from __future__ import annotations
 
 import os
 import re
+import sys
 import wave
 from dataclasses import dataclass
 from pathlib import Path
@@ -384,6 +388,29 @@ def _a_mp3(origen: Path, destino: Path) -> None:
         origen.unlink(missing_ok=True)
     except OSError:
         pass
+
+
+if sys.platform != "win32":
+    # SAPI y BASS son de Windows.
+    from .audio_libro_linux import Locutor, _a_mp3, hay_codificador  # noqa: F401,F811
+
+
+def voces_para_grabar(sintetizador) -> list[str]:
+    """Voces que se pueden grabar a un archivo en este sistema."""
+    if sys.platform == "win32":
+        return sintetizador.voces()
+    from . import audio_libro_linux
+
+    return audio_libro_linux.voces()
+
+
+def voz_para_grabar(preferida: str, idioma: str = "") -> str:
+    """La que se propone, a partir de la voz con la que se lee."""
+    if sys.platform == "win32":
+        return preferida
+    from . import audio_libro_linux
+
+    return audio_libro_linux.voz_preferida(preferida, idioma)
 
 
 def exportar(documento, carpeta: Path, capitulos: list[Capitulo],

@@ -27,6 +27,8 @@ distinto en cada sitio se escribe donde toca.
 
 from __future__ import annotations
 
+import sys
+
 import wx
 
 from nucleo.idioma import _
@@ -75,13 +77,28 @@ def ayudas() -> dict[str, tuple[str, str]]:
     return catalogo
 
 
+def _del_gestor_de_archivos() -> dict[str, tuple[str, str]]:
+    """Lo que fuera de Windows se explica de otra manera."""
+    return {
+        "integracion_formatos": (_("Formatos que abre el programa"), _(
+            "Los tipos de archivo en cuyo «Abrir con» aparecerá este programa en el "
+            "gestor de archivos.\n\n"
+            "Marca solo los que quieras. No cambia con qué programa se abren con doble "
+            "clic.")),
+        "integracion_abrir_con": (_("Salir en «Abrir con»"), _(
+            "Hace que el programa aparezca en «Abrir con» y en el menú del botón "
+            "derecho del gestor de archivos. Para dejarlo como predeterminado, elígelo "
+            "allí.")),
+    }
+
+
 def _tabla() -> dict[str, tuple[str, str]]:
     """La tabla escrita a mano: un control del programa, una explicación.
 
     Es una función y no una constante porque los textos van traducidos y el
     idioma se elige después de importar el módulo.
     """
-    return {
+    tabla = {
         # ---- La ventana de la voz --------------------------------------------
         "DialogoNotas.buscar": (_("Buscar dentro de las notas"), _(
             "Filtra la lista según lo que escribas. Busca en el texto de la nota y en su "
@@ -2212,6 +2229,9 @@ def _tabla() -> dict[str, tuple[str, str]]:
             "la IA local de este programa; si el modelo lo importaste de un archivo "
             "tuyo, ese archivo sigue donde estaba.")),
     }
+    if sys.platform != "win32":
+        tabla.update(_del_gestor_de_archivos())
+    return tabla
 
 
 def ayuda_de(control: wx.Window, dialogo: wx.Window) -> tuple[str, str] | None:

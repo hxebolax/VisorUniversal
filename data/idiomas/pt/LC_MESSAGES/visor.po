@@ -12367,3 +12367,24 @@ msgstr "Usa-se o Ollama %s instalado no sistema.\n\nPrime Seguinte para escolher
 
 msgid "Para escuchar la grabación de un libro DAISY hace falta la biblioteca libmpv. Instálala con el gestor de paquetes de tu sistema (en Ubuntu, libmpv2)."
 msgstr "Para ouvir a gravação de um livro DAISY é precisa a biblioteca libmpv. Instala-a com o gestor de pacotes do sistema (no Ubuntu, libmpv2)."
+
+msgid "Para grabar audio hace falta eSpeak NG. Instálalo con el gestor de paquetes de tu sistema (espeak-ng)."
+msgstr "Para gravar áudio é preciso o eSpeak NG. Instala-o com o gestor de pacotes do sistema (espeak-ng)."
+
+msgid "Se graba con eSpeak NG, con el mismo diccionario de pronunciación que dentro\ndel programa. Un libro largo puede tardar varios minutos; se puede cancelar."
+msgstr "Grava-se com o eSpeak NG, com o mesmo dicionário de pronúncia que dentro\ndo programa. Um livro longo pode demorar vários minutos; pode cancelar-se."
+
+msgid "Aparecer en «&Abrir con» del gestor de archivos"
+msgstr "Aparecer em «&Abrir com» do gestor de ficheiros"
+
+msgid "Hace que el programa aparezca en «Abrir con» y en el menú del botón derecho del gestor de archivos. Para dejarlo como predeterminado, elígelo allí."
+msgstr "Faz o programa aparecer em «Abrir com» e no menu do botão direito do gestor de ficheiros. Para o tornar predefinido, escolhe-o aí."
+
+msgid "Lector de documentos accesible"
+msgstr "Leitor de documentos acessível"
+
+msgid "Los tipos de archivo en cuyo «Abrir con» aparecerá este programa en el gestor de archivos.\n\nMarca solo los que quieras. No cambia con qué programa se abren con doble clic."
+msgstr "Os tipos de ficheiro para os quais este programa aparecerá em «Abrir com» no gestor de ficheiros.\n\nMarca apenas os que quiseres. Não muda o programa que os abre com duplo clique."
+
+msgid "Los idiomas marcados son de tu sistema y se quitan con su gestor de paquetes. Aquí solo se pueden quitar los que hayas añadido desde esta ventana."
+msgstr "Os idiomas marcados são do teu sistema e removem-se com o respetivo gestor de pacotes. Aqui só podes remover os que tenhas adicionado a partir desta janela."

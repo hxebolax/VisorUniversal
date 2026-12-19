@@ -102,14 +102,14 @@ class DialogoExportarAudio(wx.Dialog):
                 "No se ha podido cargar el compresor de MP3, así que se dejará en WAV."
             )), 0, wx.LEFT | wx.RIGHT | wx.BOTTOM, MARGEN)
 
-        sintetizador = crear_sintetizador()
-        # Grabar a archivo solo se puede con SAPI: en Linux no se ofrecen voces.
-        voces = [] if sys.platform.startswith("linux") else sintetizador.voces()
+        voces = audio_libro.voces_para_grabar(crear_sintetizador())
         self.voz = fila_etiquetada(
             self, contenedor, _("&Voz:"),
             lambda p: wx.Choice(p, choices=voces or [_("(no hay ninguna voz instalada)")]),
             margen=MARGEN, horizontal=True, proporcion=1)
-        preferida = str(self.configuracion.obtener("voz_nombre", "") or "")
+        preferida = audio_libro.voz_para_grabar(
+            str(self.configuracion.obtener("voz_nombre", "") or ""),
+            getattr(padre.documento.metadatos, "idioma", "") if padre.documento else "")
         self.voz.SetSelection(voces.index(preferida) if preferida in voces else 0)
         if not voces:
             self.voz.Disable()
@@ -129,9 +129,15 @@ class DialogoExportarAudio(wx.Dialog):
         boton_carpeta.Bind(wx.EVT_BUTTON, self._al_elegir_carpeta)
         contenedor.Add(boton_carpeta, 0, wx.LEFT | wx.BOTTOM, MARGEN)
 
-        aviso = wx.StaticText(self, label=_(
-            "Se lee con la misma voz y el mismo diccionario de pronunciación que dentro\n"
-            "del programa. Un libro largo puede tardar varios minutos; se puede cancelar."))
+        if sys.platform == "win32":
+            explicacion = _(
+                "Se lee con la misma voz y el mismo diccionario de pronunciación que dentro\n"
+                "del programa. Un libro largo puede tardar varios minutos; se puede cancelar.")
+        else:
+            explicacion = _(
+                "Se graba con eSpeak NG, con el mismo diccionario de pronunciación que dentro\n"
+                "del programa. Un libro largo puede tardar varios minutos; se puede cancelar.")
+        aviso = wx.StaticText(self, label=explicacion)
         contenedor.Add(aviso, 0, wx.ALL, MARGEN)
 
         botones = wx.BoxSizer(wx.HORIZONTAL)

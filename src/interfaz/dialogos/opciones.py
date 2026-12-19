@@ -2255,10 +2255,12 @@ class DialogoOpciones(wx.Dialog):
             bool(self.configuracion.obtener("integracion_abrir_con", True)))
         caja.Add(self.integracion_abrir_con, 0, wx.ALL, 6)
 
-        caja.Add(wx.StaticText(panel, label=_(
+        aviso_del_menu = wx.StaticText(panel, label=_(
             "En Windows 11 la orden del menú aparece en «Mostrar más opciones»,\n"
-            "o directamente pulsando Mayús+F10.")), 0, wx.ALL, 6)
+            "o directamente pulsando Mayús+F10."))
+        caja.Add(aviso_del_menu, 0, wx.ALL, 6)
 
+        primero_de_windows = caja.GetItemCount()
         predeterminado = wx.Button(panel, label=_("&Elegir programas predeterminados..."))
         predeterminado.Bind(wx.EVT_BUTTON, self._al_abrir_predeterminados)
         caja.Add(predeterminado, 0, wx.ALL, 6)
@@ -2266,6 +2268,18 @@ class DialogoOpciones(wx.Dialog):
             "Windows no deja que un programa se ponga como predeterminado por su\n"
             "cuenta: hay que elegirlo en su propia ventana. Este botón la abre.")),
             0, wx.ALL, 6)
+
+        if sys.platform != "win32":
+            # Un solo archivo da el menú y «Abrir con»: basta una casilla, y no
+            # hay ventana de Windows que abrir.  Se crean igual para que guardar
+            # no cambie.
+            self.integracion_menu.SetValue(False)
+            self.integracion_menu.Hide()
+            aviso_del_menu.Hide()
+            self.integracion_abrir_con.SetLabel(_(
+                "Aparecer en «&Abrir con» del gestor de archivos"))
+            for numero in range(primero_de_windows, caja.GetItemCount()):
+                caja.Show(numero, False)
 
         panel.SetSizer(caja)
         return panel

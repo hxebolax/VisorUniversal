@@ -308,8 +308,21 @@ def descargar_idioma(codigo: str, mejor: bool = False, progreso=None) -> Path:
         raise RuntimeError(_("No se ha podido descargar el idioma: %s") % error)
 
 
+def quitables() -> list[str]:
+    """Los idiomas instalados que se pueden borrar desde el programa.
+
+    En Windows, los del portable.  En los demás sistemas, además, los que se
+    hayan descargado para sumarlos al Tesseract del sistema.
+    """
+    if es_portable():
+        return instalados()
+    if sys.platform == "win32":
+        return []
+    return sorted(archivo.stem for archivo in carpeta_idiomas().glob("*.traineddata"))
+
+
 def quitar_idioma(codigo: str) -> bool:
-    """Borra un idioma del Tesseract portable.
+    """Borra un idioma de los que guarda el programa.
 
     :return: Si se ha llegado a borrar.  Los idiomas de un Tesseract instalado
              en el sistema no se tocan: no son nuestros.

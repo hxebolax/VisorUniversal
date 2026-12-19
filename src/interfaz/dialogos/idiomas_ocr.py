@@ -131,7 +131,7 @@ class DialogoIdiomasOCR(wx.Dialog):
             "%s\nInstalados: %d idiomas, %.1f MB.") % (
                 tesseract.version() or _("Tesseract no responde"),
                 len(self._instalados), tesseract.tamano_idiomas() / 1048576))
-        self.boton_quitar.Enable(bool(self._instalados) and tesseract.es_portable())
+        self.boton_quitar.Enable(bool(tesseract.quitables()))
         self.boton_anadir.Enable(bool(self._descargables))
         self._avisar_de_cuantos()
         self.Layout()
@@ -204,6 +204,15 @@ class DialogoIdiomasOCR(wx.Dialog):
                     for indice in self.lista_puestos.marcados()]
         if not elegidos:
             self._voz.decir(_("Marca antes algún idioma."))
+            return
+        quitables = set(tesseract.quitables())
+        elegidos = [codigo for codigo in elegidos if codigo in quitables]
+        if not elegidos:
+            wx.MessageBox(
+                _("Los idiomas marcados son de tu sistema y se quitan con su gestor de "
+                  "paquetes. Aquí solo se pueden quitar los que hayas añadido desde esta "
+                  "ventana."),
+                _("Quitar idiomas"), wx.OK | wx.ICON_INFORMATION, self)
             return
         nombres = ", ".join(tesseract.nombre_de(codigo) for codigo in elegidos)
         if wx.MessageBox(

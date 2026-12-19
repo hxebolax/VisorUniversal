@@ -23,6 +23,7 @@ windows = pytest.mark.skipif(sys.platform != "win32", reason="solo en Windows")
 CLAVE_PRUEBA = r"Software\VisorUniversalPruebas"
 
 
+@windows
 def test_la_orden_lleva_el_archivo_entre_comillas():
     """Sin comillas, una ruta con espacios llega partida en trozos."""
     orden = integracion._orden()
@@ -49,6 +50,7 @@ def test_cada_formato_viene_con_el_nombre_de_su_analizador():
     assert nombres[".azw3"] == nombres[".mobi"] != ""
 
 
+@windows
 def test_sin_windows_la_integracion_se_declara_no_disponible(monkeypatch):
     monkeypatch.setattr(integracion.sys, "platform", "linux")
 

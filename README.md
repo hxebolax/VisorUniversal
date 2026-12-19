@@ -195,8 +195,8 @@ nix profile install github:hxebolax/VisorUniversal  # instalarlo
 ```
 
 El paquete trae la voz (speech-dispatcher), Tesseract con los cinco idiomas del
-programa, 7-Zip y libmpv. Queda la orden `visoruniversal` y una entrada en el
-menú de aplicaciones. Tus ajustes, marcadores y notas están en
+programa, 7-Zip, libmpv, eSpeak NG y lame. Queda la orden `visoruniversal` y una
+entrada en el menú de aplicaciones. Tus ajustes, marcadores y notas están en
 `~/.local/share/visoruniversal/data`. Para actualizar, `nix profile upgrade`
 con el nombre que muestre `nix profile list`.
 
@@ -206,7 +206,7 @@ Para oírlo con Orca, en NixOS: `services.orca.enable = true;`.
 
 ```sh
 sudo apt install git python3-venv libgtk-3-0t64 libwebkit2gtk-4.1-0 libnotify4 libsdl2-2.0-0
-sudo apt install speech-dispatcher tesseract-ocr tesseract-ocr-spa 7zip libmpv2
+sudo apt install speech-dispatcher tesseract-ocr tesseract-ocr-spa 7zip libmpv2 espeak-ng lame
 git clone https://github.com/hxebolax/VisorUniversal.git
 cd VisorUniversal
 ./VisorUniversal.sh
@@ -217,6 +217,9 @@ el programa. Hace falta Python 3.12 o posterior. En otras distribuciones cambian
 los nombres de los paquetes. Para actualizar, `git pull`; si cambian los
 requisitos, borra `entorno/.listo`.
 
+Para que salga en «Abrir con» de tu gestor de archivos, marca los formatos en
+`Opciones → Integración con el sistema`.
+
 #### Lo que usa del sistema
 
 | Para qué | Programa |
@@ -226,14 +229,14 @@ requisitos, borra `entorno/.listo`.
 | Abrir RAR y 7z | `7zz` o `bsdtar` |
 | Sonidos | `pw-play`, `paplay` o `aplay` |
 | La grabación de los libros DAISY | `libmpv` |
+| Exportar a audio y a DAISY con voz | `espeak-ng`, y `lame` o `ffmpeg` para MP3 |
 | IA local (opcional) | [Ollama](https://ollama.com) |
 
 #### Lo que en Linux no hay
 
-- Exportar audio ni DAISY con voz.
+- Grabar audio con otra voz que no sea de eSpeak NG.
 - Los motores de voz para Windows.
 - Teclas globales; la bandeja, solo si el escritorio la tiene.
-- «Abrir con» desde el gestor de archivos.
 - Actualización desde el propio programa.
 
 ### Actualizaciones
