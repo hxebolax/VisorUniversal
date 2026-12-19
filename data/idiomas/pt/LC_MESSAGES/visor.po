@@ -12385,3 +12385,6 @@ msgstr "Leitor de documentos acessível"
 
 msgid "Los tipos de archivo en cuyo «Abrir con» aparecerá este programa en el gestor de archivos.\n\nMarca solo los que quieras. No cambia con qué programa se abren con doble clic."
 msgstr "Os tipos de ficheiro para os quais este programa aparecerá em «Abrir com» no gestor de ficheiros.\n\nMarca apenas os que quiseres. Não muda o programa que os abre com duplo clique."
+
+msgid "Los idiomas marcados son de tu sistema y se quitan con su gestor de paquetes. Aquí solo se pueden quitar los que hayas añadido desde esta ventana."
+msgstr "Os idiomas marcados são do teu sistema e removem-se com o respetivo gestor de pacotes. Aqui só podes remover os que tenhas adicionado a partir desta janela."

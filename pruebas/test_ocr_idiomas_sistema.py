@@ -38,7 +38,38 @@ if sys.platform == "win32":
         assert tesseract.instalados() == ["fra"]
         assert tesseract.directorio_datos_tesseract() == propia
 
+    def test_en_windows_sin_portable_no_se_quita_nada(equipo):
+        assert tesseract.quitables() == []
+
 else:
+
+    def test_solo_se_quita_lo_descargado(equipo):
+        assert tesseract.quitables() == ["fra"]
+
+    def test_el_boton_quita_lo_descargado_y_deja_lo_del_sistema(equipo, monkeypatch):
+        import wx
+        from unittest.mock import MagicMock
+
+        from interfaz.dialogos import idiomas_ocr
+
+        avisos = []
+        monkeypatch.setattr(idiomas_ocr.wx, "MessageBox",
+                            lambda texto, *a, **k: avisos.append(texto) or wx.YES)
+        app = wx.App.Get() or wx.App(False)
+        dialogo = idiomas_ocr.DialogoIdiomasOCR(None, MagicMock(
+            obtener=lambda clave, defecto=None: "spa+fra"))
+        try:
+            assert dialogo.boton_quitar.IsEnabled()
+            dialogo._al_quitar(None)
+            assert "Français" in avisos[-1] and "Español" not in avisos[-1]
+            assert tesseract.instalados() == ["spa"]
+            assert not dialogo.boton_quitar.IsEnabled()
+            dialogo.lista_puestos.Check(0, True)
+            dialogo._al_quitar(None)
+            assert "gestor de" in avisos[-1]
+            assert tesseract.instalados() == ["spa"]
+        finally:
+            dialogo.Destroy()
 
     def test_bajar_un_idioma_no_esconde_los_del_sistema(equipo):
         assert tesseract.instalados() == ["fra", "spa"]

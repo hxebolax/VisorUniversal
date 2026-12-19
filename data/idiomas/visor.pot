@@ -17166,3 +17166,6 @@ msgstr ""
 
 msgid "Los tipos de archivo en cuyo «Abrir con» aparecerá este programa en el gestor de archivos.\n\nMarca solo los que quieras. No cambia con qué programa se abren con doble clic."
 msgstr ""
+
+msgid "Los idiomas marcados son de tu sistema y se quitan con su gestor de paquetes. Aquí solo se pueden quitar los que hayas añadido desde esta ventana."
+msgstr ""
