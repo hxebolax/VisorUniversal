@@ -217,6 +217,9 @@ el programa. Hace falta Python 3.12 o posterior. En otras distribuciones cambian
 los nombres de los paquetes. Para actualizar, `git pull`; si cambian los
 requisitos, borra `entorno/.listo`.
 
+Para que salga en «Abrir con» de tu gestor de archivos, marca los formatos en
+`Opciones → Integración con el sistema`.
+
 #### Lo que usa del sistema
 
 | Para qué | Programa |
@@ -234,7 +237,6 @@ requisitos, borra `entorno/.listo`.
 - Grabar audio con otra voz que no sea de eSpeak NG.
 - Los motores de voz para Windows.
 - Teclas globales; la bandeja, solo si el escritorio la tiene.
-- «Abrir con» desde el gestor de archivos.
 - Actualización desde el propio programa.
 
 ### Actualizaciones

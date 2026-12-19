@@ -27,6 +27,8 @@ orden aparece en **«Mostrar más opciones»** (o con `Mayús+F10`).  Salir en e
 menú corto exige empaquetar el programa como aplicación instalada, cosa que no
 encaja con un programa portátil.
 
+En Linux lo mismo lo hace :mod:`nucleo.integracion_linux`.
+
 Programa portátil
 -----------------
 
@@ -362,3 +364,8 @@ def abrir_ajustes_de_predeterminados() -> bool:
     except Exception as error:
         log.debug("No se han podido abrir los ajustes de Windows: %s", error)
         return False
+
+
+if sys.platform.startswith("linux"):
+    # Fuera de Windows no hay registro: se escribe un archivo .desktop.
+    from .integracion_linux import aplicar, disponible, quitar, revisar  # noqa: F401

@@ -3,8 +3,10 @@
 # En NixOS no hace falta: usa «nix run» (véase flake.nix).
 set -e
 
-cd "$(dirname "$(readlink -f "$0")")"
-entorno=entorno
+# Sin cambiar de carpeta: el archivo que se pida abrir puede venir con ruta relativa.
+raiz="$(dirname "$(readlink -f "$0")")"
+entorno="$raiz/entorno"
+export VISOR_LANZADOR="$raiz/VisorUniversal.sh"
 
 if [ -e /etc/NIXOS ]; then
     echo "En NixOS usa:  nix run .   (o nix profile install .)" >&2
@@ -31,7 +33,7 @@ if [ ! -f "$entorno/.listo" ]; then
             exit 1
         }
     fi
-    "$entorno/bin/python" -m pip install -r requirements.txt
+    "$entorno/bin/python" -m pip install -r "$raiz/requirements.txt"
     # La rueda de wxPython no trae las bibliotecas del sistema que necesita.
     "$entorno/bin/python" -c 'import wx' >/dev/null 2>&1 || {
         echo "wxPython está instalado pero le faltan bibliotecas del sistema:" >&2
@@ -44,4 +46,4 @@ if [ ! -f "$entorno/.listo" ]; then
     touch "$entorno/.listo"
 fi
 
-exec "$entorno/bin/python" src/main.py "$@"
+exec "$entorno/bin/python" "$raiz/src/main.py" "$@"

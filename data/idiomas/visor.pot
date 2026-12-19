@@ -17154,3 +17154,15 @@ msgstr ""
 
 msgid "Se graba con eSpeak NG, con el mismo diccionario de pronunciación que dentro\ndel programa. Un libro largo puede tardar varios minutos; se puede cancelar."
 msgstr ""
+
+msgid "Aparecer en «&Abrir con» del gestor de archivos"
+msgstr ""
+
+msgid "Hace que el programa aparezca en «Abrir con» y en el menú del botón derecho del gestor de archivos. Para dejarlo como predeterminado, elígelo allí."
+msgstr ""
+
+msgid "Lector de documentos accesible"
+msgstr ""
+
+msgid "Los tipos de archivo en cuyo «Abrir con» aparecerá este programa en el gestor de archivos.\n\nMarca solo los que quieras. No cambia con qué programa se abren con doble clic."
+msgstr ""

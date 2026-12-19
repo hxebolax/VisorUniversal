@@ -12373,3 +12373,15 @@ msgstr "Pour enregistrer du son, il faut eSpeak NG. Installez-le avec le gestion
 
 msgid "Se graba con eSpeak NG, con el mismo diccionario de pronunciación que dentro\ndel programa. Un libro largo puede tardar varios minutos; se puede cancelar."
 msgstr "L'enregistrement se fait avec eSpeak NG, avec le même dictionnaire de prononciation que\ndans le programme. Un livre long peut prendre plusieurs minutes ; vous pouvez annuler."
+
+msgid "Aparecer en «&Abrir con» del gestor de archivos"
+msgstr "Apparaître dans « &Ouvrir avec » du gestionnaire de fichiers"
+
+msgid "Hace que el programa aparezca en «Abrir con» y en el menú del botón derecho del gestor de archivos. Para dejarlo como predeterminado, elígelo allí."
+msgstr "Fait apparaître le programme dans « Ouvrir avec » et dans le menu contextuel du gestionnaire de fichiers. Pour le définir par défaut, choisissez-le là."
+
+msgid "Lector de documentos accesible"
+msgstr "Lecteur de documents accessible"
+
+msgid "Los tipos de archivo en cuyo «Abrir con» aparecerá este programa en el gestor de archivos.\n\nMarca solo los que quieras. No cambia con qué programa se abren con doble clic."
+msgstr "Les types de fichiers pour lesquels ce programme apparaîtra dans « Ouvrir avec » du gestionnaire de fichiers.\n\nNe cochez que ceux que vous voulez. Cela ne change pas le programme qui les ouvre au double-clic."
