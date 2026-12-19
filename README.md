@@ -104,7 +104,8 @@ funciona, sin instalar nada. Tus ajustes, marcadores y notas viajan con él.
 - **Exportar a braille** (`.brf` y `.pef`) siguiendo las normas de la Comisión
   Braille Española: **matemáticas** (Código Matemático Unificado), **química** y
   **musicografía** braille.
-- **Exportar a DAISY** y **a audio MP3**, con diccionario de pronunciación.
+- **Exportar a DAISY** y **a audio MP3**, con diccionario de pronunciación (en
+  Linux se graba con la voz de eSpeak NG).
 
 ### Biblioteca
 
@@ -469,7 +470,7 @@ los términos de la [Licencia Pública General de GNU, versión 3](LICENSE).
 | Quién | Qué ha hecho |
 |---|---|
 | **Héctor J. Benítez Corredera** ([@hxebolax](https://github.com/hxebolax)) | Autor y responsable del proyecto |
-| **Jesús Pavón Abián** ([@jpavonabian](https://github.com/jpavonabian)) | Colaborador: llevó el Visor Universal a Linux (Orca, speech-dispatcher, Tesseract y Ollama del sistema, la grabación de los DAISY con libmpv, paquete de Nix, guía de instalación y pruebas automáticas en Ubuntu) |
+| **Jesús Pavón Abián** ([@jpavonabian](https://github.com/jpavonabian)) | Colaborador: llevó el Visor Universal a Linux (Orca, speech-dispatcher, Tesseract y Ollama del sistema, la grabación de los DAISY con libmpv, exportación a audio y a DAISY con eSpeak NG, «Abrir con» del gestor de archivos, paquete de Nix, guía de instalación y pruebas automáticas en Ubuntu) |
 
 ¡Gracias a todas las personas que informan de fallos, proponen ideas y
 traducen!
@@ -481,8 +482,9 @@ Usa, entre otros, [wxPython](https://wxpython.org),
 [pdfplumber](https://github.com/jsvine/pdfplumber),
 [Tesseract](https://github.com/tesseract-ocr/tesseract),
 [7-Zip](https://www.7-zip.org), [BASS](https://www.un4seen.com) (gratuito para
-uso no comercial) y, en Linux, [mpv](https://mpv.io) y
-[speech-dispatcher](https://freebsoft.org/speechd). Cada componente conserva su
+uso no comercial) y, en Linux, [mpv](https://mpv.io),
+[speech-dispatcher](https://freebsoft.org/speechd) y
+[eSpeak NG](https://github.com/espeak-ng/espeak-ng). Cada componente conserva su
 propia licencia.
 
 Si te resulta útil, puedes
@@ -510,7 +512,8 @@ Linux support is experimental: on NixOS or with Nix, run
 `nix run github:hxebolax/VisorUniversal`; on Ubuntu 24.04, clone the repository
 and run `./VisorUniversal.sh` (see the Spanish guide above for the system
 packages). It works with Orca and uses speech-dispatcher, Tesseract, libmpv
-(for recorded DAISY books) and Ollama from the system.
+(for recorded DAISY books), eSpeak NG (for audio and DAISY export) and Ollama
+from the system. It can also appear in your file manager's «Open with» menu.
 
 **Authors:** Héctor J. Benítez Corredera ([@hxebolax](https://github.com/hxebolax)),
 author and maintainer, and Jesús Pavón Abián
