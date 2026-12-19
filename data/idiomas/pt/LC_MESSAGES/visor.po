@@ -12364,3 +12364,6 @@ msgstr "O Ollama não está instalado neste computador. Instala-o com o gestor d
 
 msgid "Se usa el Ollama %s instalado en el sistema.\n\nPulsa Siguiente para elegir el modelo."
 msgstr "Usa-se o Ollama %s instalado no sistema.\n\nPrime Seguinte para escolher o modelo."
+
+msgid "Para escuchar la grabación de un libro DAISY hace falta la biblioteca libmpv. Instálala con el gestor de paquetes de tu sistema (en Ubuntu, libmpv2)."
+msgstr "Para ouvir a gravação de um livro DAISY é precisa a biblioteca libmpv. Instala-a com o gestor de pacotes do sistema (no Ubuntu, libmpv2)."

@@ -17145,3 +17145,6 @@ msgstr ""
 
 msgid "Se usa el Ollama %s instalado en el sistema.\n\nPulsa Siguiente para elegir el modelo."
 msgstr ""
+
+msgid "Para escuchar la grabación de un libro DAISY hace falta la biblioteca libmpv. Instálala con el gestor de paquetes de tu sistema (en Ubuntu, libmpv2)."
+msgstr ""

@@ -86,6 +86,8 @@
             # --suffix: si el sistema ya tiene su Tesseract o su voz, mandan.
             preFixup = ''
               gappsWrapperArgs+=(--suffix PATH : ${pkgs.lib.makeBinPath (externos pkgs)})
+              # Para la grabación de los libros DAISY.
+              gappsWrapperArgs+=(--set-default VISOR_LIBMPV ${pkgs.mpv-unwrapped}/lib/libmpv.so)
             '';
 
             meta = {
@@ -103,6 +105,7 @@
             (pkgs.python3.withPackages (ps: bibliotecas ps ++ [ ps.pytest ]))
             pkgs.gtk3
           ] ++ externos pkgs;
+          VISOR_LIBMPV = "${pkgs.mpv-unwrapped}/lib/libmpv.so";
         };
       });
     };
