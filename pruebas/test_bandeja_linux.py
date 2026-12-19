@@ -8,7 +8,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from interfaz import bandeja, teclas_globales
+from interfaz import anuncios, bandeja, teclas_globales
 from interfaz.dialogos.opciones import DialogoOpciones
 from interfaz.ventana import VentanaPrincipal
 
@@ -21,6 +21,10 @@ def ventana(configuracion):
     aplicacion = wx.App.Get() or wx.App(False)
     configuracion.establecer("teclas_globales_activas", False)
     configuracion.establecer("primer_uso_hecho", True)
+    # La voz se prepara por COM la primera vez.  Si eso ocurre al construir una
+    # página, dentro del mensaje de cambio de pestaña, Windows lo rechaza y
+    # «faulthandler» lo anota como «fatal exception 0x8001010d».
+    anuncios.obtener_voz()
     principal = VentanaPrincipal(configuracion, "pruebas")
     yield principal
     principal.Destroy()
@@ -67,7 +71,6 @@ def test_opciones_solo_ofrece_lo_que_funciona(ventana, monkeypatch, teclas, hay_
         assert [n for n in nombres if n in de_la_pagina] == ([titulo] if titulo else [])
         if titulo:
             dialogo.cuaderno.SetSelection(nombres.index(titulo))
-            wx.Yield()
             assert dialogo.a_bandeja.IsShown()
             assert dialogo.globales_activas.IsShown() is teclas
             assert dialogo.lista_globales.IsShown() is teclas
