@@ -26,6 +26,8 @@
         pkgs.speechd       # voz
         pkgs.alsa-utils    # sonidos, si no hay PipeWire ni PulseAudio
         pkgs.xdg-utils     # abrir carpetas y enlaces
+        pkgs.espeak-ng     # grabar el audio de un libro
+        pkgs.lame          # y dejarlo en MP3
       ];
     in
     {

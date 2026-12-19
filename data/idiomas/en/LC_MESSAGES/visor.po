@@ -12367,3 +12367,9 @@ msgstr "The Ollama %s installed on the system is being used.\n\nPress Next to ch
 
 msgid "Para escuchar la grabación de un libro DAISY hace falta la biblioteca libmpv. Instálala con el gestor de paquetes de tu sistema (en Ubuntu, libmpv2)."
 msgstr "To hear the recording of a DAISY book you need the libmpv library. Install it with your system's package manager (on Ubuntu, libmpv2)."
+
+msgid "Para grabar audio hace falta eSpeak NG. Instálalo con el gestor de paquetes de tu sistema (espeak-ng)."
+msgstr "To record audio you need eSpeak NG. Install it with your system's package manager (espeak-ng)."
+
+msgid "Se graba con eSpeak NG, con el mismo diccionario de pronunciación que dentro\ndel programa. Un libro largo puede tardar varios minutos; se puede cancelar."
+msgstr "It is recorded with eSpeak NG, using the same pronunciation dictionary as inside\nthe program. A long book can take several minutes; you can cancel."

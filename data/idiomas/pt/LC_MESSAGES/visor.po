@@ -12367,3 +12367,9 @@ msgstr "Usa-se o Ollama %s instalado no sistema.\n\nPrime Seguinte para escolher
 
 msgid "Para escuchar la grabación de un libro DAISY hace falta la biblioteca libmpv. Instálala con el gestor de paquetes de tu sistema (en Ubuntu, libmpv2)."
 msgstr "Para ouvir a gravação de um livro DAISY é precisa a biblioteca libmpv. Instala-a com o gestor de pacotes do sistema (no Ubuntu, libmpv2)."
+
+msgid "Para grabar audio hace falta eSpeak NG. Instálalo con el gestor de paquetes de tu sistema (espeak-ng)."
+msgstr "Para gravar áudio é preciso o eSpeak NG. Instala-o com o gestor de pacotes do sistema (espeak-ng)."
+
+msgid "Se graba con eSpeak NG, con el mismo diccionario de pronunciación que dentro\ndel programa. Un libro largo puede tardar varios minutos; se puede cancelar."
+msgstr "Grava-se com o eSpeak NG, com o mesmo dicionário de pronúncia que dentro\ndo programa. Um livro longo pode demorar vários minutos; pode cancelar-se."

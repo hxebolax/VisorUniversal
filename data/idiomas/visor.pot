@@ -17148,3 +17148,9 @@ msgstr ""
 
 msgid "Para escuchar la grabación de un libro DAISY hace falta la biblioteca libmpv. Instálala con el gestor de paquetes de tu sistema (en Ubuntu, libmpv2)."
 msgstr ""
+
+msgid "Para grabar audio hace falta eSpeak NG. Instálalo con el gestor de paquetes de tu sistema (espeak-ng)."
+msgstr ""
+
+msgid "Se graba con eSpeak NG, con el mismo diccionario de pronunciación que dentro\ndel programa. Un libro largo puede tardar varios minutos; se puede cancelar."
+msgstr ""
