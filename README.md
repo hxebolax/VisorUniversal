@@ -195,8 +195,8 @@ nix profile install github:hxebolax/VisorUniversal  # instalarlo
 ```
 
 El paquete trae la voz (speech-dispatcher), Tesseract con los cinco idiomas del
-programa, 7-Zip y libmpv. Queda la orden `visoruniversal` y una entrada en el menú de
-aplicaciones. Tus ajustes, marcadores y notas están en
+programa, 7-Zip y libmpv. Queda la orden `visoruniversal` y una entrada en el
+menú de aplicaciones. Tus ajustes, marcadores y notas están en
 `~/.local/share/visoruniversal/data`. Para actualizar, `nix profile upgrade`
 con el nombre que muestre `nix profile list`.
 
@@ -361,7 +361,8 @@ un guion cada uno, que los deja donde el programa y la compilación los buscan:
 
 Sin ellos el programa funciona igual; solo falta lo que cada uno aporta.
 `basskit`, la biblioteca de audio para los DAISY grabados, va en `dependencias/`
-y se instala con los requisitos.
+y se instala con los requisitos; es solo de Windows, y en Linux esa grabación
+suena con la libmpv del sistema.
 
 ### Pruebas y comprobaciones
 
@@ -465,7 +466,7 @@ los términos de la [Licencia Pública General de GNU, versión 3](LICENSE).
 | Quién | Qué ha hecho |
 |---|---|
 | **Héctor J. Benítez Corredera** ([@hxebolax](https://github.com/hxebolax)) | Autor y responsable del proyecto |
-| **Jesús Pavón Abián** ([@jpavonabian](https://github.com/jpavonabian)) | Colaborador: llevó el Visor Universal a Linux (Orca, speech-dispatcher, Tesseract y Ollama del sistema, paquete de Nix, guía de instalación y pruebas automáticas en Ubuntu) |
+| **Jesús Pavón Abián** ([@jpavonabian](https://github.com/jpavonabian)) | Colaborador: llevó el Visor Universal a Linux (Orca, speech-dispatcher, Tesseract y Ollama del sistema, la grabación de los DAISY con libmpv, paquete de Nix, guía de instalación y pruebas automáticas en Ubuntu) |
 
 ¡Gracias a todas las personas que informan de fallos, proponen ideas y
 traducen!
@@ -476,8 +477,10 @@ Usa, entre otros, [wxPython](https://wxpython.org),
 [lxml](https://lxml.de), [pypdfium2](https://github.com/pypdfium2-team/pypdfium2),
 [pdfplumber](https://github.com/jsvine/pdfplumber),
 [Tesseract](https://github.com/tesseract-ocr/tesseract),
-[7-Zip](https://www.7-zip.org) y [BASS](https://www.un4seen.com) (gratuito para
-uso no comercial). Cada componente conserva su propia licencia.
+[7-Zip](https://www.7-zip.org), [BASS](https://www.un4seen.com) (gratuito para
+uso no comercial) y, en Linux, [mpv](https://mpv.io) y
+[speech-dispatcher](https://freebsoft.org/speechd). Cada componente conserva su
+propia licencia.
 
 Si te resulta útil, puedes
 [invitar al autor a un café](https://www.paypal.com/paypalme/hjbcdonaciones).
@@ -489,12 +492,11 @@ Si te resulta útil, puedes
 **Visor Universal** is a portable, screen-reader-first document reader for
 Windows 10 and 11, with experimental Linux support. It opens EPUB, PDF
 (including scanned PDFs, via OCR), Kindle without DRM, Word/Excel/PowerPoint
-(modern and 97), LibreOffice, DAISY, HTML,
-CHM/HLP, DjVu, MusicXML, comics and more, and makes all of them navigable with
-single-key commands like a web page in NVDA or JAWS. It reads aloud, exports to
-Spanish braille (including maths, chemistry and music), DAISY and MP3, and
-manages large libraries — including whole calibre libraries — with full-text
-search across every book.
+(modern and 97), LibreOffice, DAISY, HTML, CHM/HLP, DjVu, MusicXML, comics and
+more, and makes all of them navigable with single-key commands like a web page
+in NVDA, JAWS or Orca. It reads aloud, exports to Spanish braille (including
+maths, chemistry and music), DAISY and MP3, and manages large libraries —
+including whole calibre libraries — with full-text search across every book.
 
 The interface is available in Spanish, English, French, Italian and Portuguese.
 The source code, comments and documentation are in Spanish. Download the latest
@@ -504,8 +506,8 @@ Licensed under the GPL v3.
 Linux support is experimental: on NixOS or with Nix, run
 `nix run github:hxebolax/VisorUniversal`; on Ubuntu 24.04, clone the repository
 and run `./VisorUniversal.sh` (see the Spanish guide above for the system
-packages). It works with Orca and uses speech-dispatcher, Tesseract and Ollama
-from the system.
+packages). It works with Orca and uses speech-dispatcher, Tesseract, libmpv
+(for recorded DAISY books) and Ollama from the system.
 
 **Authors:** Héctor J. Benítez Corredera ([@hxebolax](https://github.com/hxebolax)),
 author and maintainer, and Jesús Pavón Abián
